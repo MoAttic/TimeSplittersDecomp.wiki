@@ -3,7 +3,7 @@
 <!-- cakeunbake:modules:begin -->
 ## Anatomy
 
-[![Overview](Artifacts/overview-us-2.0.svg)](https://itsmo.me/attic/cake-unbake/)
+[![Overview](Artifacts/overview-us-2.0.svg)](https://itsmo.me/attic/cake-unbake/slus-20090/)
 
 - [Header](Header): every header and the symbols it declares.
 - [Blobs](Blobs): every `@blob` tag of the code.
