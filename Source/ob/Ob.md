@@ -24,6 +24,22 @@ struct ObBgLight
 
 No docblock yet.
 
+### struct ObGeometry
+
+```c
+struct ObGeometry
+```
+
+No docblock yet.
+
+### struct OgProp
+
+```c
+struct OgProp
+```
+
+No docblock yet.
+
 ### struct ObPart
 
 ```c

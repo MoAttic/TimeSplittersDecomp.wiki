@@ -72,6 +72,14 @@ struct PadBlock
 
 No docblock yet.
 
+### struct MmLightInfo
+
+```c
+struct MmLightInfo
+```
+
+No docblock yet.
+
 ### struct LightType
 
 ```c

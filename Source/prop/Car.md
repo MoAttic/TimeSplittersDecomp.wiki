@@ -16,6 +16,22 @@ struct CarData
 
 No docblock yet.
 
+### struct CarModel
+
+```c
+struct CarModel
+```
+
+No docblock yet.
+
+### struct CarObInst
+
+```c
+struct CarObInst
+```
+
+No docblock yet.
+
 ### struct Prop
 
 ```c
@@ -76,22 +92,6 @@ No docblock yet.
 
 ```c
 struct CarPart
-```
-
-No docblock yet.
-
-### struct CarModel
-
-```c
-struct CarModel
-```
-
-No docblock yet.
-
-### struct CarObInst
-
-```c
-struct CarObInst
 ```
 
 No docblock yet.

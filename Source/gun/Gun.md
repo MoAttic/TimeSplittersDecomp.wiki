@@ -136,6 +136,38 @@ struct GunSoundInfo
 
 No docblock yet.
 
+### struct ShotMode
+
+```c
+struct ShotMode
+```
+
+No docblock yet.
+
+### struct RemoteMode
+
+```c
+struct RemoteMode
+```
+
+No docblock yet.
+
+### struct EffectMode
+
+```c
+struct EffectMode
+```
+
+No docblock yet.
+
+### struct GunMode
+
+```c
+struct GunMode
+```
+
+No docblock yet.
+
 ### struct GunInfo
 
 ```c
@@ -196,14 +228,6 @@ No docblock yet.
 
 ```c
 struct CaseGun
-```
-
-No docblock yet.
-
-### struct ShotMode
-
-```c
-struct ShotMode
 ```
 
 No docblock yet.
@@ -312,14 +336,6 @@ struct RemoteProp
 
 No docblock yet.
 
-### struct RemoteMode
-
-```c
-struct RemoteMode
-```
-
-No docblock yet.
-
 ### struct NtgShot
 
 ```c
@@ -372,14 +388,6 @@ No docblock yet.
 
 ```c
 struct FireActor
-```
-
-No docblock yet.
-
-### struct EffectMode
-
-```c
-struct EffectMode
 ```
 
 No docblock yet.

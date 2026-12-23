@@ -40,6 +40,14 @@ struct MapHeader
 
 No docblock yet.
 
+### struct MapFile
+
+```c
+struct MapFile
+```
+
+No docblock yet.
+
 ### struct MapChunk
 
 ```c

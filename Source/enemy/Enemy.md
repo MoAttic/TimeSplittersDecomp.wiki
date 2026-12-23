@@ -56,6 +56,14 @@ struct EnemyChr
 
 No docblock yet.
 
+### struct EnemyInstance
+
+```c
+struct EnemyInstance
+```
+
+No docblock yet.
+
 ### struct EnemyPlayer
 
 ```c

@@ -120,6 +120,14 @@ struct SpiItem
 
 No docblock yet.
 
+### struct MmPadIcon
+
+```c
+struct MmPadIcon
+```
+
+No docblock yet.
+
 ### struct ZoomProp
 
 ```c

@@ -26,10 +26,10 @@
   - [Chr](Chr): 40 types, 27 functions
 - em
   - [Dl](Dl): 6 types, 21 functions
-  - [Em](Em): 4 types, 13 functions
+  - [Em](Em): 5 types, 13 functions
   - [Image](Image): 2 types, 10 functions
 - enemy
-  - [Enemy](Enemy): 16 types, 6 functions
+  - [Enemy](Enemy): 17 types, 6 functions
 - file
   - [File](File): 3 types, 15 functions
   - [Inflate](Inflate): 1 type, 12 functions
@@ -48,7 +48,7 @@
 - fx
   - [Blastring](Blastring): 2 types, 4 functions
   - [Credits](Credits): 10 types, 18 functions
-  - [Decal](Decal): 15 types, 22 functions
+  - [Decal](Decal): 16 types, 22 functions
   - [Imageproc](Imageproc): 2 types, 7 functions
   - [Particle](Particle): 28 types, 54 functions
   - [Roomlight](Roomlight): 7 types, 8 functions
@@ -67,7 +67,7 @@
 - gun
   - [Bullet](Bullet): 7 types, 23 functions
   - [Cartridge](Cartridge): 9 types, 5 functions
-  - [Gun](Gun): 67 types, 50 functions
+  - [Gun](Gun): 68 types, 50 functions
 - hittest
   - [Hittest](Hittest): 0 types, 15 functions
 - hud
@@ -80,13 +80,13 @@
   - [Lv](Lv): 3 types, 4 functions
   - [Lvsetup](Lvsetup): 27 types, 27 functions
 - mapmaker
-  - [MmDialogs](MmDialogs): 25 types, 39 functions
-  - [MmDraw](MmDraw): 9 types, 22 functions
+  - [MmDialogs](MmDialogs): 26 types, 39 functions
+  - [MmDraw](MmDraw): 10 types, 22 functions
   - [MmMain](MmMain): 14 types, 31 functions
   - [MmMenus](MmMenus): 24 types, 37 functions
   - [MmObjs](MmObjs): 4 types, 19 functions
   - [MmTiles](MmTiles): 2 types, 5 functions
-  - [Mmfile](Mmfile): 8 types, 14 functions
+  - [Mmfile](Mmfile): 9 types, 14 functions
 - mcard
   - [Mcard](Mcard): 5 types, 22 functions
 - mem
@@ -94,19 +94,19 @@
   - [Memdb](Memdb): 0 types, 5 functions
 - menu
   - [Debugmenu](Debugmenu): 4 types, 55 functions
-  - [Ingame](Ingame): 17 types, 8 functions
+  - [Ingame](Ingame): 18 types, 8 functions
   - [Menu](Menu): 4 types, 17 functions
 - move
   - [Move](Move): 6 types, 11 functions
 - ob
-  - [Ob](Ob): 19 types, 7 functions
+  - [Ob](Ob): 21 types, 7 functions
 - pad
   - [Pad](Pad): 11 types, 61 functions
 - player
   - [Player](Player): 47 types, 19 functions
 - prop
   - [Car](Car): 12 types, 8 functions
-  - [Prop](Prop): 76 types, 86 functions
+  - [Prop](Prop): 77 types, 86 functions
   - [Special](Special): 15 types, 58 functions
 - propsetup
   - [Propsetup](Propsetup): 4 types, 8 functions

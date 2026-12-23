@@ -48,6 +48,14 @@ struct DecalMesh
 
 No docblock yet.
 
+### struct DecalPartHeader
+
+```c
+struct DecalPartHeader
+```
+
+No docblock yet.
+
 ### struct DecalPart
 
 ```c

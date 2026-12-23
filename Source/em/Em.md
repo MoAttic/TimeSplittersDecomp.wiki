@@ -24,6 +24,14 @@ struct TexPage
 
 No docblock yet.
 
+### struct EmTex
+
+```c
+struct EmTex
+```
+
+No docblock yet.
+
 ### struct TexBuf
 
 ```c

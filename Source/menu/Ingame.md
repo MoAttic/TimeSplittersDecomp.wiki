@@ -128,6 +128,14 @@ struct RankChr
 
 No docblock yet.
 
+### struct RankProp
+
+```c
+struct RankProp
+```
+
+No docblock yet.
+
 ### struct RankEntry
 
 ```c

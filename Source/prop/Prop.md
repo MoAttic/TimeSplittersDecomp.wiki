@@ -192,6 +192,22 @@ struct PropFloor
 
 No docblock yet.
 
+### struct PropObAnim
+
+```c
+struct PropObAnim
+```
+
+No docblock yet.
+
+### struct ChrData
+
+```c
+struct ChrData
+```
+
+No docblock yet.
+
 ### struct CentreRecord
 
 ```c
@@ -476,14 +492,6 @@ No docblock yet.
 
 ```c
 struct ChrAfterOb
-```
-
-No docblock yet.
-
-### struct ChrAfterData
-
-```c
-struct ChrAfterData
 ```
 
 No docblock yet.
