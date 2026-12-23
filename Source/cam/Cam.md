@@ -40,7 +40,7 @@ No docblock yet.
 void camRestart(void);
 ```
 
-No docblock yet.
+Restarts the camera module by returning to mode 0.
 
 ### camReset
 
@@ -48,7 +48,7 @@ No docblock yet.
 void camReset(void);
 ```
 
-No docblock yet.
+Resets the camera module, the same as a restart.
 
 ### camEnd
 
@@ -56,7 +56,7 @@ No docblock yet.
 void camEnd(void);
 ```
 
-No docblock yet.
+Ends the camera module. Does nothing.
 
 ### camSetMode
 
@@ -64,7 +64,11 @@ No docblock yet.
 void camSetMode(int mode);
 ```
 
-No docblock yet.
+Sets the camera mode.
+
+Parameters:
+
+- `mode`: New camera mode.
 
 ### camGetMode
 
@@ -72,7 +76,9 @@ No docblock yet.
 int camGetMode(void);
 ```
 
-No docblock yet.
+Gets the camera mode.
+
+Returns: The current camera mode.
 
 ### camTick
 
@@ -80,7 +86,7 @@ No docblock yet.
 void camTick(void);
 ```
 
-No docblock yet.
+Updates the camera of the current player each frame. Builds the look target from the player position and view angles and uses the world up vector.
 
 ---
 

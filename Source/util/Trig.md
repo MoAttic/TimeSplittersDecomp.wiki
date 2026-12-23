@@ -18,7 +18,7 @@ None.
 void trigMake(void);
 ```
 
-No docblock yet.
+Fills the 2048 entry sine table over one full turn.
 
 ---
 

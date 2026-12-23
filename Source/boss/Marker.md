@@ -18,7 +18,7 @@ None.
 void text_data_split(void);
 ```
 
-No docblock yet.
+Empty marker function that splits the text and data sections of the link.
 
 ---
 

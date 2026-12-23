@@ -24,7 +24,13 @@ No docblock yet.
 void *AllocMem(unsigned int size);
 ```
 
-No docblock yet.
+Hands out memory from the scratchpad, rounded up to 4 bytes. Quirk: exits when the scratchpad is full.
+
+Parameters:
+
+- `size`: Number of bytes.
+
+Returns: The block.
 
 ### AllocReset
 
@@ -32,7 +38,7 @@ No docblock yet.
 void AllocReset(void);
 ```
 
-No docblock yet.
+Frees all scratchpad memory used by the inflater.
 
 ### huft_build
 
@@ -40,7 +46,19 @@ No docblock yet.
 int huft_build(unsigned int *b, unsigned int n, unsigned int s, unsigned short *d, unsigned short *e, struct huft **t, int *m);
 ```
 
-No docblock yet.
+Builds a Huffman decoding table from a list of code lengths.
+
+Parameters:
+
+- `b`: Code lengths.
+- `n`: Number of codes.
+- `s`: Number of simple codes.
+- `d`: Base values for the non simple codes.
+- `e`: Extra bits for the non simple codes.
+- `t`: Receives the table.
+- `m`: Lookup bits, updated to the value used.
+
+Returns: 0 on success, 1 for an incomplete set and 2 for a bad one.
 
 ### inflate_codes
 
@@ -48,7 +66,16 @@ No docblock yet.
 int inflate_codes(void *tlp, void *tdp, int bl, int bd);
 ```
 
-No docblock yet.
+Decodes the literals and copies of one compressed block.
+
+Parameters:
+
+- `tlp`: Literal and length table.
+- `tdp`: Distance table.
+- `bl`: Bits looked up in the literal table.
+- `bd`: Bits looked up in the distance table.
+
+Returns: 0 on success.
 
 ### inflate_stored
 
@@ -56,7 +83,9 @@ No docblock yet.
 int inflate_stored(void);
 ```
 
-No docblock yet.
+Copies a stored block without compression.
+
+Returns: 0 on success.
 
 ### inflate_fixed
 
@@ -64,7 +93,9 @@ No docblock yet.
 int inflate_fixed(void);
 ```
 
-No docblock yet.
+Decodes a block that uses the fixed Huffman tables.
+
+Returns: 0 on success.
 
 ### inflate_dynamic
 
@@ -72,7 +103,9 @@ No docblock yet.
 int inflate_dynamic(void);
 ```
 
-No docblock yet.
+Decodes a block that carries its own Huffman tables.
+
+Returns: 0 on success.
 
 ### inflate_block
 
@@ -80,7 +113,13 @@ No docblock yet.
 int inflate_block(int *last);
 ```
 
-No docblock yet.
+Decodes the next block and reads its type from the stream.
+
+Parameters:
+
+- `last`: Receives the last block flag.
+
+Returns: 0 on success.
 
 ### FlushOut
 
@@ -88,7 +127,7 @@ No docblock yet.
 void FlushOut(void);
 ```
 
-No docblock yet.
+Copies the sliding window to the output buffer and empties it.
 
 ### GetHeader
 
@@ -96,7 +135,7 @@ No docblock yet.
 void GetHeader(void);
 ```
 
-No docblock yet.
+Reads and checks the gzip header. Quirk: exits when the magic bytes are wrong.
 
 ### Inflate
 
@@ -104,7 +143,9 @@ No docblock yet.
 int Inflate(void);
 ```
 
-No docblock yet.
+Decodes every block of the stream. Quirk: exits on a decoding error.
+
+Returns: 0 on success.
 
 ### fileInflate
 
@@ -112,7 +153,15 @@ No docblock yet.
 int fileInflate(unsigned char *in, int len, unsigned char *out);
 ```
 
-No docblock yet.
+Inflates a gzip stream into a buffer using the scratch buffer as the window.
+
+Parameters:
+
+- `in`: Compressed bytes.
+- `len`: Number of compressed bytes.
+- `out`: Destination buffer.
+
+Returns: The inflated size.
 
 ---
 

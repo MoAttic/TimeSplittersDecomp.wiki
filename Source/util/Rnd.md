@@ -18,7 +18,9 @@ None.
 unsigned int newrnd2(void);
 ```
 
-No docblock yet.
+Advances the 64 bit generator and returns the next value. Uses inline assembly for the multiply.
+
+Returns: The next random value.
 
 ### newrnd
 
@@ -26,7 +28,9 @@ No docblock yet.
 unsigned int newrnd(void);
 ```
 
-No docblock yet.
+Gets the next random number and counts the call.
+
+Returns: The next random value.
 
 ### newrndseed
 
@@ -34,7 +38,11 @@ No docblock yet.
 void newrndseed(unsigned int seed);
 ```
 
-No docblock yet.
+Seeds the random generator and resets the call count.
+
+Parameters:
+
+- `seed`: Seed value.
 
 ---
 

@@ -40,7 +40,13 @@ No docblock yet.
 int lvGetNumFromName(const char *name);
 ```
 
-No docblock yet.
+Finds a level id by its name, ignoring case.
+
+Parameters:
+
+- `name`: Level name.
+
+Returns: Level id, or the name parsed as a number when no level has that name.
 
 ### lvGetNameFromNum
 
@@ -48,7 +54,13 @@ No docblock yet.
 const char *lvGetNameFromNum(int level);
 ```
 
-No docblock yet.
+Finds the name of a level by its id.
+
+Parameters:
+
+- `level`: Level id.
+
+Returns: Level name, or null when unknown.
 
 ### lvGetTuneNum
 
@@ -56,7 +68,11 @@ No docblock yet.
 int lvGetTuneNum(void);
 ```
 
-No docblock yet.
+Chooses the music track of the current level.
+
+Returns: Track number, or 0 for none.
+
+Note: The -snd switch silences the music, and level 100 reads its track from the loaded map file.
 
 ### lvGetSkyPropNum
 
@@ -64,7 +80,9 @@ No docblock yet.
 int lvGetSkyPropNum(void);
 ```
 
-No docblock yet.
+Gets the sky prop of the current level from the level table.
+
+Returns: Sky prop id, or a fallback value when the level is not listed.
 
 ---
 

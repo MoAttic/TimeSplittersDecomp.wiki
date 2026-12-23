@@ -160,7 +160,11 @@ No docblock yet.
 void topmenuTick(MenuPage *page);
 ```
 
-No docblock yet.
+Tick of the top level pause menu, which reads the player's input and moves between tabs.
+
+Parameters:
+
+- `page`: Menu page being ticked.
 
 ### topmenuGfx
 
@@ -168,7 +172,11 @@ No docblock yet.
 void topmenuGfx(MenuPage *page);
 ```
 
-No docblock yet.
+Draws the tab bar and title of the top level pause menu for the current player.
+
+Parameters:
+
+- `page`: Menu page being drawn.
 
 ### inPage
 
@@ -176,7 +184,12 @@ No docblock yet.
 void inPage(int player, IgmItem *item);
 ```
 
-No docblock yet.
+Opens a submenu page for a player and plays the forward sound.
+
+Parameters:
+
+- `player`: Player index.
+- `item`: Page to show under the current tab.
 
 ### outPage
 
@@ -184,7 +197,12 @@ No docblock yet.
 void outPage(int player, IgmItem *item);
 ```
 
-No docblock yet.
+Returns a player to an earlier menu page and plays the back sound.
+
+Parameters:
+
+- `player`: Player index.
+- `item`: Page to show under the current tab.
 
 ### ingame_menutick
 
@@ -192,7 +210,12 @@ No docblock yet.
 void ingame_menutick(MenuPage *page, void *menu);
 ```
 
-No docblock yet.
+Tick of an in game menu page, which handles up, down and select on its list of control items.
+
+Parameters:
+
+- `page`: Menu page being ticked.
+- `menu`: Menu that owns the page.
 
 ### drawRankingsTable
 
@@ -200,7 +223,11 @@ No docblock yet.
 void drawRankingsTable(int cur);
 ```
 
-No docblock yet.
+Draws the match rankings table of all characters sorted by score.
+
+Parameters:
+
+- `cur`: Index of the sort column or tab being shown.
 
 ### controlOnChange
 
@@ -208,7 +235,11 @@ No docblock yet.
 void controlOnChange(GameVar *var);
 ```
 
-No docblock yet.
+Applies the effect of a changed controller option variable.
+
+Parameters:
+
+- `var`: Option variable that changed.
 
 ### setupControlItems
 
@@ -216,7 +247,7 @@ No docblock yet.
 static inline void setupControlItems(void);
 ```
 
-No docblock yet.
+Builds the items of the controls menu page.
 
 ---
 

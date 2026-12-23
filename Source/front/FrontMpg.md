@@ -384,7 +384,11 @@ No docblock yet.
 void setStates(int s);
 ```
 
-No docblock yet.
+Sets the multiplayer setup state of all four players.
+
+Parameters:
+
+- `s`: State value.
 
 ### makemtreeTitle
 
@@ -392,7 +396,7 @@ No docblock yet.
 void makemtreeTitle(void);
 ```
 
-No docblock yet.
+Rebuilds the menu path title from the titles on the menu tree stack.
 
 ### pageRoot
 
@@ -400,7 +404,7 @@ No docblock yet.
 void pageRoot(void);
 ```
 
-No docblock yet.
+Resets the menu tree stack to its root.
 
 ### pageOut
 
@@ -408,7 +412,7 @@ No docblock yet.
 void pageOut(void);
 ```
 
-No docblock yet.
+Leaves a page, stops the acting sounds and pops the menu tree.
 
 ### pageIn
 
@@ -416,7 +420,11 @@ No docblock yet.
 void pageIn(PageInfo *page);
 ```
 
-No docblock yet.
+Enters a page, pushes it on the menu tree and plays the select sound.
+
+Parameters:
+
+- `page`: Page being entered.
 
 ### pageSetTitle
 
@@ -424,7 +432,11 @@ No docblock yet.
 void pageSetTitle(void *title);
 ```
 
-No docblock yet.
+Sets the title of the current menu tree level.
+
+Parameters:
+
+- `title`: Title text.
 
 ### pageSet
 
@@ -432,7 +444,12 @@ No docblock yet.
 void pageSet(void *title, void *def);
 ```
 
-No docblock yet.
+Sets the definition and title of the current menu tree level.
+
+Parameters:
+
+- `title`: Title text.
+- `def`: Definition of the page.
 
 ### menutick
 
@@ -440,7 +457,12 @@ No docblock yet.
 static void menutick(PageInfo *page, MenuDef *m);
 ```
 
-No docblock yet.
+Tick of a menu page that moves between items and edits their values.
+
+Parameters:
+
+- `page`: Page being ticked.
+- `m`: Menu definition of the page.
 
 ### pagebackgroundGfx
 
@@ -448,7 +470,11 @@ No docblock yet.
 static void pagebackgroundGfx(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the background, border and title of a page.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### splitMessageStart
 
@@ -456,7 +482,15 @@ No docblock yet.
 void splitMessageStart(int idx, int val, const char *str);
 ```
 
-No docblock yet.
+Starts a message in one of the split screen message slots.
+
+Parameters:
+
+- `idx`: Slot index.
+- `val`: Message type or timing value.
+- `str`: Text of the message.
+
+Note: Text is cut to 255 characters.
 
 ### splitMessageClear
 
@@ -464,7 +498,11 @@ No docblock yet.
 void splitMessageClear(int idx);
 ```
 
-No docblock yet.
+Clears a split screen message slot.
+
+Parameters:
+
+- `idx`: Slot index.
 
 ### splitMessageDraw
 
@@ -472,7 +510,11 @@ No docblock yet.
 void splitMessageDraw(int idx);
 ```
 
-No docblock yet.
+Draws the message of a split screen slot.
+
+Parameters:
+
+- `idx`: Slot index.
 
 ### splitMessageTick
 
@@ -480,7 +522,13 @@ No docblock yet.
 int splitMessageTick(int idx);
 ```
 
-No docblock yet.
+Advances the message of a split screen slot and handles its control markers.
+
+Parameters:
+
+- `idx`: Slot index.
+
+Returns: 1 when the message finished, else 0.
 
 ### SetWindow
 
@@ -488,7 +536,15 @@ No docblock yet.
 void SetWindow(int player, int players, int draw);
 ```
 
-No docblock yet.
+Sets the screen window for one player of a split screen layout.
+
+Parameters:
+
+- `player`: Player index.
+- `players`: Total number of players.
+- `draw`: Non zero to also set the drawing offset.
+
+Note: The screen height is 256 in eu and 224 in the other versions.
 
 ### splitpageDraw
 
@@ -496,7 +552,12 @@ No docblock yet.
 void splitpageDraw(PageInfo *page, PageDef40 *def);
 ```
 
-No docblock yet.
+Draws the pages of the secondary players in their own windows.
+
+Parameters:
+
+- `page`: Page being drawn.
+- `def`: Page definition.
 
 ### splitpageTick
 
@@ -504,7 +565,12 @@ No docblock yet.
 void splitpageTick(PageInfo *page, PageDef40 *def);
 ```
 
-No docblock yet.
+Ticks the pages of the secondary players and keeps the title bar flag in sync.
+
+Parameters:
+
+- `page`: Page being ticked.
+- `def`: Page definition.
 
 ### splitpageInit
 
@@ -512,7 +578,11 @@ No docblock yet.
 void splitpageInit(void *def);
 ```
 
-No docblock yet.
+Prepares the secondary players for a split page.
+
+Parameters:
+
+- `def`: Page definition.
 
 ### displayoffsetx_onchange
 
@@ -520,7 +590,11 @@ No docblock yet.
 void displayoffsetx_onchange(int *val);
 ```
 
-No docblock yet.
+Applies the horizontal display offset option to both display buffers.
+
+Parameters:
+
+- `val`: Option value.
 
 ### musicvolume_onchange
 
@@ -528,7 +602,7 @@ No docblock yet.
 void musicvolume_onchange(void);
 ```
 
-No docblock yet.
+Applies a change of the music volume option.
 
 ### cheatOption
 
@@ -536,7 +610,13 @@ No docblock yet.
 char *cheatOption(int idx);
 ```
 
-No docblock yet.
+Gets the text of the cheats menu item.
+
+Parameters:
+
+- `idx`: Selector, 0 for none.
+
+Returns: Text of the entry.
 
 ### messageGetState
 
@@ -544,7 +624,13 @@ No docblock yet.
 int messageGetState(int idx);
 ```
 
-No docblock yet.
+Gets the state of a message box.
+
+Parameters:
+
+- `idx`: Message box index.
+
+Returns: State value, non zero once the box is done.
 
 ### message_pageDraw
 
@@ -552,7 +638,7 @@ No docblock yet.
 void message_pageDraw(void);
 ```
 
-No docblock yet.
+Draws the message box page.
 
 ### defaultmessagetick
 
@@ -560,7 +646,13 @@ No docblock yet.
 int defaultmessagetick(int pad);
 ```
 
-No docblock yet.
+Default message wait that ends on a press of the confirm or cancel buttons.
+
+Parameters:
+
+- `pad`: Controller whose buttons are tested.
+
+Returns: 1 when a button was pressed, else 0.
 
 ### message_pageTick
 
@@ -568,7 +660,7 @@ No docblock yet.
 void message_pageTick(void);
 ```
 
-No docblock yet.
+Ticks the message box and records whether it is done.
 
 ### frontStartMessage
 
@@ -576,7 +668,14 @@ No docblock yet.
 void frontStartMessage(int arg, unsigned char *text, int colour, int (*func)(int));
 ```
 
-No docblock yet.
+Opens a message box page.
+
+Parameters:
+
+- `arg`: Argument passed to the wait function.
+- `text`: Text of the message.
+- `colour`: Packed text color.
+- `func`: Wait function that returns non zero to close, or null for the default.
 
 ### GetPlayerDialogTitle
 
@@ -584,7 +683,14 @@ No docblock yet.
 char *GetPlayerDialogTitle(int player, const char *title);
 ```
 
-No docblock yet.
+Builds a dialog title with the player number appended in multiplayer.
+
+Parameters:
+
+- `player`: Player index.
+- `title`: Base title.
+
+Returns: Title text in a shared buffer.
 
 ### GetPlayerSignOnMessage
 
@@ -592,7 +698,14 @@ No docblock yet.
 char *GetPlayerSignOnMessage(int player, const char *message);
 ```
 
-No docblock yet.
+Builds a sign on message with the player number added in multiplayer.
+
+Parameters:
+
+- `player`: Player index.
+- `message`: Base message.
+
+Returns: Message text in a shared buffer.
 
 ### signonLoadRetry
 
@@ -600,7 +713,11 @@ No docblock yet.
 void signonLoadRetry(void *p);
 ```
 
-No docblock yet.
+Starts or restarts reading the profile of a player from the memory card.
+
+Parameters:
+
+- `p`: Player index.
 
 ### signonLoadStart
 
@@ -608,7 +725,11 @@ No docblock yet.
 void signonLoadStart(void *p);
 ```
 
-No docblock yet.
+Starts loading a profile after rechecking the memory cards.
+
+Parameters:
+
+- `p`: Player index.
 
 ### corruptLoadMessage
 
@@ -616,7 +737,11 @@ No docblock yet.
 void corruptLoadMessage(int player);
 ```
 
-No docblock yet.
+Shows the message for a corrupt save file.
+
+Parameters:
+
+- `player`: Player index.
 
 ### signonLoadTick
 
@@ -624,7 +749,13 @@ No docblock yet.
 int signonLoadTick(int player);
 ```
 
-No docblock yet.
+Steps the memory card load of a profile and reports when it finishes.
+
+Parameters:
+
+- `player`: Player index.
+
+Returns: 1 when the load is done, else 0.
 
 ### signonUpdateStart
 
@@ -632,7 +763,11 @@ No docblock yet.
 void signonUpdateStart(int player);
 ```
 
-No docblock yet.
+Prepares the state machine that saves the profile of a player.
+
+Parameters:
+
+- `player`: Player index.
 
 ### signonUpdateTick
 
@@ -640,7 +775,13 @@ No docblock yet.
 int signonUpdateTick(int player);
 ```
 
-No docblock yet.
+Steps the memory card save of a profile and reports when it finishes.
+
+Parameters:
+
+- `player`: Player index.
+
+Returns: 1 when the save is done, else 0.
 
 ### signonDeleteStart
 
@@ -648,7 +789,11 @@ No docblock yet.
 void signonDeleteStart(int player);
 ```
 
-No docblock yet.
+Prepares the state machine that deletes a profile from the memory card.
+
+Parameters:
+
+- `player`: Player index.
 
 ### signonDeleteTick
 
@@ -656,7 +801,13 @@ No docblock yet.
 int signonDeleteTick(int player);
 ```
 
-No docblock yet.
+Steps the memory card delete of a profile and reports when it finishes.
+
+Parameters:
+
+- `player`: Player index.
+
+Returns: 1 when the delete is done, else 0.
 
 ### frontmpgGetGunComboNum
 
@@ -664,7 +815,13 @@ No docblock yet.
 int frontmpgGetGunComboNum(int idx);
 ```
 
-No docblock yet.
+Gets the gun combo of the selected weapon set at an index.
+
+Parameters:
+
+- `idx`: Index in the set.
+
+Returns: Combo number, or 0 for an empty entry.
 
 ### weaponsetAvail
 
@@ -672,7 +829,15 @@ No docblock yet.
 int weaponsetAvail(int set);
 ```
 
-No docblock yet.
+Tells whether a weapon set is unlocked.
+
+Parameters:
+
+- `set`: Weapon set index.
+
+Returns: 1 when available, else 0.
+
+Note: Only the last set depends on an unlock.
 
 ### weaponSetDec
 
@@ -680,7 +845,7 @@ No docblock yet.
 void weaponSetDec(void);
 ```
 
-No docblock yet.
+Selects the previous available weapon set, wrapping around.
 
 ### weaponSetInc
 
@@ -688,7 +853,7 @@ No docblock yet.
 void weaponSetInc(void);
 ```
 
-No docblock yet.
+Selects the next available weapon set, wrapping around.
 
 ### weapons_pageDraw
 
@@ -696,7 +861,13 @@ No docblock yet.
 void weapons_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the weapon list page.
+
+Parameters:
+
+- `page`: Page being drawn.
+
+Note: Row layout constants differ for eu.
 
 ### checkNoGuns
 
@@ -704,7 +875,9 @@ No docblock yet.
 int checkNoGuns(void);
 ```
 
-No docblock yet.
+Stub test for a weapon set with no guns.
+
+Returns: Always 0.
 
 ### weapons_pageTick
 
@@ -712,7 +885,11 @@ No docblock yet.
 void weapons_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the weapon list page, handling toggles of each weapon.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### chrsets_pageDraw
 
@@ -720,7 +897,13 @@ No docblock yet.
 void chrsets_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the character set page with its team columns.
+
+Parameters:
+
+- `page`: Page being drawn.
+
+Note: Row layout constants differ for eu.
 
 ### botsetInit
 
@@ -728,7 +911,11 @@ No docblock yet.
 void botsetInit(int set);
 ```
 
-No docblock yet.
+Fills the bot character list from a preset bot set.
+
+Parameters:
+
+- `set`: Bot set index.
 
 ### chrsetDec
 
@@ -736,7 +923,7 @@ No docblock yet.
 void chrsetDec(void);
 ```
 
-No docblock yet.
+Selects the previous available character set, wrapping around.
 
 ### chrsetInc
 
@@ -744,7 +931,7 @@ No docblock yet.
 void chrsetInc(void);
 ```
 
-No docblock yet.
+Selects the next available character set, wrapping around.
 
 ### chrsets_pageTick
 
@@ -752,7 +939,11 @@ No docblock yet.
 void chrsets_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the character set page, handling the choice of players and bots.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### checkUnavailableThings
 
@@ -760,7 +951,7 @@ No docblock yet.
 void checkUnavailableThings(void);
 ```
 
-No docblock yet.
+Drops chosen characters and weapons that are not available.
 
 ### numAllowedTeams
 
@@ -768,7 +959,9 @@ No docblock yet.
 int numAllowedTeams(void);
 ```
 
-No docblock yet.
+Counts the teams the current mode allows.
+
+Returns: Number of allowed teams.
 
 ### checkAllowedTeams
 
@@ -776,7 +969,7 @@ No docblock yet.
 void checkAllowedTeams(void);
 ```
 
-No docblock yet.
+Computes which teams the current mode and map allow.
 
 ### countBots
 
@@ -784,7 +977,13 @@ No docblock yet.
 int countBots(int team);
 ```
 
-No docblock yet.
+Counts the active bots in a team or in all allowed teams.
+
+Parameters:
+
+- `team`: Team number, or 0 for every team.
+
+Returns: Number of bots.
 
 ### selectableTeam
 
@@ -792,7 +991,13 @@ No docblock yet.
 int selectableTeam(int team);
 ```
 
-No docblock yet.
+Tells whether a team can be chosen in the current mode.
+
+Parameters:
+
+- `team`: Team number.
+
+Returns: 1 when selectable, else 0.
 
 ### onlyoneselectableteam
 
@@ -800,7 +1005,9 @@ No docblock yet.
 int onlyoneselectableteam(void);
 ```
 
-No docblock yet.
+Tells whether exactly one team can be chosen.
+
+Returns: The number of the team when there is one, else 0.
 
 ### checkOkToGo
 
@@ -808,7 +1015,9 @@ No docblock yet.
 int checkOkToGo(void);
 ```
 
-No docblock yet.
+Checks that the match setup can start, and shows a message when it cannot.
+
+Returns: 1 when the match may start, else 0.
 
 ### drawTeamPlayers
 
@@ -816,7 +1025,13 @@ No docblock yet.
 void drawTeamPlayers(int team, int *x, int y);
 ```
 
-No docblock yet.
+Draws the icons of the human players of a team.
+
+Parameters:
+
+- `team`: Team number.
+- `x`: Horizontal cursor, advanced for each icon.
+- `y`: Top edge, or negative to only advance the cursor.
 
 ### drawTeamBots
 
@@ -824,7 +1039,14 @@ No docblock yet.
 void drawTeamBots(int team, int *x, int y, int flag);
 ```
 
-No docblock yet.
+Draws the icons of the bots of a team.
+
+Parameters:
+
+- `team`: Team number.
+- `x`: Horizontal cursor, advanced for each icon.
+- `y`: Top edge, or negative to only advance the cursor.
+- `flag`: Drawing flag passed to the icon draw.
 
 ### drawBotSet
 
@@ -832,7 +1054,12 @@ No docblock yet.
 void drawBotSet(int x, int y);
 ```
 
-No docblock yet.
+Draws the bot set label and its icons.
+
+Parameters:
+
+- `x`: Left edge in pixels.
+- `y`: Top edge in pixels.
 
 ### drawLittleGuys
 
@@ -840,7 +1067,7 @@ No docblock yet.
 void drawLittleGuys(void);
 ```
 
-No docblock yet.
+Draws the rows of small character icons for each team.
 
 ### drawWarning
 
@@ -848,7 +1075,13 @@ No docblock yet.
 void drawWarning(int x, int y, char *msg);
 ```
 
-No docblock yet.
+Draws a flashing warning with an icon.
+
+Parameters:
+
+- `x`: Left edge in pixels.
+- `y`: Top edge in pixels.
+- `msg`: Warning text.
 
 ### audiovideo_pageDraw
 
@@ -856,7 +1089,11 @@ No docblock yet.
 void audiovideo_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the audio and video options page and the screen position guide.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### audiovideo_pageTick
 
@@ -864,7 +1101,11 @@ No docblock yet.
 void audiovideo_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the audio and video options page.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### tlhAdjustChrPosition
 
@@ -872,7 +1113,11 @@ No docblock yet.
 void tlhAdjustChrPosition(CharProp *p);
 ```
 
-No docblock yet.
+Nudges the stage position of characters whose model is off center.
+
+Parameters:
+
+- `p`: Stage prop of the character.
 
 ### selectChar
 
@@ -880,7 +1125,12 @@ No docblock yet.
 void selectChar(int player, int chr);
 ```
 
-No docblock yet.
+Puts a character on the stage of a player.
+
+Parameters:
+
+- `player`: Player index.
+- `chr`: Character number.
 
 ### rotateChar
 
@@ -888,7 +1138,12 @@ No docblock yet.
 void rotateChar(CharProp *p, float angle);
 ```
 
-No docblock yet.
+Turns a stage character to an angle.
+
+Parameters:
+
+- `p`: Stage prop of the character.
+- `angle`: New angle in degrees.
 
 ### drawChar
 
@@ -896,7 +1151,11 @@ No docblock yet.
 void drawChar(CharProp *p);
 ```
 
-No docblock yet.
+Draws the stage character with its transform.
+
+Parameters:
+
+- `p`: Stage prop of the character.
 
 ### drawSelectCharArrows
 
@@ -904,7 +1163,12 @@ No docblock yet.
 void drawSelectCharArrows(int y, char *text);
 ```
 
-No docblock yet.
+Draws the left and right arrows around the character name.
+
+Parameters:
+
+- `y`: Top edge in pixels.
+- `text`: Name text that sets the arrow spacing, or null.
 
 ### drawCharName
 
@@ -912,7 +1176,14 @@ No docblock yet.
 void drawCharName(PageInfo *page, u16 id, char *name, int selected);
 ```
 
-No docblock yet.
+Draws the name of a character in the box of a page.
+
+Parameters:
+
+- `page`: Page holding the box.
+- `id`: Box id.
+- `name`: Name text.
+- `selected`: Non zero when the character is selected.
 
 ### chrplayer_pageDraw
 
@@ -920,7 +1191,11 @@ No docblock yet.
 void chrplayer_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the character select page of one player.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### resetchrprops
 
@@ -928,7 +1203,7 @@ No docblock yet.
 void resetchrprops(void);
 ```
 
-No docblock yet.
+Deletes the stage props of all players.
 
 ### chrplayer_pageTick
 
@@ -936,7 +1211,11 @@ No docblock yet.
 void chrplayer_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the character select page of one player, handling choice, team and confirm.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### characterselect_pageDraw
 
@@ -944,7 +1223,11 @@ No docblock yet.
 void characterselect_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the arcade character select page.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### characterselect_pageDrawAfter
 
@@ -952,7 +1235,9 @@ No docblock yet.
 void characterselect_pageDrawAfter(void);
 ```
 
-No docblock yet.
+Restores the full screen window after the split pages are drawn.
+
+Note: The window height is 256 in eu and 224 in the other versions.
 
 ### characterselect_pageTick
 
@@ -960,7 +1245,11 @@ No docblock yet.
 void characterselect_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the arcade character select page.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### fxCreateStage
 
@@ -968,7 +1257,11 @@ No docblock yet.
 void fxCreateStage(int player);
 ```
 
-No docblock yet.
+Creates the stage prop and camera of a player.
+
+Parameters:
+
+- `player`: Player index.
 
 ### fxSelectCharReset
 
@@ -976,7 +1269,7 @@ No docblock yet.
 void fxSelectCharReset(void);
 ```
 
-No docblock yet.
+Resets the stage animation state of all players.
 
 ### fxSelectCharLeft
 
@@ -984,7 +1277,11 @@ No docblock yet.
 void fxSelectCharLeft(int story);
 ```
 
-No docblock yet.
+Selects the previous character on the stage.
+
+Parameters:
+
+- `story`: Non zero in story mode, where the choice swaps between two characters.
 
 ### fxSelectCharRight
 
@@ -992,7 +1289,11 @@ No docblock yet.
 void fxSelectCharRight(int story);
 ```
 
-No docblock yet.
+Selects the next character on the stage.
+
+Parameters:
+
+- `story`: Non zero in story mode, where the choice swaps between two characters.
 
 ### actingsoundStop
 
@@ -1000,7 +1301,11 @@ No docblock yet.
 void actingsoundStop(int idx);
 ```
 
-No docblock yet.
+Stops the acting sound of a player.
+
+Parameters:
+
+- `idx`: Player index.
 
 ### fxSelectCharInit
 
@@ -1008,7 +1313,12 @@ No docblock yet.
 void fxSelectCharInit(int player, int chr);
 ```
 
-No docblock yet.
+Starts the stage transition to a new character.
+
+Parameters:
+
+- `player`: Player index.
+- `chr`: Character number.
 
 ### fxSelectCharTick
 
@@ -1016,7 +1326,11 @@ No docblock yet.
 void fxSelectCharTick(int story);
 ```
 
-No docblock yet.
+Advances the stage transition and animation of a player's character.
+
+Parameters:
+
+- `story`: Non zero in story mode.
 
 ### fxSelectCharGfx
 
@@ -1024,7 +1338,7 @@ No docblock yet.
 void fxSelectCharGfx(void);
 ```
 
-No docblock yet.
+Draws the stage character and the camera flash.
 
 ### fxSelectCharFlashInit
 
@@ -1032,7 +1346,11 @@ No docblock yet.
 void fxSelectCharFlashInit(int idx);
 ```
 
-No docblock yet.
+Starts the camera flash of a player and plays its sound.
+
+Parameters:
+
+- `idx`: Player index.
 
 ### gameoptionsMake
 
@@ -1040,7 +1358,7 @@ No docblock yet.
 void gameoptionsMake(void);
 ```
 
-No docblock yet.
+Sets the default game options and mode option tables.
 
 ### getGameModeOptions
 
@@ -1048,7 +1366,11 @@ No docblock yet.
 void getGameModeOptions(int idx);
 ```
 
-No docblock yet.
+Loads the saved options of a game mode into the option variables.
+
+Parameters:
+
+- `idx`: Game mode index.
 
 ### storeGameModeOptions
 
@@ -1056,7 +1378,11 @@ No docblock yet.
 void storeGameModeOptions(int idx);
 ```
 
-No docblock yet.
+Saves the option variables into the options of a game mode.
+
+Parameters:
+
+- `idx`: Game mode index.
 
 ### arcadeoptions_pageDraw
 
@@ -1064,7 +1390,11 @@ No docblock yet.
 void arcadeoptions_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the arcade options page.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### arcadeoptions_pageTick
 
@@ -1072,7 +1402,11 @@ No docblock yet.
 void arcadeoptions_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the arcade options page and shows the hint of the focused item.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### cheatOnChange
 
@@ -1080,7 +1414,11 @@ No docblock yet.
 void cheatOnChange(int *val);
 ```
 
-No docblock yet.
+Applies a change of a cheat option, turning off the cheats that conflict with it.
+
+Parameters:
+
+- `val`: Changed option value.
 
 ### cheats_pageDraw
 
@@ -1088,7 +1426,11 @@ No docblock yet.
 void cheats_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the cheats page with its scroll arrows.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### cheats_pageTick
 
@@ -1096,7 +1438,11 @@ No docblock yet.
 void cheats_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the cheats page, listing the cheats that the mode allows.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### arcade_mmload_pageDraw
 
@@ -1104,7 +1450,13 @@ No docblock yet.
 void arcade_mmload_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the map file picker page.
+
+Parameters:
+
+- `page`: Page being drawn.
+
+Note: The list height is 180 in eu and 160 in the other versions.
 
 ### arcade_mmload_pageTick
 
@@ -1112,7 +1464,11 @@ No docblock yet.
 void arcade_mmload_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the map file picker, which reads the map directory and loads the chosen map.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### tileset_onchange
 
@@ -1120,7 +1476,13 @@ No docblock yet.
 void tileset_onchange(u16 *val);
 ```
 
-No docblock yet.
+Stores a changed tile set option in the loaded map file.
+
+Parameters:
+
+- `val`: New option value.
+
+Note: Does nothing unless a map file is loaded.
 
 ### arcade_pageDraw
 
@@ -1128,7 +1490,11 @@ No docblock yet.
 void arcade_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the arcade mode page.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### arcade_pageTick
 
@@ -1136,7 +1502,11 @@ No docblock yet.
 void arcade_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the arcade mode page and picks the game mode and level.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### storychrsel_pageDraw
 
@@ -1144,7 +1514,11 @@ No docblock yet.
 void storychrsel_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the story character select page of one player.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### storychrsel_pageTick
 
@@ -1152,7 +1526,11 @@ No docblock yet.
 void storychrsel_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the story character select page of one player.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### storychr_pageDraw
 
@@ -1160,7 +1538,11 @@ No docblock yet.
 void storychr_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the story character select page.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### storychr_pageTick
 
@@ -1168,7 +1550,11 @@ No docblock yet.
 void storychr_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the story character select page.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### story_pageDraw
 
@@ -1176,7 +1562,11 @@ No docblock yet.
 void story_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the story level select page with its times.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### storyDifficultyAvail
 
@@ -1184,7 +1574,16 @@ No docblock yet.
 int storyDifficultyAvail(int lvl, int diff);
 ```
 
-No docblock yet.
+Tells whether a story difficulty is unlocked on a level.
+
+Parameters:
+
+- `lvl`: Level number.
+- `diff`: Difficulty.
+
+Returns: 1 when available, else 0.
+
+Note: Levels below 3 and the unlock cheat always pass.
 
 ### story_pageTick
 
@@ -1192,7 +1591,11 @@ No docblock yet.
 static void story_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the story level select page.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### challengechr_pageDraw
 
@@ -1200,7 +1603,11 @@ No docblock yet.
 void challengechr_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the challenge character page.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### challengechr_pageTick
 
@@ -1208,7 +1615,11 @@ No docblock yet.
 void challengechr_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the challenge character page.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### challenge_pageDraw
 
@@ -1216,7 +1627,11 @@ No docblock yet.
 void challenge_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the challenge select page with its records.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### challenge_pageTick
 
@@ -1224,7 +1639,11 @@ No docblock yet.
 static void challenge_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the challenge select page.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### statistics_pageDraw
 
@@ -1232,7 +1651,11 @@ No docblock yet.
 void statistics_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the statistics page with its categories and the favorites of a player.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### statistics_pageDrawInfo
 
@@ -1240,7 +1663,19 @@ No docblock yet.
 void statistics_pageDrawInfo(int left, int right, u32 colour, LifeStats *stats, int type, int category, int player);
 ```
 
-No docblock yet.
+Draws one statistics panel with the figures of a player.
+
+Parameters:
+
+- `left`: Left edge in pixels.
+- `right`: Right edge in pixels.
+- `colour`: Packed color of the panel.
+- `stats`: Lifetime stats to show.
+- `type`: Kind of panel to draw.
+- `category`: Category of figures to list.
+- `player`: Player whose stats are shown.
+
+Note: The row step is 11 pixels in eu and a different value elsewhere.
 
 ### statistics_pageTick
 
@@ -1248,7 +1683,11 @@ No docblock yet.
 void statistics_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the statistics page and its player and category choices.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### gametype_pageDraw
 
@@ -1256,7 +1695,11 @@ No docblock yet.
 void gametype_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the game type page.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### gametype_pageTick
 
@@ -1264,7 +1707,11 @@ No docblock yet.
 void gametype_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the game type page and shows the hint of the focused item.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### makesignonmenu
 
@@ -1272,7 +1719,7 @@ No docblock yet.
 void makesignonmenu(void);
 ```
 
-No docblock yet.
+Builds the profile list menu from the profiles in the main list.
 
 ### signonplr_pageDraw
 
@@ -1280,7 +1727,11 @@ No docblock yet.
 void signonplr_pageDraw(PageInfo *input);
 ```
 
-No docblock yet.
+Draws the sign on page of one player with the profile list and the delete confirmation.
+
+Parameters:
+
+- `input`: Page being drawn.
 
 ### signonplr_pageTick
 
@@ -1288,7 +1739,11 @@ No docblock yet.
 void signonplr_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the sign on page of one player, handling profile choice, creation and delete.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### signon_pageDrawBefore
 
@@ -1296,7 +1751,11 @@ No docblock yet.
 void signon_pageDrawBefore(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the background and the secondary players of the sign on page.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### soZoomStart
 
@@ -1304,7 +1763,13 @@ No docblock yet.
 void soZoomStart(int player);
 ```
 
-No docblock yet.
+Starts the zoom of the sign on page into the split screen layout.
+
+Parameters:
+
+- `player`: Player index.
+
+Note: The layout constants differ for eu.
 
 ### soZoomGfx
 
@@ -1312,7 +1777,9 @@ No docblock yet.
 void soZoomGfx(void);
 ```
 
-No docblock yet.
+Draws the zoom frame of the sign on page.
+
+Note: The frame edges differ for eu.
 
 ### signon_pageDrawAfter
 
@@ -1320,7 +1787,7 @@ No docblock yet.
 void signon_pageDrawAfter(void);
 ```
 
-No docblock yet.
+Draws the zoom frame or the delete message of the sign on page.
 
 ### signon_pageTick
 
@@ -1328,7 +1795,11 @@ No docblock yet.
 void signon_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the main sign on page, which steps through load, update and delete for each player.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### nplayers_pageGfx
 
@@ -1336,7 +1807,11 @@ No docblock yet.
 void nplayers_pageGfx(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the player count page.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### nplayers_pageTick
 
@@ -1344,7 +1819,11 @@ No docblock yet.
 void nplayers_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the player count page, which follows the number of connected controllers.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### setlastgamemodepage
 
@@ -1352,7 +1831,7 @@ No docblock yet.
 void setlastgamemodepage(void);
 ```
 
-No docblock yet.
+Restores the menu tree position of the last game mode played.
 
 ### setStatsUpdatePage
 
@@ -1360,7 +1839,9 @@ No docblock yet.
 int setStatsUpdatePage(void);
 ```
 
-No docblock yet.
+Starts the stats update page when a profile needs saving.
+
+Returns: 1 when the page was started, else 0.
 
 ### statsupdate_pageDraw
 
@@ -1368,7 +1849,11 @@ No docblock yet.
 void statsupdate_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the stats update page and its message.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### statsupdate_pageTick
 
@@ -1376,7 +1861,11 @@ No docblock yet.
 void statsupdate_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the stats update page, which saves the profiles and then moves on.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### goodiesGetMisc
 
@@ -1384,7 +1873,9 @@ No docblock yet.
 int goodiesGetMisc(void);
 ```
 
-No docblock yet.
+Collects the miscellaneous unlock flags, such as the last weapon set and challenge mode.
+
+Returns: Bit mask of the unlocked items.
 
 ### goodiesGetLevels
 
@@ -1392,7 +1883,9 @@ No docblock yet.
 int goodiesGetLevels(void);
 ```
 
-No docblock yet.
+Collects the unlocked levels.
+
+Returns: Bit mask with one bit per level number.
 
 ### goodiesGetAvailableChrs
 
@@ -1400,7 +1893,11 @@ No docblock yet.
 void goodiesGetAvailableChrs(u8 *buf);
 ```
 
-No docblock yet.
+Collects the available characters into a bit set.
+
+Parameters:
+
+- `buf`: Receives the bit set of three words.
 
 ### goodiesGetPlayableChrs
 
@@ -1408,7 +1905,11 @@ No docblock yet.
 void goodiesGetPlayableChrs(u8 *buf);
 ```
 
-No docblock yet.
+Collects the playable characters into a bit set.
+
+Parameters:
+
+- `buf`: Receives the bit set of three words.
 
 ### goodiesGetBotSets
 
@@ -1416,7 +1917,9 @@ No docblock yet.
 int goodiesGetBotSets(void);
 ```
 
-No docblock yet.
+Collects the unlocked bot sets.
+
+Returns: Bit mask with the bot sets at bits 9 to 16.
 
 ### frontmpgStoreGoodies
 
@@ -1424,7 +1927,7 @@ No docblock yet.
 void frontmpgStoreGoodies(void);
 ```
 
-No docblock yet.
+Saves the current set of unlocks so a later call can detect new ones.
 
 ### frontmpgNewGoodies
 
@@ -1432,7 +1935,9 @@ No docblock yet.
 int frontmpgNewGoodies(void);
 ```
 
-No docblock yet.
+Tells whether anything was unlocked since the last store.
+
+Returns: 1 when there is a new unlock, else 0.
 
 ### getNextGoodieString
 
@@ -1440,7 +1945,9 @@ No docblock yet.
 char *getNextGoodieString(void);
 ```
 
-No docblock yet.
+Gets the announcement text for the next new unlock and records it as seen.
+
+Returns: Text of the announcement, or null when none is new.
 
 ### goodieMessage
 
@@ -1448,7 +1955,11 @@ No docblock yet.
 void goodieMessage(char *msg);
 ```
 
-No docblock yet.
+Starts or cancels the unlock announcement.
+
+Parameters:
+
+- `msg`: Text to show, or null to cancel.
 
 ### goodieMessageGfx
 
@@ -1456,7 +1967,14 @@ No docblock yet.
 void goodieMessageGfx(int frame, u32 color);
 ```
 
-No docblock yet.
+Draws the unlock announcement with a fade.
+
+Parameters:
+
+- `frame`: Frame count since it began.
+- `color`: Packed color.
+
+Note: Timing assumes 50 frames per second in eu and 60 in the other versions.
 
 ### goodies_pageGfx
 
@@ -1464,7 +1982,9 @@ No docblock yet.
 void goodies_pageGfx(void);
 ```
 
-No docblock yet.
+Draws the unlock announcement page.
+
+Note: Timing constants differ for eu.
 
 ### goodies_pageTick
 
@@ -1472,7 +1992,9 @@ No docblock yet.
 void goodies_pageTick(void);
 ```
 
-No docblock yet.
+Ticks the unlock announcement page and steps to the next one.
+
+Note: Timing constants differ for eu.
 
 ### frontmpgSetGoodiesPage
 
@@ -1480,7 +2002,7 @@ No docblock yet.
 void frontmpgSetGoodiesPage(void);
 ```
 
-No docblock yet.
+Shows the unlock announcement page with the next announcement.
 
 ### demoplaybackTick
 
@@ -1488,7 +2010,9 @@ No docblock yet.
 void demoplaybackTick(void);
 ```
 
-No docblock yet.
+Counts idle time in the menu and starts a demo when it runs out.
+
+Note: The idle time is 4500 frames in eu and 5400 elsewhere, and any button press resets it.
 
 ### frontmpgMake
 
@@ -1496,7 +2020,7 @@ No docblock yet.
 void frontmpgMake(void);
 ```
 
-No docblock yet.
+Sets the multiplayer front end up at boot.
 
 ### frontmpgPreload
 
@@ -1504,7 +2028,7 @@ No docblock yet.
 void frontmpgPreload(void);
 ```
 
-No docblock yet.
+Queues the assets of the front end and its stage props.
 
 ### frontmpgReset
 
@@ -1512,7 +2036,7 @@ No docblock yet.
 void frontmpgReset(void);
 ```
 
-No docblock yet.
+Sets up the front end state for a new visit, including colors and the starting page.
 
 ### frontmpgEnd
 
@@ -1520,7 +2044,7 @@ No docblock yet.
 void frontmpgEnd(void);
 ```
 
-No docblock yet.
+Deletes the stage props at the end of the front end.
 
 ### frontmpgSetFlags
 
@@ -1528,7 +2052,11 @@ No docblock yet.
 void frontmpgSetFlags(int flags);
 ```
 
-No docblock yet.
+Sets flag bits of the multiplayer front end.
+
+Parameters:
+
+- `flags`: Flag bits to set.
 
 ### settingsToMenus
 
@@ -1536,7 +2064,7 @@ No docblock yet.
 void settingsToMenus(void);
 ```
 
-No docblock yet.
+Copies the saved display setting into the menu variable.
 
 ### menusToSettings
 
@@ -1544,7 +2072,7 @@ No docblock yet.
 void menusToSettings(void);
 ```
 
-No docblock yet.
+Copies the menu variable into the saved display setting.
 
 ### frontmpgStartGame
 
@@ -1552,7 +2080,7 @@ No docblock yet.
 void frontmpgStartGame(void);
 ```
 
-No docblock yet.
+Builds the game parameters from the front end choices and starts the match.
 
 ### animStopImmediately
 
@@ -1560,7 +2088,7 @@ No docblock yet.
 void animStopImmediately(void);
 ```
 
-No docblock yet.
+Stops the character animations of all players and returns them to a rest pose.
 
 ### animTick
 
@@ -1568,7 +2096,11 @@ No docblock yet.
 void animTick(PageInfo *page);
 ```
 
-No docblock yet.
+Advances the stage character animation and its sound for the current player.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ---
 

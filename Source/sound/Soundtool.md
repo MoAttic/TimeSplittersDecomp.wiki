@@ -120,7 +120,7 @@ No docblock yet.
 void calcPitches(void);
 ```
 
-No docblock yet.
+Fills the pitch table for six octaves of twelve notes with eight fine steps each.
 
 ### getNote
 
@@ -128,7 +128,13 @@ No docblock yet.
 int getNote(u16 pitch);
 ```
 
-No docblock yet.
+Finds the note index whose pitch range holds a pitch value.
+
+Parameters:
+
+- `pitch`: Pitch value.
+
+Returns: Note index, or the end of the table when none matches.
 
 ### setcursound
 
@@ -136,7 +142,11 @@ No docblock yet.
 void setcursound(int s);
 ```
 
-No docblock yet.
+Selects a sound in the tool and loads its envelope.
+
+Parameters:
+
+- `s`: Sound number.
 
 ### sounddataSave
 
@@ -144,7 +154,7 @@ No docblock yet.
 void sounddataSave(void);
 ```
 
-No docblock yet.
+Writes the edited sound definitions back to the sound data source file.
 
 ### menutick
 
@@ -152,7 +162,12 @@ No docblock yet.
 static void menutick(PageInfo *page, Menu *m);
 ```
 
-No docblock yet.
+Tick of the menu items of the sound tool pages.
+
+Parameters:
+
+- `page`: Page being ticked.
+- `m`: Menu of the page.
 
 ### pagedrawbg
 
@@ -160,7 +175,12 @@ No docblock yet.
 void pagedrawbg(PageInfo *page, char *title);
 ```
 
-No docblock yet.
+Draws the background box and title of a sound tool page.
+
+Parameters:
+
+- `page`: Page being drawn.
+- `title`: Title text.
 
 ### soundselect_pageDraw
 
@@ -168,7 +188,11 @@ No docblock yet.
 void soundselect_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the sound select page.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### soundselect_pageTick
 
@@ -176,7 +200,11 @@ No docblock yet.
 void soundselect_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Tick of the sound select page that scrolls and picks a sound.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### message_pageDraw
 
@@ -184,7 +212,7 @@ No docblock yet.
 static void message_pageDraw(void);
 ```
 
-No docblock yet.
+Draws the message page of the sound tool.
 
 ### defaultmessagetick
 
@@ -192,7 +220,9 @@ No docblock yet.
 static int defaultmessagetick(void);
 ```
 
-No docblock yet.
+Default message wait that ends on a button press.
+
+Returns: 1 when a button was pressed, else 0.
 
 ### message_pageTick
 
@@ -200,7 +230,7 @@ No docblock yet.
 static void message_pageTick(void);
 ```
 
-No docblock yet.
+Ticks the message page and pops it when its wait function ends.
 
 ### startMessage
 
@@ -208,7 +238,13 @@ No docblock yet.
 void startMessage(char *msg, u32 col, int (*fn)(void));
 ```
 
-No docblock yet.
+Opens a message box page.
+
+Parameters:
+
+- `msg`: Message text.
+- `col`: Packed text color.
+- `fn`: Wait function that returns non zero to close, or null.
 
 ### envelope_draw
 
@@ -216,7 +252,11 @@ No docblock yet.
 void envelope_draw(FrontBox *box);
 ```
 
-No docblock yet.
+Draws the ADSR envelope of the current sound as a curve in a box.
+
+Parameters:
+
+- `box`: Box to draw into.
 
 ### adsrvalue_draw
 
@@ -224,7 +264,11 @@ No docblock yet.
 void adsrvalue_draw(FrontBox *box);
 ```
 
-No docblock yet.
+Draws the ADSR values of the current sound as text in a box.
+
+Parameters:
+
+- `box`: Box to draw into.
 
 ### main_pageDraw
 
@@ -232,7 +276,11 @@ No docblock yet.
 void main_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the main page of the sound tool, with note, pitch and sound details.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### main_pageTick
 
@@ -240,7 +288,11 @@ No docblock yet.
 static void main_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Tick of the main sound tool page, handling sound choice and value edits.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### soundtoolStart
 
@@ -248,7 +300,7 @@ No docblock yet.
 void soundtoolStart(void);
 ```
 
-No docblock yet.
+Opens the sound tool and shows its main page.
 
 ---
 

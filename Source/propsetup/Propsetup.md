@@ -48,7 +48,9 @@ No docblock yet.
 char *propFileInName(void);
 ```
 
-No docblock yet.
+Builds the prop setup file name of the current level.
+
+Returns: The shared name buffer.
 
 ### propEditable
 
@@ -56,7 +58,9 @@ No docblock yet.
 int propEditable(void);
 ```
 
-No docblock yet.
+Tells whether props may be edited.
+
+Returns: Always 1.
 
 ### propEditValidPropnum
 
@@ -64,7 +68,13 @@ No docblock yet.
 static int propEditValidPropnum(int n);
 ```
 
-No docblock yet.
+Tells whether a prop number may be placed by the editor. Only prop types 1 and 8 qualify.
+
+Parameters:
+
+- `n`: Prop table index.
+
+Returns: Nonzero when valid.
 
 ### propEditDelete
 
@@ -72,7 +82,11 @@ No docblock yet.
 static void propEditDelete(Prop *prop);
 ```
 
-No docblock yet.
+Deletes a prop from the world.
+
+Parameters:
+
+- `prop`: Prop to delete.
 
 ### propEditCreate
 
@@ -80,7 +94,14 @@ No docblock yet.
 static Prop *propEditCreate(int num, int extref);
 ```
 
-No docblock yet.
+Creates a prop at the aim point of the current player.
+
+Parameters:
+
+- `num`: Prop table index.
+- `extref`: External reference value for the new prop.
+
+Returns: The new prop.
 
 ### propEditMove
 
@@ -88,7 +109,11 @@ No docblock yet.
 void propEditMove(Prop *prop);
 ```
 
-No docblock yet.
+Moves the held prop to the aim position of the current player.
+
+Parameters:
+
+- `prop`: Prop being moved.
 
 ### propEditChange
 
@@ -96,7 +121,12 @@ No docblock yet.
 void propEditChange(Prop *prop, int dir);
 ```
 
-No docblock yet.
+Steps a prop to the next valid prop number in a direction. Wraps at both ends of the table, whose last index is 713.
+
+Parameters:
+
+- `prop`: Prop being changed.
+- `dir`: Step of 1 or -1.
 
 ### propEditGfx
 
@@ -104,7 +134,7 @@ No docblock yet.
 void propEditGfx(void);
 ```
 
-No docblock yet.
+Draws the prop editor display. Does nothing.
 
 ---
 

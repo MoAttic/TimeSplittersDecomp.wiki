@@ -96,7 +96,18 @@ No docblock yet.
 void makebox(Box *b, short x, short y, short w, short h, unsigned short id, unsigned char flags, void (*gfx)(void *));
 ```
 
-No docblock yet.
+Initializes a front end box.
+
+Parameters:
+
+- `b`: Box to fill.
+- `x`: Left edge.
+- `y`: Top edge.
+- `w`: Width.
+- `h`: Height.
+- `id`: Box id.
+- `flags`: Box flags.
+- `gfx`: Draw function of the box.
 
 ### std_drawmenuitemtext
 
@@ -104,7 +115,11 @@ No docblock yet.
 void std_drawmenuitemtext(Box *b);
 ```
 
-No docblock yet.
+Draws the text of a menu item with the font and color of its state.
+
+Parameters:
+
+- `b`: Box of the item.
 
 ### draw_slider
 
@@ -112,7 +127,15 @@ No docblock yet.
 void draw_slider(int x, int y, int value, int max, int enabled);
 ```
 
-No docblock yet.
+Draws a slider bar for a value.
+
+Parameters:
+
+- `x`: Left edge in pixels.
+- `y`: Top edge in pixels.
+- `value`: Current value.
+- `max`: Largest value.
+- `enabled`: Non zero when the slider can be changed.
 
 ### draw_menuitem
 
@@ -120,7 +143,11 @@ No docblock yet.
 void draw_menuitem(void *arg);
 ```
 
-No docblock yet.
+Box draw function of a menu item, which draws its text and variable value.
+
+Parameters:
+
+- `arg`: Box of the item.
 
 ### std_menugetmargins
 
@@ -128,7 +155,14 @@ No docblock yet.
 void std_menugetmargins(MenuItem *it, int n, short x, short *margins);
 ```
 
-No docblock yet.
+Finds the left and right extent of a run of menu items.
+
+Parameters:
+
+- `it`: First item.
+- `n`: Number of items.
+- `x`: Left origin.
+- `margins`: Receives the smallest and largest edge.
 
 ### std_menuitemmake
 
@@ -136,7 +170,13 @@ No docblock yet.
 void std_menuitemmake(Box *b, short *p, MenuItem *it);
 ```
 
-No docblock yet.
+Creates the box of one menu item and advances the layout cursor.
+
+Parameters:
+
+- `b`: Box to fill.
+- `p`: Layout cursor, advanced past the item.
+- `it`: Item to place.
 
 ### std_menulistmake
 
@@ -144,7 +184,14 @@ No docblock yet.
 int std_menulistmake(Box *start, MenuList *menu);
 ```
 
-No docblock yet.
+Creates the boxes of a menu list.
+
+Parameters:
+
+- `start`: First box to use.
+- `menu`: List to lay out.
+
+Returns: Number of boxes used.
 
 ### std_menumake
 
@@ -152,7 +199,14 @@ No docblock yet.
 int std_menumake(Box *b, Menu *m);
 ```
 
-No docblock yet.
+Creates the boxes of a whole menu.
+
+Parameters:
+
+- `b`: First box to use.
+- `m`: Menu to lay out.
+
+Returns: Number of boxes used.
 
 ### menuitem
 
@@ -160,7 +214,14 @@ No docblock yet.
 MenuItem *menuitem(Menu *m, unsigned short id);
 ```
 
-No docblock yet.
+Finds a menu item by id, searching inside lists too.
+
+Parameters:
+
+- `m`: Menu to search.
+- `id`: Item id.
+
+Returns: The item, or null when none matches.
 
 ### menuitemGetSelect
 
@@ -168,7 +229,13 @@ No docblock yet.
 MenuItem *menuitemGetSelect(Menu *m);
 ```
 
-No docblock yet.
+Finds the item of a menu that is marked as selected.
+
+Parameters:
+
+- `m`: Menu to search.
+
+Returns: The selected item, or null.
 
 ### menuitemSelect
 
@@ -176,7 +243,12 @@ No docblock yet.
 void menuitemSelect(Menu *m, unsigned short id);
 ```
 
-No docblock yet.
+Marks one item as selected and clears the mark on others.
+
+Parameters:
+
+- `m`: Menu to change.
+- `id`: Id of the item to select.
 
 ### menuitemHighlight
 
@@ -184,7 +256,11 @@ No docblock yet.
 void menuitemHighlight(Page *p);
 ```
 
-No docblock yet.
+Records the item under the focus of a page as the highlighted one.
+
+Parameters:
+
+- `p`: Page to read.
 
 ### isinlist
 
@@ -192,7 +268,14 @@ No docblock yet.
 MenuList *isinlist(Menu *m, unsigned short id);
 ```
 
-No docblock yet.
+Finds the list of a menu that holds an item.
+
+Parameters:
+
+- `m`: Menu to search.
+- `id`: Item id.
+
+Returns: The list, or null when the item is not in a list.
 
 ### std_menutick
 
@@ -200,7 +283,12 @@ No docblock yet.
 void std_menutick(Page *p, Menu *m);
 ```
 
-No docblock yet.
+Standard tick of a menu page, which moves the focus and edits the focused item.
+
+Parameters:
+
+- `p`: Page being ticked.
+- `m`: Menu of the page.
 
 ---
 

@@ -248,7 +248,13 @@ No docblock yet.
 char *gameGetTeamName(int team);
 ```
 
-No docblock yet.
+Gets the name text of a team for the current game type.
+
+Parameters:
+
+- `team`: Team number.
+
+Returns: Team name text.
 
 ### gameFormatBagTagTime
 
@@ -256,7 +262,15 @@ No docblock yet.
 char *gameFormatBagTagTime(int ticks);
 ```
 
-No docblock yet.
+Formats a bag tag hold time as text.
+
+Parameters:
+
+- `ticks`: Time in frames.
+
+Returns: Text in the shared format buffer.
+
+Note: The frame rate is 50 per second in eu and 60 in the other versions.
 
 ### gameFormatTime
 
@@ -264,7 +278,15 @@ No docblock yet.
 char *gameFormatTime(int ticks);
 ```
 
-No docblock yet.
+Formats a time in frames as minutes, seconds and fractions.
+
+Parameters:
+
+- `ticks`: Time in frames.
+
+Returns: Text in the shared format buffer.
+
+Note: The frame rate is 50 per second in eu and 60 in the other versions.
 
 ### gameModeDisplayRank
 
@@ -272,7 +294,9 @@ No docblock yet.
 int gameModeDisplayRank(void);
 ```
 
-No docblock yet.
+Gets the rank value that the current game mode shows.
+
+Returns: Rank value.
 
 ### UnlockCombo
 
@@ -280,7 +304,9 @@ No docblock yet.
 int UnlockCombo(void);
 ```
 
-No docblock yet.
+Stub that never unlocks a combo.
+
+Returns: Always 0.
 
 ### UnlockCombo2
 
@@ -288,7 +314,9 @@ No docblock yet.
 int UnlockCombo2(void);
 ```
 
-No docblock yet.
+Stub that never unlocks a second combo.
+
+Returns: Always 0.
 
 ### gameStatusUpdated
 
@@ -296,7 +324,11 @@ No docblock yet.
 int gameStatusUpdated(void);
 ```
 
-No docblock yet.
+Computes the match stats and medals and records any new unlock.
+
+Returns: 1 when a record or unlock changed, else 0.
+
+Note: Does not record when a cheat is active.
 
 ### gameEndLevelSound
 
@@ -304,7 +336,7 @@ No docblock yet.
 void gameEndLevelSound(void);
 ```
 
-No docblock yet.
+Plays the sound that closes the level, which depends on the game type and level.
 
 ### gameLevelRestart
 
@@ -312,7 +344,7 @@ No docblock yet.
 void gameLevelRestart(void);
 ```
 
-No docblock yet.
+Requests a restart of the current level.
 
 ### gameLevelQuit
 
@@ -320,7 +352,7 @@ No docblock yet.
 void gameLevelQuit(void);
 ```
 
-No docblock yet.
+Requests leaving the current level.
 
 ### gameLevelCompleted
 
@@ -328,7 +360,7 @@ No docblock yet.
 void gameLevelCompleted(void);
 ```
 
-No docblock yet.
+Marks the level as completed, records the result and starts the end sequence.
 
 ### gmStoryTick
 
@@ -336,7 +368,7 @@ No docblock yet.
 void gmStoryTick(void);
 ```
 
-No docblock yet.
+Per frame check of story mode, which completes the level when a character dies.
 
 ### gmDeathmatchTick
 
@@ -344,7 +376,7 @@ No docblock yet.
 void gmDeathmatchTick(void);
 ```
 
-No docblock yet.
+Per frame check of deathmatch, which ends the match on the kill or time limit.
 
 ### gmBagTagTick
 
@@ -352,7 +384,7 @@ No docblock yet.
 void gmBagTagTick(void);
 ```
 
-No docblock yet.
+Per frame update of bag tag, which scores the holder of the bag.
 
 ### gmCtfTick
 
@@ -360,7 +392,7 @@ No docblock yet.
 void gmCtfTick(void);
 ```
 
-No docblock yet.
+Per frame check of capture the flag, which ends the match when a team reaches the score limit.
 
 ### knockoutSetup
 
@@ -368,7 +400,9 @@ No docblock yet.
 void knockoutSetup(void);
 ```
 
-No docblock yet.
+Collects the bag positions of the knockout mode from the level setup.
+
+Note: Keeps at most 20 positions.
 
 ### gmKnockOutTick
 
@@ -376,7 +410,7 @@ No docblock yet.
 void gmKnockOutTick(void);
 ```
 
-No docblock yet.
+Per frame update of knockout, which moves the bag and ends the match on the score limit.
 
 ### gmEscortSetup
 
@@ -384,7 +418,7 @@ No docblock yet.
 void gmEscortSetup(void);
 ```
 
-No docblock yet.
+Finds the destination pad of the escort mode in the level setup.
 
 ### gmEscorteeReachedDest
 
@@ -392,7 +426,9 @@ No docblock yet.
 int gmEscorteeReachedDest(void);
 ```
 
-No docblock yet.
+Tells whether the escorted character is at its destination.
+
+Returns: 1 when it has arrived, else 0.
 
 ### gmEscortTick
 
@@ -400,7 +436,7 @@ No docblock yet.
 void gmEscortTick(void);
 ```
 
-No docblock yet.
+Per frame check of escort mode, which ends the match when a team scores.
 
 ### getLastStandInfo
 
@@ -408,7 +444,13 @@ No docblock yet.
 LastStandInfo *getLastStandInfo(int id);
 ```
 
-No docblock yet.
+Finds the description of a Last Stand variant by id.
+
+Parameters:
+
+- `id`: Variant id.
+
+Returns: Description entry, or null when none matches.
 
 ### gmLastStandAllBasesDestroyed
 
@@ -416,7 +458,9 @@ No docblock yet.
 int gmLastStandAllBasesDestroyed(void);
 ```
 
-No docblock yet.
+Tells whether every enemy base has been destroyed.
+
+Returns: 1 when all bases are down, else 0.
 
 ### gmLastStandTick
 
@@ -424,7 +468,9 @@ No docblock yet.
 void gmLastStandTick(void);
 ```
 
-No docblock yet.
+Per frame update of Last Stand, which tracks waves, deaths and the end of the match.
+
+Note: The frame rate used for timers is 50 in eu and 60 in the other versions.
 
 ### gameGetRankTeam
 
@@ -432,7 +478,13 @@ No docblock yet.
 int gameGetRankTeam(int id);
 ```
 
-No docblock yet.
+Gets the rank of a team in the sorted team list.
+
+Parameters:
+
+- `id`: Team id.
+
+Returns: Zero based rank, or 0 when the team is not ranked.
 
 ### gameGetRankChr
 
@@ -440,7 +492,13 @@ No docblock yet.
 int gameGetRankChr(int id);
 ```
 
-No docblock yet.
+Gets the rank of a character in the sorted character list.
+
+Parameters:
+
+- `id`: Character id.
+
+Returns: Zero based rank, or 0 when the character is not ranked.
 
 ### gameLevelTick
 
@@ -448,7 +506,7 @@ No docblock yet.
 void gameLevelTick(void);
 ```
 
-No docblock yet.
+Per frame update of a running level that advances the frame count and ranks and runs the mode tick.
 
 ### gameDeferedReset
 
@@ -456,7 +514,13 @@ No docblock yet.
 void gameDeferedReset(GameParms *parms);
 ```
 
-No docblock yet.
+Stores new game parameters and begins leaving the level so the next reset uses them.
+
+Parameters:
+
+- `parms`: Parameters of the next game.
+
+Note: Level 104 skips the music fade and ends at once.
 
 ### gameRestart
 
@@ -464,7 +528,7 @@ No docblock yet.
 void gameRestart(void);
 ```
 
-No docblock yet.
+Prepares the game state at the start of a level run.
 
 ### gameReset
 
@@ -472,7 +536,7 @@ No docblock yet.
 void gameReset(void);
 ```
 
-No docblock yet.
+Loads the game parameters for the next level from the deferred setup, or from a demo.
 
 ### gameResetAfter
 
@@ -480,7 +544,7 @@ No docblock yet.
 void gameResetAfter(void);
 ```
 
-No docblock yet.
+Finishes the setup after the level is loaded and starts the mode specific state.
 
 ### gameTick
 
@@ -488,7 +552,7 @@ No docblock yet.
 void gameTick(void);
 ```
 
-No docblock yet.
+Per frame state machine of the game, which runs the level and the end of level screens.
 
 ### gameEnd
 
@@ -496,7 +560,7 @@ No docblock yet.
 void gameEnd(void);
 ```
 
-No docblock yet.
+Leaves the game and ends the level.
 
 ---
 

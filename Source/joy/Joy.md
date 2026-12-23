@@ -40,7 +40,16 @@ No docblock yet.
 void replayReset(int mode, int len, unsigned char *buf, int numplayers);
 ```
 
-No docblock yet.
+Switches the replay mode and, for playback, points the reader at the recorded data and reseeds the random generator.
+
+Parameters:
+
+- `mode`: Replay mode, 0 for off and 1 for playback.
+- `len`: Number of players stored in the recording.
+- `buf`: Buffer holding the recording, its first 112 bytes are a header that is skipped.
+- `numplayers`: Length of the recording in bytes.
+
+Note: The parameter names are crossed against the stored fields, len is the player count and numplayers is the byte length.
 
 ### replayTick
 
@@ -48,7 +57,9 @@ No docblock yet.
 void replayTick(void);
 ```
 
-No docblock yet.
+Feeds recorded frame timing, buttons and sticks into the player controllers during playback and ends the replay when data runs out or the game state diverges.
+
+Note: Ends too when a start or cancel press is held, or the stored random seed no longer matches. Ending prints player positions and calls demoEnd.
 
 ### joyNum
 
@@ -56,7 +67,9 @@ No docblock yet.
 int joyNum(void);
 ```
 
-No docblock yet.
+Counts the controllers in the connected state.
+
+Returns: Number of connected pads.
 
 ### joyUpdatePorts
 
@@ -64,7 +77,9 @@ No docblock yet.
 int joyUpdatePorts(void);
 ```
 
-No docblock yet.
+Rebuilds the player to controller map from the connected pads, first four only.
+
+Returns: Number of connected pads.
 
 ### joyFixVal
 
@@ -72,7 +87,16 @@ No docblock yet.
 float joyFixVal(int val, float centre);
 ```
 
-No docblock yet.
+Converts a raw 0 to 255 stick value into a float from -1 to 1, with a dead zone removed.
+
+Parameters:
+
+- `val`: Raw axis byte.
+- `centre`: Dead zone radius, 0 for none.
+
+Returns: Scaled value in the range of -1 to 1.
+
+Note: The negative half is scaled by 128 and the positive half by 127, so the range is slightly asymmetric.
 
 ### controllerOpen
 
@@ -80,7 +104,13 @@ No docblock yet.
 void controllerOpen(Controller *c);
 ```
 
-No docblock yet.
+Opens the pad port of a controller and resets its rumble state and dead zone.
+
+Parameters:
+
+- `c`: Controller to open.
+
+Note: Exits when the open fails.
 
 ### controllerClose
 
@@ -88,7 +118,11 @@ No docblock yet.
 void controllerClose(Controller *c);
 ```
 
-No docblock yet.
+Closes the pad port of a controller.
+
+Parameters:
+
+- `c`: Controller to close.
 
 ### controllerTick
 
@@ -96,7 +130,11 @@ No docblock yet.
 void controllerTick(Controller *c);
 ```
 
-No docblock yet.
+Polls one controller, tracks connect and disconnect, and updates its buttons, sticks and rumble state.
+
+Parameters:
+
+- `c`: Controller to poll.
 
 ### joyMtapTick
 
@@ -104,7 +142,9 @@ No docblock yet.
 void joyMtapTick(void);
 ```
 
-No docblock yet.
+Polls the multitap slot count of port 0 and port 1 on alternating frames.
+
+Note: Each port is queried once every 120 frames.
 
 ### joyMtapGetSlots
 
@@ -112,7 +152,13 @@ No docblock yet.
 int joyMtapGetSlots(int port);
 ```
 
-No docblock yet.
+Gets the number of multitap slots of a port.
+
+Parameters:
+
+- `port`: Port number.
+
+Returns: Slot count last read.
 
 ### set_cheat
 
@@ -120,7 +166,13 @@ No docblock yet.
 void set_cheat(int idx);
 ```
 
-No docblock yet.
+Toggles a cheat flag and plays a confirmation sound.
+
+Parameters:
+
+- `idx`: Index into the cheat flag array.
+
+Note: The sound differs between on and off.
 
 ### cheat1
 
@@ -128,7 +180,7 @@ No docblock yet.
 void cheat1(void);
 ```
 
-No docblock yet.
+Toggles the first cheat flag and plays a confirmation sound.
 
 ### setcheat1
 
@@ -136,7 +188,7 @@ No docblock yet.
 void setcheat1(void);
 ```
 
-No docblock yet.
+Toggles cheat flag 1.
 
 ### setcheat2
 
@@ -144,7 +196,7 @@ No docblock yet.
 void setcheat2(void);
 ```
 
-No docblock yet.
+Toggles cheat flag 2.
 
 ### setcheat3
 
@@ -152,7 +204,7 @@ No docblock yet.
 void setcheat3(void);
 ```
 
-No docblock yet.
+Toggles cheat flag 3.
 
 ### setcheat4
 
@@ -160,7 +212,7 @@ No docblock yet.
 void setcheat4(void);
 ```
 
-No docblock yet.
+Toggles cheat flag 4.
 
 ### setcheat5
 
@@ -168,7 +220,7 @@ No docblock yet.
 void setcheat5(void);
 ```
 
-No docblock yet.
+Toggles cheat flag 5.
 
 ### cheatTick
 
@@ -176,7 +228,7 @@ No docblock yet.
 void cheatTick(void);
 ```
 
-No docblock yet.
+Matches the recent button history against each cheat code and runs the cheat on a match.
 
 ### joyTick
 
@@ -184,7 +236,9 @@ No docblock yet.
 void joyTick(void);
 ```
 
-No docblock yet.
+Polls all controllers once a frame.
+
+Note: Cheat code scanning is built in for every version except us-1.1.
 
 ### joyBut
 
@@ -192,7 +246,15 @@ No docblock yet.
 int joyBut(int player);
 ```
 
-No docblock yet.
+Gets the held buttons of a player's controller.
+
+Parameters:
+
+- `player`: Player index.
+
+Returns: Held button mask with cleared buttons removed.
+
+Note: Players beyond the local count are shifted down, except on level 102.
 
 ### joyNewBut
 
@@ -200,7 +262,15 @@ No docblock yet.
 int joyNewBut(int player);
 ```
 
-No docblock yet.
+Gets the buttons newly pressed this frame.
+
+Parameters:
+
+- `player`: Player index.
+
+Returns: New press mask.
+
+Note: Players beyond the local count are shifted down, except on level 102.
 
 ### joyReleaseBut
 
@@ -208,7 +278,15 @@ No docblock yet.
 int joyReleaseBut(int player);
 ```
 
-No docblock yet.
+Gets the buttons released this frame.
+
+Parameters:
+
+- `player`: Player index.
+
+Returns: Release mask.
+
+Note: Players beyond the local count are shifted down, except on level 102.
 
 ### joyClearButs
 
@@ -216,7 +294,12 @@ No docblock yet.
 void joyClearButs(int player, int mask);
 ```
 
-No docblock yet.
+Hides buttons from the player until they are released.
+
+Parameters:
+
+- `player`: Player index.
+- `mask`: Button mask to hide.
 
 ### joyClearAll
 
@@ -224,7 +307,11 @@ No docblock yet.
 void joyClearAll(int player);
 ```
 
-No docblock yet.
+Clears all buttons and recentres the sticks of a player's controller.
+
+Parameters:
+
+- `player`: Player index.
 
 ### joySetCentreZone
 
@@ -232,7 +319,12 @@ No docblock yet.
 void joySetCentreZone(int player, float zone);
 ```
 
-No docblock yet.
+Sets the stick dead zone of a player's controller.
+
+Parameters:
+
+- `player`: Player index.
+- `zone`: New dead zone radius.
 
 ### joyGetAxis
 
@@ -240,7 +332,16 @@ No docblock yet.
 float joyGetAxis(int player, int axis);
 ```
 
-No docblock yet.
+Reads a stick axis as a float after dead zone handling.
+
+Parameters:
+
+- `player`: Player index.
+- `axis`: Axis number from 0 to 3.
+
+Returns: Value from -1 to 1, or 0 for an unknown axis.
+
+Note: Axes 1 and 3 are inverted, and 1 and 2 map to the swapped raw fields.
 
 ### joySetShock
 
@@ -248,7 +349,15 @@ No docblock yet.
 void joySetShock(int player, int left, int right);
 ```
 
-No docblock yet.
+Sets the rumble strength of a player's controller.
+
+Parameters:
+
+- `player`: Player index.
+- `left`: Left motor strength.
+- `right`: Right motor strength.
+
+Note: Both strengths are capped at 127.
 
 ### joyGetShockLeft
 
@@ -256,7 +365,13 @@ No docblock yet.
 int joyGetShockLeft(int player);
 ```
 
-No docblock yet.
+Gets the left rumble motor strength of a player.
+
+Parameters:
+
+- `player`: Player index.
+
+Returns: Strength from 0 to 127.
 
 ### joyGetShockRight
 
@@ -264,7 +379,13 @@ No docblock yet.
 int joyGetShockRight(int player);
 ```
 
-No docblock yet.
+Gets the right rumble motor strength of a player.
+
+Parameters:
+
+- `player`: Player index.
+
+Returns: Strength from 0 to 127.
 
 ### joyNewButLOCAL
 
@@ -272,7 +393,13 @@ No docblock yet.
 int joyNewButLOCAL(int player);
 ```
 
-No docblock yet.
+Gets new button presses for a controller slot without remapping by player count.
+
+Parameters:
+
+- `player`: Player index.
+
+Returns: New press mask.
 
 ### joyButLOCAL
 
@@ -280,7 +407,13 @@ No docblock yet.
 int joyButLOCAL(int player);
 ```
 
-No docblock yet.
+Gets held buttons for a controller slot without remapping by player count.
+
+Parameters:
+
+- `player`: Player index.
+
+Returns: Held button mask with cleared buttons removed.
 
 ### joyGetAxisLOCAL
 
@@ -288,7 +421,14 @@ No docblock yet.
 float joyGetAxisLOCAL(int player, int axis);
 ```
 
-No docblock yet.
+Reads a stick axis for a controller slot without remapping by player count.
+
+Parameters:
+
+- `player`: Player index.
+- `axis`: Axis number from 0 to 3.
+
+Returns: Value from -1 to 1, or 0 for an unknown axis.
 
 ### joyMake
 
@@ -296,7 +436,9 @@ No docblock yet.
 void joyMake(void);
 ```
 
-No docblock yet.
+Initializes the multitap and pad libraries, opens all eight controllers and reads the multitap slot counts.
+
+Note: A port with no multitap gets one slot.
 
 ### BuffAddu8
 
@@ -304,7 +446,12 @@ No docblock yet.
 void BuffAddu8(unsigned char **buf, unsigned char val);
 ```
 
-No docblock yet.
+Appends a byte to a write cursor.
+
+Parameters:
+
+- `buf`: Write cursor, advanced by one.
+- `val`: Value to store.
 
 ### BuffAddu16
 
@@ -312,7 +459,12 @@ No docblock yet.
 void BuffAddu16(unsigned char **buf, unsigned short val);
 ```
 
-No docblock yet.
+Appends a 16 bit value to a write cursor.
+
+Parameters:
+
+- `buf`: Write cursor, advanced by two.
+- `val`: Value to store.
 
 ### BuffAddu32
 
@@ -320,7 +472,12 @@ No docblock yet.
 void BuffAddu32(unsigned char **buf, unsigned int val);
 ```
 
-No docblock yet.
+Appends a 32 bit value to a write cursor.
+
+Parameters:
+
+- `buf`: Write cursor, advanced by four.
+- `val`: Value to store.
 
 ### BuffAddfloat
 
@@ -328,7 +485,12 @@ No docblock yet.
 void BuffAddfloat(unsigned char **buf, float val);
 ```
 
-No docblock yet.
+Appends a float to a write cursor.
+
+Parameters:
+
+- `buf`: Write cursor, advanced by four.
+- `val`: Value to store.
 
 ### BuffRemoveu8
 
@@ -336,7 +498,13 @@ No docblock yet.
 unsigned char BuffRemoveu8(unsigned char **buf);
 ```
 
-No docblock yet.
+Reads a byte from a read cursor.
+
+Parameters:
+
+- `buf`: Read cursor, advanced by one.
+
+Returns: Value read.
 
 ### BuffRemoveu16
 
@@ -344,7 +512,13 @@ No docblock yet.
 unsigned short BuffRemoveu16(unsigned char **buf);
 ```
 
-No docblock yet.
+Reads a 16 bit value from a read cursor.
+
+Parameters:
+
+- `buf`: Read cursor, advanced by two.
+
+Returns: Value read.
 
 ### BuffRemoveu32
 
@@ -352,7 +526,13 @@ No docblock yet.
 unsigned int BuffRemoveu32(unsigned char **buf);
 ```
 
-No docblock yet.
+Reads a 32 bit value from a read cursor.
+
+Parameters:
+
+- `buf`: Read cursor, advanced by four.
+
+Returns: Value read.
 
 ### BuffRemovefloat
 
@@ -360,7 +540,13 @@ No docblock yet.
 float BuffRemovefloat(unsigned char **buf);
 ```
 
-No docblock yet.
+Reads a float from a read cursor.
+
+Parameters:
+
+- `buf`: Read cursor, advanced by four.
+
+Returns: Value read.
 
 ### PutControllerInBuff
 
@@ -368,7 +554,12 @@ No docblock yet.
 void PutControllerInBuff(int player, unsigned char *buf);
 ```
 
-No docblock yet.
+Packs the state of a player's controller into a network packet buffer.
+
+Parameters:
+
+- `player`: Player index.
+- `buf`: Destination buffer.
 
 ### GetControllerFromBuff
 
@@ -376,7 +567,12 @@ No docblock yet.
 void GetControllerFromBuff(int player, unsigned char *buf);
 ```
 
-No docblock yet.
+Loads a player's controller state from a network packet buffer.
+
+Parameters:
+
+- `player`: Player index.
+- `buf`: Source buffer.
 
 ### GetControllerNumber
 
@@ -384,7 +580,15 @@ No docblock yet.
 int GetControllerNumber(int player);
 ```
 
-No docblock yet.
+Maps a player to the index of the controller that drives it.
+
+Parameters:
+
+- `player`: Player index.
+
+Returns: Controller slot index.
+
+Note: Players beyond the local count are shifted down.
 
 ---
 

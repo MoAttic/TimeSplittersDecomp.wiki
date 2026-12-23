@@ -18,7 +18,12 @@ None.
 void rotx2fquat(float *q, float ang);
 ```
 
-No docblock yet.
+Builds a quaternion for a rotation about x.
+
+Parameters:
+
+- `q`: Receives the quaternion.
+- `ang`: Angle in radians.
 
 ### roty2fquat
 
@@ -26,7 +31,12 @@ No docblock yet.
 void roty2fquat(float *q, float ang);
 ```
 
-No docblock yet.
+Builds a quaternion for a rotation about y.
+
+Parameters:
+
+- `q`: Receives the quaternion.
+- `ang`: Angle in radians.
 
 ### rotz2fquat
 
@@ -34,7 +44,12 @@ No docblock yet.
 void rotz2fquat(float *q, float ang);
 ```
 
-No docblock yet.
+Builds a quaternion for a rotation about z.
+
+Parameters:
+
+- `q`: Receives the quaternion.
+- `ang`: Angle in radians.
 
 ### rot2fquat
 
@@ -42,7 +57,12 @@ No docblock yet.
 void rot2fquat(float *rot, float *q);
 ```
 
-No docblock yet.
+Builds a quaternion from three Euler angles.
+
+Parameters:
+
+- `rot`: The three angles in radians.
+- `q`: Receives the quaternion.
 
 ### quaternionToMatrix
 
@@ -50,7 +70,12 @@ No docblock yet.
 void quaternionToMatrix(float m[4][4], float *q);
 ```
 
-No docblock yet.
+Converts a quaternion to a rotation matrix. The quaternion is scaled by its own length so it need not be normalised.
+
+Parameters:
+
+- `m`: Receives the matrix.
+- `q`: Quaternion to convert.
 
 ### quaternionSlerp
 
@@ -58,7 +83,14 @@ No docblock yet.
 void quaternionSlerp(float *q1, float *q2, float *out, float t);
 ```
 
-No docblock yet.
+Interpolates two quaternions along the shorter arc.
+
+Parameters:
+
+- `q1`: Quaternion at t of 0.
+- `q2`: Quaternion at t of 1.
+- `out`: Receives the result.
+- `t`: Blend weight.
 
 ### quaternionSlerp2
 
@@ -66,7 +98,14 @@ No docblock yet.
 void quaternionSlerp2(float *q1, float *q2, float *out, float t);
 ```
 
-No docblock yet.
+Interpolates two quaternions. Variant of quaternionSlerp that compiles to a different instruction order.
+
+Parameters:
+
+- `q1`: Quaternion at t of 0.
+- `q2`: Quaternion at t of 1.
+- `out`: Receives the result.
+- `t`: Blend weight.
 
 ### quaternionLerp
 
@@ -74,7 +113,14 @@ No docblock yet.
 void quaternionLerp(float *q1, float *q2, float *out, float t);
 ```
 
-No docblock yet.
+Interpolates two quaternions linearly without renormalising.
+
+Parameters:
+
+- `q1`: Quaternion at t of 0.
+- `q2`: Quaternion at t of 1.
+- `out`: Receives the result.
+- `t`: Blend weight.
 
 ### quaternionMul
 
@@ -82,7 +128,13 @@ No docblock yet.
 void quaternionMul(float *out, float *q1, float *q2);
 ```
 
-No docblock yet.
+Multiplies two quaternions.
+
+Parameters:
+
+- `out`: Receives the product.
+- `q1`: Left quaternion.
+- `q2`: Right quaternion.
 
 ### quaternionInvert
 
@@ -90,7 +142,12 @@ No docblock yet.
 void quaternionInvert(float *out, float *in);
 ```
 
-No docblock yet.
+Gets the conjugate of a quaternion.
+
+Parameters:
+
+- `out`: Receives the result.
+- `in`: Quaternion to invert.
 
 ### quaternionNormalise
 
@@ -98,7 +155,11 @@ No docblock yet.
 void quaternionNormalise(float *q);
 ```
 
-No docblock yet.
+Scales a quaternion to unit length in place.
+
+Parameters:
+
+- `q`: Quaternion to change.
 
 ---
 

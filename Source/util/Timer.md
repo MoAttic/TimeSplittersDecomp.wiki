@@ -18,7 +18,7 @@ None.
 void timeMake(void);
 ```
 
-No docblock yet.
+Starts the hardware timer 0 and clears its count.
 
 ### timeTickRetrace
 
@@ -26,7 +26,7 @@ No docblock yet.
 void timeTickRetrace(void);
 ```
 
-No docblock yet.
+Counts one vertical retrace and updates the frame number.
 
 ### timeGet
 
@@ -34,7 +34,9 @@ No docblock yet.
 float timeGet(void);
 ```
 
-No docblock yet.
+Reads the elapsed time from the hardware timer.
+
+Returns: The time.
 
 ### timeTickStart
 
@@ -42,7 +44,7 @@ No docblock yet.
 void timeTickStart(void);
 ```
 
-No docblock yet.
+Starts the timing of a game tick and computes how many frames passed.
 
 ### timePause
 
@@ -50,7 +52,11 @@ No docblock yet.
 void timePause(int p);
 ```
 
-No docblock yet.
+Pauses or resumes the game clock.
+
+Parameters:
+
+- `p`: Nonzero to pause.
 
 ### timeGetPause
 
@@ -58,7 +64,9 @@ No docblock yet.
 int timeGetPause(void);
 ```
 
-No docblock yet.
+Tells whether the game clock is paused.
+
+Returns: Nonzero when paused.
 
 ### timeTickEnd
 
@@ -66,7 +74,7 @@ No docblock yet.
 void timeTickEnd(void);
 ```
 
-No docblock yet.
+Records the time the tick ended.
 
 ---
 

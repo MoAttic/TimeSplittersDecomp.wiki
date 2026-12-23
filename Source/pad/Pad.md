@@ -104,7 +104,9 @@ No docblock yet.
 char *padFileInName(void);
 ```
 
-No docblock yet.
+Builds the name of the pad file the level loads. Some game types of level 27 use their own file.
+
+Returns: The shared name buffer.
 
 ### padFileOutName
 
@@ -112,7 +114,9 @@ No docblock yet.
 char *padFileOutName(void);
 ```
 
-No docblock yet.
+Builds the name of the pad file the editor saves.
+
+Returns: The shared name buffer.
 
 ### padMake
 
@@ -120,7 +124,7 @@ No docblock yet.
 void padMake(void);
 ```
 
-No docblock yet.
+Creates the pad module. Does nothing.
 
 ### padPreload
 
@@ -128,7 +132,7 @@ No docblock yet.
 void padPreload(void);
 ```
 
-No docblock yet.
+Allocates the level pad and link tables and clears the pad table.
 
 ### padRestart
 
@@ -136,7 +140,7 @@ No docblock yet.
 void padRestart(void);
 ```
 
-No docblock yet.
+Clears the visited flag of every pad.
 
 ### padReset
 
@@ -144,7 +148,7 @@ No docblock yet.
 void padReset(void);
 ```
 
-No docblock yet.
+Loads the pads and links of the level and builds the hall tables. Level 100 gets its tile pads set up first.
 
 ### padEnd
 
@@ -152,7 +156,7 @@ No docblock yet.
 void padEnd(void);
 ```
 
-No docblock yet.
+Releases the pad and link tables unless the level is only restarting.
 
 ### padOnePadLabelGfx
 
@@ -160,7 +164,7 @@ No docblock yet.
 void padOnePadLabelGfx(void);
 ```
 
-No docblock yet.
+Draws the label of one pad. Does nothing.
 
 ### padOnePadLabelExtrefGfx
 
@@ -168,7 +172,7 @@ No docblock yet.
 void padOnePadLabelExtrefGfx(void);
 ```
 
-No docblock yet.
+Draws the external reference label of one pad. Does nothing.
 
 ### padPadExtrefGfx
 
@@ -176,7 +180,7 @@ No docblock yet.
 void padPadExtrefGfx(void);
 ```
 
-No docblock yet.
+Draws the external reference of a pad. Does nothing.
 
 ### padOnePadGfx
 
@@ -184,7 +188,7 @@ No docblock yet.
 void padOnePadGfx(void);
 ```
 
-No docblock yet.
+Draws one pad. Does nothing.
 
 ### padDrawLineGfx
 
@@ -192,7 +196,7 @@ No docblock yet.
 void padDrawLineGfx(void);
 ```
 
-No docblock yet.
+Draws a line between pads. Does nothing.
 
 ### padOneLinkGfx
 
@@ -200,7 +204,7 @@ No docblock yet.
 void padOneLinkGfx(void);
 ```
 
-No docblock yet.
+Draws one link. Does nothing.
 
 ### printpadinfo
 
@@ -208,7 +212,11 @@ No docblock yet.
 void printpadinfo(Pad *p);
 ```
 
-No docblock yet.
+Prints the details of a pad. Does nothing.
+
+Parameters:
+
+- `p`: Pad to print.
 
 ### generatepad
 
@@ -216,7 +224,11 @@ No docblock yet.
 void generatepad(Pad *p);
 ```
 
-No docblock yet.
+Fills a pad from the position and angle of the current player.
+
+Parameters:
+
+- `p`: Pad to fill.
 
 ### createpad
 
@@ -224,7 +236,7 @@ No docblock yet.
 void createpad(void);
 ```
 
-No docblock yet.
+Adds a new pad at the current player and links it to the hall.
 
 ### deletelink
 
@@ -232,7 +244,11 @@ No docblock yet.
 void deletelink(Link *l);
 ```
 
-No docblock yet.
+Disables a link and updates the hall link counts.
+
+Parameters:
+
+- `l`: Link to delete.
 
 ### deletepad
 
@@ -240,7 +256,11 @@ No docblock yet.
 void deletepad(Pad *p);
 ```
 
-No docblock yet.
+Disables a pad and every link that uses it.
+
+Parameters:
+
+- `p`: Pad to delete.
 
 ### newlink
 
@@ -248,7 +268,9 @@ No docblock yet.
 Link *newlink(void);
 ```
 
-No docblock yet.
+Finds a free link slot, or adds one at the end of the table.
+
+Returns: The link.
 
 ### findlink
 
@@ -256,7 +278,14 @@ No docblock yet.
 Link *findlink(Pad *p1, Pad *p2);
 ```
 
-No docblock yet.
+Looks for an active link between two pads.
+
+Parameters:
+
+- `p1`: First pad.
+- `p2`: Second pad.
+
+Returns: The link, or null when none exists.
 
 ### padGetLinkNum
 
@@ -264,7 +293,14 @@ No docblock yet.
 int padGetLinkNum(int extref1, int extref2);
 ```
 
-No docblock yet.
+Finds the link between two pads named by external reference.
+
+Parameters:
+
+- `extref1`: External reference of the first pad.
+- `extref2`: External reference of the second pad.
+
+Returns: The link index, or a negative value when none exists.
 
 ### findpadslinked2pad
 
@@ -272,7 +308,15 @@ No docblock yet.
 int findpadslinked2pad(int pad, int *out, int max);
 ```
 
-No docblock yet.
+Lists the pads that a pad is linked to.
+
+Parameters:
+
+- `pad`: Pad index.
+- `out`: Receives the linked pad indexes.
+- `max`: Size of the output list.
+
+Returns: Number of pads written.
 
 ### padvalid
 
@@ -280,7 +324,13 @@ No docblock yet.
 int padvalid(Pad *p);
 ```
 
-No docblock yet.
+Tells whether a pad is in use and has an external reference.
+
+Parameters:
+
+- `p`: Pad to test.
+
+Returns: Nonzero when valid.
 
 ### createlink
 
@@ -288,7 +338,12 @@ No docblock yet.
 void createlink(Pad *p1, Pad *p2);
 ```
 
-No docblock yet.
+Links two valid pads when they are different and not yet linked.
+
+Parameters:
+
+- `p1`: First pad.
+- `p2`: Second pad.
 
 ### counthallpads
 
@@ -296,7 +351,13 @@ No docblock yet.
 int counthallpads(int hall);
 ```
 
-No docblock yet.
+Counts the pads of a hall.
+
+Parameters:
+
+- `hall`: Hall number.
+
+Returns: Number of pads.
 
 ### padFlagsToString
 
@@ -304,7 +365,15 @@ No docblock yet.
 char *padFlagsToString(int flags, int n, char *buf);
 ```
 
-No docblock yet.
+Writes the pad flag bits as text, highest bit first.
+
+Parameters:
+
+- `flags`: Flag word.
+- `n`: Number of bits to write.
+- `buf`: Receives the text.
+
+Returns: The buffer.
 
 ### padTogglePadFlag
 
@@ -312,7 +381,12 @@ No docblock yet.
 void padTogglePadFlag(Pad *p, int flag);
 ```
 
-No docblock yet.
+Flips a flag bit of a pad.
+
+Parameters:
+
+- `p`: Pad to change.
+- `flag`: Flag mask.
 
 ### padInfoGfx
 
@@ -320,7 +394,11 @@ No docblock yet.
 void padInfoGfx(Pad *p);
 ```
 
-No docblock yet.
+Draws the info text of a pad on the screen.
+
+Parameters:
+
+- `p`: Pad to describe.
 
 ### padDisplayPads
 
@@ -328,7 +406,7 @@ No docblock yet.
 void padDisplayPads(void);
 ```
 
-No docblock yet.
+Draws the pads. Does nothing.
 
 ### padGfx
 
@@ -336,7 +414,7 @@ No docblock yet.
 void padGfx(void);
 ```
 
-No docblock yet.
+Draws the pad editor display. Does nothing.
 
 ### padNumFromExtref
 
@@ -344,7 +422,13 @@ No docblock yet.
 int padNumFromExtref(int extref);
 ```
 
-No docblock yet.
+Finds the pad that holds an external reference.
+
+Parameters:
+
+- `extref`: External reference.
+
+Returns: The pad index, or a negative value when none matches.
 
 ### linkEnable
 
@@ -352,7 +436,11 @@ No docblock yet.
 void linkEnable(int idx);
 ```
 
-No docblock yet.
+Turns a link on.
+
+Parameters:
+
+- `idx`: Link index.
 
 ### linkDisable
 
@@ -360,7 +448,11 @@ No docblock yet.
 void linkDisable(int idx);
 ```
 
-No docblock yet.
+Turns a link off.
+
+Parameters:
+
+- `idx`: Link index.
 
 ### findTwinPlugPad
 
@@ -368,7 +460,15 @@ No docblock yet.
 int findTwinPlugPad(float *pos, int flags, int hall);
 ```
 
-No docblock yet.
+Finds the closest pad with matching flags inside a hall. Gives up beyond the twin plug distance limit.
+
+Parameters:
+
+- `pos`: Position to search from.
+- `flags`: Flags the pad must hold.
+- `hall`: Hall to search.
+
+Returns: The pad index, or -1.
 
 ### padLinkTileSetPads
 
@@ -376,7 +476,7 @@ No docblock yet.
 void padLinkTileSetPads(void);
 ```
 
-No docblock yet.
+Links the pads of the tile set level to their neighbours.
 
 ### padAddTilePads
 
@@ -384,7 +484,13 @@ No docblock yet.
 void padAddTilePads(int *data, float *matrix, PadTile *tile);
 ```
 
-No docblock yet.
+Adds the pads and links of a tile at its place in the level. Moves each pad by the tile matrix.
+
+Parameters:
+
+- `data`: Pad data of the tile.
+- `matrix`: Placement matrix of the tile.
+- `tile`: Tile being added.
 
 ### padLoad
 
@@ -392,7 +498,11 @@ No docblock yet.
 void padLoad(char *name);
 ```
 
-No docblock yet.
+Reads a pad file and fills the pad and link tables. Skips entries that are not in use.
+
+Parameters:
+
+- `name`: Path of the pad file.
 
 ### padSetRoomNums
 
@@ -400,7 +510,7 @@ No docblock yet.
 void padSetRoomNums(void);
 ```
 
-No docblock yet.
+Works out the room number of every pad in use.
 
 ### padCheckLinks
 
@@ -408,7 +518,7 @@ No docblock yet.
 void padCheckLinks(void);
 ```
 
-No docblock yet.
+Checks the links of every pad. Skipped for a level with only 4 pads.
 
 ### padSave
 
@@ -416,7 +526,7 @@ No docblock yet.
 void padSave(void);
 ```
 
-No docblock yet.
+Writes the pads and links to the editor output file and keeps a backup.
 
 ### editTranslate
 
@@ -424,7 +534,11 @@ No docblock yet.
 void editTranslate(float *v);
 ```
 
-No docblock yet.
+Moves a vector from the pad buttons. A held button moves faster.
+
+Parameters:
+
+- `v`: Vector to change.
 
 ### editRotate
 
@@ -432,7 +546,11 @@ No docblock yet.
 void editRotate(float *rot);
 ```
 
-No docblock yet.
+Turns a rotation from the pad buttons.
+
+Parameters:
+
+- `rot`: Rotation to change.
 
 ### hr_initroutes
 
@@ -440,7 +558,7 @@ No docblock yet.
 void hr_initroutes(void);
 ```
 
-No docblock yet.
+Chains the hall route nodes into a free list.
 
 ### hr_addroute
 
@@ -448,7 +566,15 @@ No docblock yet.
 void hr_addroute(int parent, int pad, int dest, float g, float f);
 ```
 
-No docblock yet.
+Adds a hall route node to the open list, sorted by estimated cost.
+
+Parameters:
+
+- `parent`: Parent route node.
+- `pad`: Pad of the node.
+- `dest`: Destination pad.
+- `g`: Cost so far.
+- `f`: Estimated total cost.
 
 ### hr_findroute
 
@@ -456,7 +582,14 @@ No docblock yet.
 int hr_findroute(int *head, int dest);
 ```
 
-No docblock yet.
+Finds the node that leads to a destination in a route list.
+
+Parameters:
+
+- `head`: Head of the list.
+- `dest`: Destination pad.
+
+Returns: The node index, or a negative value when absent.
 
 ### hr_findroutetohall
 
@@ -464,7 +597,14 @@ No docblock yet.
 int hr_findroutetohall(int *head, int hall);
 ```
 
-No docblock yet.
+Finds the node whose pad lies in a hall.
+
+Parameters:
+
+- `head`: Head of the list.
+- `hall`: Hall number.
+
+Returns: The node index, or a negative value when absent.
 
 ### hr_deleteroute
 
@@ -472,7 +612,12 @@ No docblock yet.
 void hr_deleteroute(int *head, int r);
 ```
 
-No docblock yet.
+Removes a hall route node from a list.
+
+Parameters:
+
+- `head`: Head of the list.
+- `r`: Node index.
 
 ### hr_calcestcost
 
@@ -480,7 +625,14 @@ No docblock yet.
 float hr_calcestcost(int from, int to);
 ```
 
-No docblock yet.
+Estimates the cost between two pads as the straight line distance.
+
+Parameters:
+
+- `from`: Start pad.
+- `to`: End pad.
+
+Returns: The estimated cost.
 
 ### hr_calclinkcost
 
@@ -488,7 +640,13 @@ No docblock yet.
 float hr_calclinkcost(int *link);
 ```
 
-No docblock yet.
+Gets the cost of a link as the distance between its pads.
+
+Parameters:
+
+- `link`: Link record.
+
+Returns: The cost.
 
 ### hr_addnewroutes
 
@@ -496,7 +654,15 @@ No docblock yet.
 int hr_addnewroutes(int parent, int pad, float cost);
 ```
 
-No docblock yet.
+Opens the hall route nodes for every link of a pad.
+
+Parameters:
+
+- `parent`: Parent route node.
+- `pad`: Pad being expanded.
+- `cost`: Cost to reach the pad.
+
+Returns: Number of nodes added.
 
 ### hallrouteCalc
 
@@ -504,7 +670,16 @@ No docblock yet.
 int hallrouteCalc(int from, int to, int *out, int max);
 ```
 
-No docblock yet.
+Finds a route between two pads by an A star search over the halls.
+
+Parameters:
+
+- `from`: Start pad.
+- `to`: End pad.
+- `out`: Receives the pads of the route.
+- `max`: Size of the output list.
+
+Returns: Number of pads written, or a negative value when no route exists.
 
 ### r_initroutes
 
@@ -512,7 +687,7 @@ No docblock yet.
 void r_initroutes(void);
 ```
 
-No docblock yet.
+Chains the route nodes into a free list.
 
 ### r_addroute
 
@@ -520,7 +695,15 @@ No docblock yet.
 void r_addroute(int parent, int pad, int dest, float g, float f);
 ```
 
-No docblock yet.
+Adds a route node to the open list, sorted by estimated cost.
+
+Parameters:
+
+- `parent`: Parent route node.
+- `pad`: Pad of the node.
+- `dest`: Destination pad.
+- `g`: Cost so far.
+- `f`: Estimated total cost.
 
 ### r_findroute
 
@@ -528,7 +711,14 @@ No docblock yet.
 int r_findroute(int *head, int dest);
 ```
 
-No docblock yet.
+Finds the node that leads to a destination in a route list.
+
+Parameters:
+
+- `head`: Head of the list.
+- `dest`: Destination pad.
+
+Returns: The node index, or a negative value when absent.
 
 ### r_deleteroute
 
@@ -536,7 +726,12 @@ No docblock yet.
 void r_deleteroute(int *head, int r);
 ```
 
-No docblock yet.
+Removes a route node from a list.
+
+Parameters:
+
+- `head`: Head of the list.
+- `r`: Node index.
 
 ### r_calcestcost
 
@@ -544,7 +739,14 @@ No docblock yet.
 float r_calcestcost(int from, int to);
 ```
 
-No docblock yet.
+Estimates the cost between two pads as the straight line distance.
+
+Parameters:
+
+- `from`: Start pad.
+- `to`: End pad.
+
+Returns: The estimated cost.
 
 ### r_calclinkcost
 
@@ -552,7 +754,13 @@ No docblock yet.
 float r_calclinkcost(int *link);
 ```
 
-No docblock yet.
+Gets the cost of a link as the distance between its pads.
+
+Parameters:
+
+- `link`: Link record.
+
+Returns: The cost.
 
 ### r_addnewroutes
 
@@ -560,7 +768,15 @@ No docblock yet.
 int r_addnewroutes(int parent, int pad, float cost);
 ```
 
-No docblock yet.
+Opens the route nodes for every link of a pad.
+
+Parameters:
+
+- `parent`: Parent route node.
+- `pad`: Pad being expanded.
+- `cost`: Cost to reach the pad.
+
+Returns: Number of nodes added.
 
 ### routeCalc
 
@@ -568,7 +784,16 @@ No docblock yet.
 int routeCalc(int from, int to, int *out, int max);
 ```
 
-No docblock yet.
+Finds a route between two pads by an A star search over the pad links.
+
+Parameters:
+
+- `from`: Start pad.
+- `to`: End pad.
+- `out`: Receives the pads of the route.
+- `max`: Size of the output list.
+
+Returns: Number of pads written, or a negative value when no route exists.
 
 ### closestpad
 
@@ -576,7 +801,14 @@ No docblock yet.
 int closestpad(float *pos, float mindist);
 ```
 
-No docblock yet.
+Finds the pad nearest a position.
+
+Parameters:
+
+- `pos`: Position to search from.
+- `mindist`: Distance the pad must be at least.
+
+Returns: The pad index, or -1.
 
 ### closestpadinlist
 
@@ -584,7 +816,15 @@ No docblock yet.
 int closestpadinlist(float *pos, int n, int *list);
 ```
 
-No docblock yet.
+Finds the pad of a list that is nearest a position.
+
+Parameters:
+
+- `pos`: Position to search from.
+- `n`: Number of pads in the list.
+- `list`: Pad indexes.
+
+Returns: The pad index.
 
 ---
 

@@ -32,7 +32,7 @@ No docblock yet.
 void frontredReset(void);
 ```
 
-No docblock yet.
+Counts the entries of the level list.
 
 ### frontredEnd
 
@@ -40,7 +40,7 @@ No docblock yet.
 void frontredEnd(void);
 ```
 
-No docblock yet.
+Empty hook called when the level list ends.
 
 ### frontredTick
 
@@ -48,7 +48,7 @@ No docblock yet.
 void frontredTick(void);
 ```
 
-No docblock yet.
+Moves the selection of the level list with the d pad.
 
 ### frontredGfx
 
@@ -56,7 +56,7 @@ No docblock yet.
 void frontredGfx(void);
 ```
 
-No docblock yet.
+Draws the level list.
 
 ---
 

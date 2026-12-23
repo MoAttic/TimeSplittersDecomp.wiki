@@ -40,7 +40,13 @@ No docblock yet.
 void fileLoadCD(int sector, void *dst, int size);
 ```
 
-No docblock yet.
+Reads bytes from the disc by sector into memory, retrying on errors. Reads whole 2048 byte sectors first, then the remainder.
+
+Parameters:
+
+- `sector`: First sector to read.
+- `dst`: Destination buffer.
+- `size`: Number of bytes to read.
 
 ### packfileLoad
 
@@ -48,7 +54,13 @@ No docblock yet.
 void packfileLoad(const char *name, int level, int flags);
 ```
 
-No docblock yet.
+Opens a pack file from disc, reads its table and registers it for lookups.
+
+Parameters:
+
+- `name`: Disc path of the pack file.
+- `level`: Nonzero when the pack belongs to the level and is dropped at level end.
+- `flags`: Memory allocation flags for the table.
 
 ### packfileSeek
 
@@ -56,7 +68,13 @@ No docblock yet.
 PackEntry *packfileSeek(const char *name);
 ```
 
-No docblock yet.
+Looks up a file name in the loaded packs. Names that start with the host prefix are not searched in the packs.
+
+Parameters:
+
+- `name`: File name.
+
+Returns: The pack entry, or null when absent.
 
 ### fileGetMem
 
@@ -64,7 +82,13 @@ No docblock yet.
 void *fileGetMem(const char *name);
 ```
 
-No docblock yet.
+Gets the address of a file that is already resident in a pack. Null for a file that is compressed or not aligned to 16.
+
+Parameters:
+
+- `name`: File name.
+
+Returns: The address, or null.
 
 ### pause
 
@@ -72,7 +96,7 @@ No docblock yet.
 void pause(void);
 ```
 
-No docblock yet.
+Pauses. Does nothing.
 
 ### fileGetSector
 
@@ -80,7 +104,13 @@ No docblock yet.
 int fileGetSector(const char *name);
 ```
 
-No docblock yet.
+Gets the disc sector where a pack file starts.
+
+Parameters:
+
+- `name`: File name.
+
+Returns: The sector, or 0 when the file is not in a pack.
 
 ### fileSize
 
@@ -88,7 +118,13 @@ No docblock yet.
 int fileSize(const char *name);
 ```
 
-No docblock yet.
+Gets the size of a file, from the pack table or from the host. A compressed pack entry reports its inflated size plus 256.
+
+Parameters:
+
+- `name`: File name.
+
+Returns: The size in bytes, or a negative value when absent.
 
 ### fileLoad
 
@@ -96,7 +132,15 @@ No docblock yet.
 void *fileLoad(const char *name, int flags, int *psize);
 ```
 
-No docblock yet.
+Allocates a buffer for a file and loads it.
+
+Parameters:
+
+- `name`: File name.
+- `flags`: Memory allocation flags.
+- `psize`: Receives the size when not null.
+
+Returns: The buffer, or null when the file is empty or absent.
 
 ### fileLoadTo
 
@@ -104,7 +148,15 @@ No docblock yet.
 int fileLoadTo(const char *name, void *dst, int size);
 ```
 
-No docblock yet.
+Loads a file into a buffer, inflating it when the pack entry is compressed.
+
+Parameters:
+
+- `name`: File name.
+- `dst`: Destination buffer.
+- `size`: Size of the destination buffer.
+
+Returns: The number of bytes loaded, or 0 when the file is absent.
 
 ### fileSave
 
@@ -112,7 +164,13 @@ No docblock yet.
 void fileSave(const char *name, void *src, int size);
 ```
 
-No docblock yet.
+Writes a buffer to a host file. Quirk: exits the program when the file cannot be opened.
+
+Parameters:
+
+- `name`: File name.
+- `src`: Data to write.
+- `size`: Number of bytes.
 
 ### fileCopy
 
@@ -120,7 +178,12 @@ No docblock yet.
 void fileCopy(const char *src, const char *dst);
 ```
 
-No docblock yet.
+Copies a file through a 4 MiB buffer allocated on first use.
+
+Parameters:
+
+- `src`: Source file name.
+- `dst`: Destination file name.
 
 ### packfileMake
 
@@ -128,7 +191,7 @@ No docblock yet.
 void packfileMake(void);
 ```
 
-No docblock yet.
+Loads the four always resident packs, MISC, BG, OB and SFX.
 
 ### packfileRestart
 
@@ -136,7 +199,7 @@ No docblock yet.
 void packfileRestart(void);
 ```
 
-No docblock yet.
+Restarts the pack module. Does nothing.
 
 ### packfileReset
 
@@ -144,7 +207,7 @@ No docblock yet.
 void packfileReset(void);
 ```
 
-No docblock yet.
+Loads the front end pack when the level is the front end level 102.
 
 ### packfileEnd
 
@@ -152,7 +215,7 @@ No docblock yet.
 void packfileEnd(void);
 ```
 
-No docblock yet.
+Drops the packs of the level unless the level is only restarting.
 
 ---
 

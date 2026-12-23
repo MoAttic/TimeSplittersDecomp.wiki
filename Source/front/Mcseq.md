@@ -48,7 +48,13 @@ No docblock yet.
 char *mcseqSlotMakeName(int card);
 ```
 
-No docblock yet.
+Builds the display name of a memory card slot.
+
+Parameters:
+
+- `card`: Card index, with the port in the high bits and the slot in the low two bits.
+
+Returns: Name in a shared buffer.
 
 ### mcseqSlotGetLongName
 
@@ -56,7 +62,9 @@ No docblock yet.
 char *mcseqSlotGetLongName(void);
 ```
 
-No docblock yet.
+Gets the long name of the current memory card slot.
+
+Returns: Name text, or null when no card is chosen.
 
 ### mcseqSlotGetShortName
 
@@ -64,7 +72,9 @@ No docblock yet.
 char *mcseqSlotGetShortName(void);
 ```
 
-No docblock yet.
+Gets the short name of the current memory card slot.
+
+Returns: Name text without the prefix word.
 
 ### mcseqAwait
 
@@ -72,7 +82,12 @@ No docblock yet.
 static inline void mcseqAwait(int success, int failure);
 ```
 
-No docblock yet.
+Sets the states to go to when the pending card call succeeds or fails.
+
+Parameters:
+
+- `success`: State to enter on success.
+- `failure`: State to enter on failure.
 
 ### mcseqTick
 
@@ -80,7 +95,9 @@ No docblock yet.
 int mcseqTick(void);
 ```
 
-No docblock yet.
+Steps the memory card sequencer state machine.
+
+Returns: Result of the current step, or the user choice while a prompt is up.
 
 ---
 

@@ -24,7 +24,7 @@ No docblock yet.
 void viewTick(void);
 ```
 
-No docblock yet.
+Updates the free view camera each frame from the pad buttons, using the world up vector.
 
 ---
 

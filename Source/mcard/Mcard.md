@@ -56,7 +56,11 @@ No docblock yet.
 void makeIconSys(int type);
 ```
 
-No docblock yet.
+Builds the icon.sys record for a save type. Type 0 is the options save, any other the map save.
+
+Parameters:
+
+- `type`: Save type.
 
 ### mcardIconClusters
 
@@ -64,7 +68,13 @@ No docblock yet.
 int mcardIconClusters(int type);
 ```
 
-No docblock yet.
+Counts the memory card clusters that the icon files of a save take. The 1.1 build counts one extra copy of the icon data.
+
+Parameters:
+
+- `type`: Save type.
+
+Returns: Number of 1 KiB clusters.
 
 ### mcardMake
 
@@ -72,7 +82,7 @@ No docblock yet.
 void mcardMake(void);
 ```
 
-No docblock yet.
+Initialises the memory card library.
 
 ### mcardReset
 
@@ -80,7 +90,7 @@ No docblock yet.
 void mcardReset(void);
 ```
 
-No docblock yet.
+Loads the icon files and returns the card state machine to idle.
 
 ### mcardEnd
 
@@ -88,7 +98,7 @@ No docblock yet.
 void mcardEnd(void);
 ```
 
-No docblock yet.
+Ends the memory card module. Does nothing.
 
 ### mcardTick
 
@@ -96,7 +106,7 @@ No docblock yet.
 void mcardTick(void);
 ```
 
-No docblock yet.
+Runs one step of the memory card state machine and posts the result of a finished command.
 
 ### mcunformat
 
@@ -104,7 +114,7 @@ No docblock yet.
 void mcunformat(void);
 ```
 
-No docblock yet.
+Unformats the selected card and waits for it.
 
 ### mcardCheckCards
 
@@ -112,7 +122,13 @@ No docblock yet.
 void mcardCheckCards(void *cards, void *frees, void *states);
 ```
 
-No docblock yet.
+Starts a scan of all cards.
+
+Parameters:
+
+- `cards`: Receives the card types.
+- `frees`: Receives the free space of each card.
+- `states`: Receives the state of each card.
 
 ### mcardSelectCard
 
@@ -120,7 +136,12 @@ No docblock yet.
 void mcardSelectCard(int p, int s);
 ```
 
-No docblock yet.
+Selects the card that later commands use.
+
+Parameters:
+
+- `p`: Port number.
+- `s`: Slot number.
 
 ### mcardFormat
 
@@ -128,7 +149,7 @@ No docblock yet.
 void mcardFormat(void);
 ```
 
-No docblock yet.
+Starts a format of the selected card.
 
 ### mcardGetEntSpace
 
@@ -136,7 +157,12 @@ No docblock yet.
 void mcardGetEntSpace(char *path, int *ret);
 ```
 
-No docblock yet.
+Starts a query of the space an entry needs.
+
+Parameters:
+
+- `path`: Entry path.
+- `ret`: Receives the space.
 
 ### mcardMkdir
 
@@ -144,7 +170,13 @@ No docblock yet.
 void mcardMkdir(int type, int overwrite, int copyprot);
 ```
 
-No docblock yet.
+Starts the creation of a save folder and writes its icon files.
+
+Parameters:
+
+- `type`: Save type.
+- `overwrite`: Nonzero to allow replacing an existing folder.
+- `copyprot`: Nonzero to mark the save copy protected.
 
 ### mcardCheckDir
 
@@ -152,7 +184,11 @@ No docblock yet.
 void mcardCheckDir(int type);
 ```
 
-No docblock yet.
+Starts a check of a save folder.
+
+Parameters:
+
+- `type`: Save type.
 
 ### mcardFileExists
 
@@ -160,7 +196,11 @@ No docblock yet.
 void mcardFileExists(const char *name);
 ```
 
-No docblock yet.
+Starts a check that a file exists on the card.
+
+Parameters:
+
+- `name`: File name.
 
 ### mcardFileRead
 
@@ -168,7 +208,14 @@ No docblock yet.
 void mcardFileRead(const char *name, void *buf, int len, int seek);
 ```
 
-No docblock yet.
+Starts a read of a file on the card.
+
+Parameters:
+
+- `name`: File name.
+- `buf`: Destination buffer.
+- `len`: Number of bytes.
+- `seek`: Offset in the file.
 
 ### mcardFileWrite
 
@@ -176,7 +223,15 @@ No docblock yet.
 void mcardFileWrite(const char *name, void *buf, int len, int overwrite, int seek);
 ```
 
-No docblock yet.
+Starts a write of a file on the card.
+
+Parameters:
+
+- `name`: File name.
+- `buf`: Data to write.
+- `len`: Number of bytes.
+- `overwrite`: Nonzero to allow replacing the file.
+- `seek`: Offset in the file.
 
 ### mcardFileDelete
 
@@ -184,7 +239,11 @@ No docblock yet.
 void mcardFileDelete(const char *name);
 ```
 
-No docblock yet.
+Starts the deletion of a file on the card.
+
+Parameters:
+
+- `name`: File name.
 
 ### mcardGetResult
 
@@ -192,7 +251,9 @@ No docblock yet.
 int mcardGetResult(void);
 ```
 
-No docblock yet.
+Gets the result of the last command.
+
+Returns: The result, 0 while it runs.
 
 ### memcardFileSize
 
@@ -200,7 +261,13 @@ No docblock yet.
 int memcardFileSize(int size);
 ```
 
-No docblock yet.
+Gets the size of a save file with its version and CRC words.
+
+Parameters:
+
+- `size`: Size of the payload.
+
+Returns: The size plus 8.
 
 ### memcardFileAlloc
 
@@ -208,7 +275,13 @@ No docblock yet.
 void *memcardFileAlloc(int size);
 ```
 
-No docblock yet.
+Allocates a buffer for a save file, rounded to 16 bytes.
+
+Parameters:
+
+- `size`: Size of the payload.
+
+Returns: The buffer.
 
 ### memcardFileMakeCRC
 
@@ -216,7 +289,13 @@ No docblock yet.
 void memcardFileMakeCRC(char *buf, int version, int size);
 ```
 
-No docblock yet.
+Stamps a save buffer with its version and the CRC of its payload.
+
+Parameters:
+
+- `buf`: Save buffer.
+- `version`: Version word.
+- `size`: Size of the payload.
 
 ### memcardFileCheck
 
@@ -224,7 +303,15 @@ No docblock yet.
 int memcardFileCheck(char *buf, int version, int size);
 ```
 
-No docblock yet.
+Checks a save buffer for the right version and CRC.
+
+Parameters:
+
+- `buf`: Save buffer.
+- `version`: Expected version.
+- `size`: Size of the payload.
+
+Returns: Nonzero when the save is valid.
 
 ---
 

@@ -40,7 +40,7 @@ No docblock yet.
 void StatsReset(void);
 ```
 
-No docblock yet.
+Clears the match stats of all characters.
 
 ### StatsResetStruct
 
@@ -48,7 +48,11 @@ No docblock yet.
 void StatsResetStruct(PlayerStats *s);
 ```
 
-No docblock yet.
+Clears the stats of one character.
+
+Parameters:
+
+- `s`: Stats record to clear.
 
 ### StatsRestart
 
@@ -56,7 +60,7 @@ No docblock yet.
 void StatsRestart(void);
 ```
 
-No docblock yet.
+Clears the match stats, which is the same work as a reset.
 
 ### StatsTick
 
@@ -64,7 +68,9 @@ No docblock yet.
 int StatsTick(void);
 ```
 
-No docblock yet.
+Stats tick that reports the buttons the first player holds.
+
+Returns: Held buttons of the first player.
 
 ### StatsKillMade
 
@@ -72,7 +78,12 @@ No docblock yet.
 void StatsKillMade(int *from, int *to);
 ```
 
-No docblock yet.
+Records a kill in the stats of the killer and the victim.
+
+Parameters:
+
+- `from`: Character that made the kill, or null for none.
+- `to`: Character that died.
 
 ### StatsBodyPartHit
 
@@ -80,7 +91,13 @@ No docblock yet.
 void StatsBodyPartHit(int *chr_from, int *chr_to, int part);
 ```
 
-No docblock yet.
+Counts a hit on a body part for the shooter and the target.
+
+Parameters:
+
+- `chr_from`: Shooter character, or null.
+- `chr_to`: Target character, or null.
+- `part`: Body part number.
 
 ### StatsGetMax
 
@@ -88,7 +105,14 @@ No docblock yet.
 int StatsGetMax(int stat, int count);
 ```
 
-No docblock yet.
+Finds the character with the highest value of a stat.
+
+Parameters:
+
+- `stat`: Stat number.
+- `count`: Number of characters to compare.
+
+Returns: Index of the winner, or -1 when none.
 
 ### StatsGetMin
 
@@ -96,7 +120,14 @@ No docblock yet.
 int StatsGetMin(int stat, int count);
 ```
 
-No docblock yet.
+Finds the character with the lowest value of a stat.
+
+Parameters:
+
+- `stat`: Stat number.
+- `count`: Number of characters to compare.
+
+Returns: Index of the winner, or -1 when none.
 
 ### StatsGetAverage
 
@@ -104,7 +135,14 @@ No docblock yet.
 float StatsGetAverage(int stat, int count);
 ```
 
-No docblock yet.
+Averages a stat over the characters.
+
+Parameters:
+
+- `stat`: Stat number.
+- `count`: Number of characters.
+
+Returns: Mean value.
 
 ### StatsCalc
 
@@ -112,7 +150,7 @@ No docblock yet.
 void StatsCalc(void);
 ```
 
-No docblock yet.
+Derives the rates and ratios of the match stats from the raw counts.
 
 ### StatsCalcMedals
 
@@ -120,7 +158,7 @@ No docblock yet.
 void StatsCalcMedals(void);
 ```
 
-No docblock yet.
+Scores the characters and picks the medal winners of the match.
 
 ### StatsSet
 
@@ -128,7 +166,15 @@ No docblock yet.
 void StatsSet(int stat, int chr, float val);
 ```
 
-No docblock yet.
+Sets a match stat of a character.
+
+Parameters:
+
+- `stat`: Stat number.
+- `chr`: Character id.
+- `val`: New value.
+
+Note: Ignored when the character id is out of range.
 
 ### StatsAdd
 
@@ -136,7 +182,15 @@ No docblock yet.
 void StatsAdd(int stat, int chr, float val);
 ```
 
-No docblock yet.
+Adds to a match stat of a character.
+
+Parameters:
+
+- `stat`: Stat number.
+- `chr`: Character id.
+- `val`: Amount to add.
+
+Note: Ignored when the character id is out of range.
 
 ### StatsGet
 
@@ -144,7 +198,14 @@ No docblock yet.
 float StatsGet(int stat, int chr);
 ```
 
-No docblock yet.
+Reads a match stat of a character.
+
+Parameters:
+
+- `stat`: Stat number.
+- `chr`: Character id.
+
+Returns: Value, or 0 when the character id is out of range.
 
 ### StatsGetGun
 
@@ -152,7 +213,15 @@ No docblock yet.
 float StatsGetGun(int stat, int chr, int gun);
 ```
 
-No docblock yet.
+Reads a per gun stat of a character.
+
+Parameters:
+
+- `stat`: Stat number.
+- `chr`: Character id.
+- `gun`: Gun number below 33.
+
+Returns: Value, or 0 when an index is out of range.
 
 ### StatsGetChar
 
@@ -160,7 +229,15 @@ No docblock yet.
 float StatsGetChar(int stat, int chr, int other);
 ```
 
-No docblock yet.
+Reads a stat of one character against another.
+
+Parameters:
+
+- `stat`: Stat number.
+- `chr`: Character id.
+- `other`: Other character id.
+
+Returns: Value, or 0 when an id is out of range.
 
 ### StatsSetGun
 
@@ -168,7 +245,16 @@ No docblock yet.
 void StatsSetGun(int stat, int chr, int gun, float val);
 ```
 
-No docblock yet.
+Sets a per gun stat of a character.
+
+Parameters:
+
+- `stat`: Stat number.
+- `chr`: Character id.
+- `gun`: Gun number below 33.
+- `val`: New value.
+
+Note: Ignored when an index is out of range.
 
 ### StatsAddGun
 
@@ -176,7 +262,16 @@ No docblock yet.
 void StatsAddGun(int stat, int chr, int gun, float val);
 ```
 
-No docblock yet.
+Adds to a per gun stat of a character.
+
+Parameters:
+
+- `stat`: Stat number.
+- `chr`: Character id.
+- `gun`: Gun number below 33.
+- `val`: Amount to add.
+
+Note: Ignored when an index is out of range.
 
 ### StatsSetChar
 
@@ -184,7 +279,16 @@ No docblock yet.
 void StatsSetChar(int stat, int chr, int chr2, float val);
 ```
 
-No docblock yet.
+Sets a stat of one character against another.
+
+Parameters:
+
+- `stat`: Stat number.
+- `chr`: Character id.
+- `chr2`: Other character id.
+- `val`: New value.
+
+Note: Ignored when an id is out of range.
 
 ### StatsAddChar
 
@@ -192,7 +296,16 @@ No docblock yet.
 void StatsAddChar(int stat, int chr, int chr2, float val);
 ```
 
-No docblock yet.
+Adds to a stat of one character against another.
+
+Parameters:
+
+- `stat`: Stat number.
+- `chr`: Character id.
+- `chr2`: Other character id.
+- `val`: Amount to add.
+
+Note: Ignored when an id is out of range.
 
 ### StatsLifeReset
 
@@ -200,7 +313,11 @@ No docblock yet.
 void StatsLifeReset(LifeStats *stats);
 ```
 
-No docblock yet.
+Clears a lifetime stats record.
+
+Parameters:
+
+- `stats`: Record to clear.
 
 ### StatsAddToLife
 
@@ -208,7 +325,12 @@ No docblock yet.
 void StatsAddToLife(LifeStats *life, int player);
 ```
 
-No docblock yet.
+Adds the match stats of a player into a lifetime record.
+
+Parameters:
+
+- `life`: Lifetime record to update.
+- `player`: Player index.
 
 ### StatsGetOverallLifestats
 
@@ -216,7 +338,14 @@ No docblock yet.
 void StatsGetOverallLifestats(LifeStats *out, LifeStats *lifeA, LifeStats *lifeB, LifeStats *lifeC);
 ```
 
-No docblock yet.
+Sums three lifetime records into one overall record.
+
+Parameters:
+
+- `out`: Receives the sum.
+- `lifeA`: First record.
+- `lifeB`: Second record.
+- `lifeC`: Third record.
 
 ### StatsGetAward
 
@@ -224,7 +353,14 @@ No docblock yet.
 int StatsGetAward(int player, int slot);
 ```
 
-No docblock yet.
+Gets one of the awards a player won.
+
+Parameters:
+
+- `player`: Player index below 4.
+- `slot`: Award slot below 3.
+
+Returns: Award id, or 0 when out of range.
 
 ### StatsGetNumAwards
 
@@ -232,7 +368,13 @@ No docblock yet.
 int StatsGetNumAwards(int player);
 ```
 
-No docblock yet.
+Counts the awards a player won.
+
+Parameters:
+
+- `player`: Player index below 4.
+
+Returns: Number of awards, up to 3.
 
 ---
 

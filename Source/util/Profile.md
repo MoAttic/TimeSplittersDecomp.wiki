@@ -24,7 +24,7 @@ No docblock yet.
 void profileMake(void);
 ```
 
-No docblock yet.
+Creates the profiler. Does nothing.
 
 ### profileRestart
 
@@ -32,7 +32,7 @@ No docblock yet.
 void profileRestart(void);
 ```
 
-No docblock yet.
+Clears the 20 profile slots.
 
 ### profileReset
 
@@ -40,7 +40,7 @@ No docblock yet.
 void profileReset(void);
 ```
 
-No docblock yet.
+Resets the profiler, the same as a restart.
 
 ### profileTick
 
@@ -48,7 +48,7 @@ No docblock yet.
 void profileTick(void);
 ```
 
-No docblock yet.
+Updates every active profile slot once per tick.
 
 ### profileSimpleTimeBar
 
@@ -56,7 +56,15 @@ No docblock yet.
 void profileSimpleTimeBar(int x, int y, unsigned int col, float a, float b);
 ```
 
-No docblock yet.
+Draws a time bar with a flat color.
+
+Parameters:
+
+- `x`: Left edge.
+- `y`: Top edge.
+- `col`: Bar color.
+- `a`: Time of the bar start.
+- `b`: Time of the bar end.
 
 ### profileGfx
 
@@ -64,7 +72,7 @@ No docblock yet.
 void profileGfx(void);
 ```
 
-No docblock yet.
+Draws the profiler display. Does nothing.
 
 ### profileEnd
 
@@ -72,7 +80,7 @@ No docblock yet.
 void profileEnd(void);
 ```
 
-No docblock yet.
+Ends the profiler. Does nothing.
 
 ### profileStartTiming
 
@@ -80,7 +88,7 @@ No docblock yet.
 void profileStartTiming(void);
 ```
 
-No docblock yet.
+Starts the timing hardware. Does nothing.
 
 ### profileStopTiming
 
@@ -88,7 +96,7 @@ No docblock yet.
 void profileStopTiming(void);
 ```
 
-No docblock yet.
+Stops the timing hardware. Does nothing.
 
 ### profileTimeGet
 
@@ -96,7 +104,9 @@ No docblock yet.
 float profileTimeGet(void);
 ```
 
-No docblock yet.
+Reads the current time.
+
+Returns: The time from timeGet.
 
 ### profileStart
 
@@ -104,7 +114,13 @@ No docblock yet.
 void profileStart(int n, const char *name, unsigned int col);
 ```
 
-No docblock yet.
+Activates a profile slot with a name and color.
+
+Parameters:
+
+- `n`: Slot index.
+- `name`: Label of the slot.
+- `col`: Bar color.
 
 ### profileFinish
 
@@ -112,7 +128,11 @@ No docblock yet.
 void profileFinish(int n);
 ```
 
-No docblock yet.
+Deactivates a profile slot.
+
+Parameters:
+
+- `n`: Slot index.
 
 ### profileTimeStart
 
@@ -120,7 +140,11 @@ No docblock yet.
 void profileTimeStart(int n);
 ```
 
-No docblock yet.
+Starts timing a profile slot, and starts the timer when no slot is timing.
+
+Parameters:
+
+- `n`: Slot index.
 
 ### profileTimeEnd
 
@@ -128,7 +152,11 @@ No docblock yet.
 void profileTimeEnd(int n);
 ```
 
-No docblock yet.
+Stops timing a profile slot.
+
+Parameters:
+
+- `n`: Slot index.
 
 ### profileTimeBar
 
@@ -136,7 +164,15 @@ No docblock yet.
 void profileTimeBar(int x, int y, unsigned int col, float a, float b);
 ```
 
-No docblock yet.
+Draws a time bar for a profile slot.
+
+Parameters:
+
+- `x`: Left edge.
+- `y`: Top edge.
+- `col`: Bar color.
+- `a`: Time of the bar start.
+- `b`: Time of the bar end.
 
 ---
 

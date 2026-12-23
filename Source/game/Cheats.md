@@ -40,7 +40,7 @@ No docblock yet.
 void cheatsUpdate(void);
 ```
 
-No docblock yet.
+Recomputes which cheats are unlocked.
 
 ### cheatsChrSelect
 
@@ -48,7 +48,9 @@ No docblock yet.
 int cheatsChrSelect(void);
 ```
 
-No docblock yet.
+Gets the constant flag word that enables the character select cheat.
+
+Returns: The constant 8199.
 
 ### cheatsArcade
 
@@ -56,7 +58,9 @@ No docblock yet.
 int cheatsArcade(void);
 ```
 
-No docblock yet.
+Collects the unlocked cheats that apply to arcade mode.
+
+Returns: Bit mask of arcade cheats.
 
 ### cheatsStory
 
@@ -64,7 +68,9 @@ No docblock yet.
 int cheatsStory(void);
 ```
 
-No docblock yet.
+Collects the unlocked cheats that apply to story mode.
+
+Returns: Bit mask of story cheats.
 
 ### cheatsMake
 
@@ -72,7 +78,7 @@ No docblock yet.
 void cheatsMake(void);
 ```
 
-No docblock yet.
+Clears the selected and allowed cheats at boot.
 
 ### cheatsReset
 
@@ -80,7 +86,9 @@ No docblock yet.
 void cheatsReset(void);
 ```
 
-No docblock yet.
+Sets the allowed cheats for the level being started from the game mode.
+
+Note: Cheats are off for the game flags 0x2020.
 
 ---
 

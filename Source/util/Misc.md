@@ -24,7 +24,13 @@ No docblock yet.
 char *vafmt(char *fmt, ...);
 ```
 
-No docblock yet.
+Formats a message with printf rules into one shared buffer. Quirk: the result is overwritten by the next call and holds at most 1024 characters.
+
+Parameters:
+
+- `fmt`: Format string, followed by the format arguments.
+
+Returns: The shared buffer.
 
 ### PowerOf2
 
@@ -32,7 +38,13 @@ No docblock yet.
 int PowerOf2(int n);
 ```
 
-No docblock yet.
+Gets the exponent of the smallest power of two that holds a value.
+
+Parameters:
+
+- `n`: Value to fit.
+
+Returns: The exponent.
 
 ### bubbleSort
 
@@ -40,7 +52,13 @@ No docblock yet.
 void bubbleSort(SortItem *items, SortItem **out, int n);
 ```
 
-No docblock yet.
+Sorts items by key from highest to lowest. Writes pointers to the items and leaves the items in place.
+
+Parameters:
+
+- `items`: Items to sort.
+- `out`: Receives pointers to the items in order.
+- `n`: Number of items.
 
 ---
 

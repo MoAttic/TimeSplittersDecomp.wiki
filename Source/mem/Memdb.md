@@ -18,7 +18,11 @@ None.
 void memdbRestart(int which);
 ```
 
-No docblock yet.
+Points the debug text buffers back at the start of their storage and sizes them.
+
+Parameters:
+
+- `which`: Debug memory mode, 1 for small, 2 for large and anything else for the default size.
 
 ### memdbReset
 
@@ -26,7 +30,11 @@ No docblock yet.
 void memdbReset(int which);
 ```
 
-No docblock yet.
+Allocates the double debug text buffer for a mode and restarts it.
+
+Parameters:
+
+- `which`: Debug memory mode, 1 for small, 2 for large and anything else keeps the old buffer.
 
 ### memdbTick
 
@@ -34,7 +42,7 @@ No docblock yet.
 void memdbTick(void);
 ```
 
-No docblock yet.
+Flips the two debug buffers once a frame and clears the pending free print request.
 
 ### memdbAlloc
 
@@ -42,7 +50,15 @@ No docblock yet.
 char *memdbAlloc(int n);
 ```
 
-No docblock yet.
+Hands out debug text space from the current buffer.
+
+Parameters:
+
+- `n`: Number of bytes wanted.
+
+Returns: Pointer to the reserved space.
+
+Note: There is no bounds check, the buffer length is trusted.
 
 ### memdbPrintFree
 
@@ -50,7 +66,7 @@ No docblock yet.
 void memdbPrintFree(void);
 ```
 
-No docblock yet.
+Asks for the free memory listing to be printed on the next tick.
 
 ---
 

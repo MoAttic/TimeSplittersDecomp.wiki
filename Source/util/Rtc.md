@@ -18,7 +18,13 @@ None.
 int bcd2int(int n);
 ```
 
-No docblock yet.
+Converts a two digit BCD byte to an integer.
+
+Parameters:
+
+- `n`: BCD value.
+
+Returns: The integer.
 
 ### int2bcd
 
@@ -26,7 +32,13 @@ No docblock yet.
 int int2bcd(int n);
 ```
 
-No docblock yet.
+Converts an integer below 100 to a two digit BCD byte.
+
+Parameters:
+
+- `n`: Integer value.
+
+Returns: The BCD value.
 
 ### clock2u32
 
@@ -34,7 +46,13 @@ No docblock yet.
 unsigned int clock2u32(unsigned char *c);
 ```
 
-No docblock yet.
+Converts a BCD clock record to a count of seconds.
+
+Parameters:
+
+- `c`: Clock record from the console.
+
+Returns: The time in seconds.
 
 ### u322clock
 
@@ -42,7 +60,12 @@ No docblock yet.
 void u322clock(unsigned char *c, unsigned int t);
 ```
 
-No docblock yet.
+Converts a count of seconds to a BCD clock record.
+
+Parameters:
+
+- `c`: Receives the clock record.
+- `t`: Time in seconds.
 
 ### getHoursMinutesSeconds
 
@@ -50,7 +73,13 @@ No docblock yet.
 void getHoursMinutesSeconds(int *h, int *m, int *s);
 ```
 
-No docblock yet.
+Reads the console clock and splits it into hours, minutes and seconds.
+
+Parameters:
+
+- `h`: Receives the hours.
+- `m`: Receives the minutes.
+- `s`: Receives the seconds.
 
 ### GetOsdConfigParam2
 
@@ -58,7 +87,7 @@ No docblock yet.
 void GetOsdConfigParam2(void);
 ```
 
-No docblock yet.
+Calls the system call that reads the console OSD settings.
 
 ### rtcGetTime
 
@@ -66,7 +95,9 @@ No docblock yet.
 unsigned int rtcGetTime(void);
 ```
 
-No docblock yet.
+Reads the console clock.
+
+Returns: The time in seconds.
 
 ### rtcFormatTime
 
@@ -74,7 +105,13 @@ No docblock yet.
 char *rtcFormatTime(unsigned int t);
 ```
 
-No docblock yet.
+Formats a time as text in a shared buffer.
+
+Parameters:
+
+- `t`: Time in seconds.
+
+Returns: The text buffer.
 
 ---
 

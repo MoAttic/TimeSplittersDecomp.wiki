@@ -48,7 +48,7 @@ No docblock yet.
 void startmoveview(void);
 ```
 
-No docblock yet.
+Debug menu action that switches the camera to free move view.
 
 ### getmoveview
 
@@ -56,7 +56,9 @@ No docblock yet.
 char *getmoveview(void);
 ```
 
-No docblock yet.
+Debug menu label for the free move view item.
+
+Returns: On text when the camera is in move view, else off text.
 
 ### startgameview
 
@@ -64,7 +66,7 @@ No docblock yet.
 void startgameview(void);
 ```
 
-No docblock yet.
+Debug menu action that switches the camera back to the normal game view.
 
 ### getgameview
 
@@ -72,7 +74,9 @@ No docblock yet.
 char *getgameview(void);
 ```
 
-No docblock yet.
+Debug menu label for the game view item.
+
+Returns: On text when the camera is in game view, else off text.
 
 ### startthirdpersonview
 
@@ -80,7 +84,7 @@ No docblock yet.
 void startthirdpersonview(void);
 ```
 
-No docblock yet.
+Debug menu action that switches the camera to third person view.
 
 ### getthirdpersonview
 
@@ -88,7 +92,11 @@ No docblock yet.
 char *getthirdpersonview(void);
 ```
 
-No docblock yet.
+Debug menu label for the third person view item.
+
+Returns: On text when the camera is in third person mode, else off text.
+
+Note: The action selects camera mode 1 while this label tests mode 2, so the label can stay off after the action.
 
 ### cyclepropview
 
@@ -96,7 +104,7 @@ No docblock yet.
 void cyclepropview(void);
 ```
 
-No docblock yet.
+Debug menu action that steps the camera through viewing the selected prop, then its matrix, then the normal view.
 
 ### getpropview
 
@@ -104,7 +112,9 @@ No docblock yet.
 char *getpropview(void);
 ```
 
-No docblock yet.
+Debug menu label for the prop view item.
+
+Returns: Text naming the current prop view mode, or off text when no prop is viewed.
 
 ### toggledisplaypos
 
@@ -112,7 +122,7 @@ No docblock yet.
 void toggledisplaypos(void);
 ```
 
-No docblock yet.
+Debug menu action that toggles the on screen position readout.
 
 ### getdisplaypos
 
@@ -120,7 +130,9 @@ No docblock yet.
 char *getdisplaypos(void);
 ```
 
-No docblock yet.
+Debug menu label for the position readout.
+
+Returns: On text or off text.
 
 ### exitlevel
 
@@ -128,7 +140,9 @@ No docblock yet.
 void exitlevel(void);
 ```
 
-No docblock yet.
+Debug menu action that leaves the level through a deferred reset.
+
+Note: Targets mode 101 in game 1 and mode 102 otherwise.
 
 ### toggleinvincible
 
@@ -136,7 +150,7 @@ No docblock yet.
 void toggleinvincible(void);
 ```
 
-No docblock yet.
+Debug menu action that toggles invincibility and plays a confirmation sound.
 
 ### getinvincible
 
@@ -144,7 +158,9 @@ No docblock yet.
 char *getinvincible(void);
 ```
 
-No docblock yet.
+Debug menu label for invincibility.
+
+Returns: On text or off text.
 
 ### toggleinvisible
 
@@ -152,7 +168,7 @@ No docblock yet.
 void toggleinvisible(void);
 ```
 
-No docblock yet.
+Debug menu action that toggles invisibility to enemies.
 
 ### getinvisible
 
@@ -160,7 +176,9 @@ No docblock yet.
 char *getinvisible(void);
 ```
 
-No docblock yet.
+Debug menu label for invisibility.
+
+Returns: On text or off text.
 
 ### togglecollisions
 
@@ -168,7 +186,7 @@ No docblock yet.
 void togglecollisions(void);
 ```
 
-No docblock yet.
+Debug menu action that toggles collision checks.
 
 ### getcollisions
 
@@ -176,7 +194,9 @@ No docblock yet.
 char *getcollisions(void);
 ```
 
-No docblock yet.
+Debug menu label for collisions.
+
+Returns: On text or off text.
 
 ### notdone
 
@@ -184,7 +204,7 @@ No docblock yet.
 void notdone(void);
 ```
 
-No docblock yet.
+Placeholder action of debug menu items that were never written.
 
 ### toggledisplayspeed
 
@@ -192,7 +212,7 @@ No docblock yet.
 void toggledisplayspeed(void);
 ```
 
-No docblock yet.
+Debug menu action that toggles the speed readout.
 
 ### toggledisplayperfstats
 
@@ -200,7 +220,7 @@ No docblock yet.
 void toggledisplayperfstats(void);
 ```
 
-No docblock yet.
+Debug menu action that toggles the performance statistics readout.
 
 ### toggledisplayrooms
 
@@ -208,7 +228,7 @@ No docblock yet.
 void toggledisplayrooms(void);
 ```
 
-No docblock yet.
+Debug menu action that toggles the room readout.
 
 ### getdisplayspeed
 
@@ -216,7 +236,9 @@ No docblock yet.
 char *getdisplayspeed(void);
 ```
 
-No docblock yet.
+Debug menu label for the speed readout.
+
+Returns: On text or off text.
 
 ### getdisplayperfstats
 
@@ -224,7 +246,9 @@ No docblock yet.
 char *getdisplayperfstats(void);
 ```
 
-No docblock yet.
+Debug menu label for the performance statistics readout.
+
+Returns: On text or off text.
 
 ### getdisplayrooms
 
@@ -232,7 +256,9 @@ No docblock yet.
 char *getdisplayrooms(void);
 ```
 
-No docblock yet.
+Debug menu label for the room readout.
+
+Returns: On text or off text.
 
 ### toggleviewportals
 
@@ -240,7 +266,7 @@ No docblock yet.
 void toggleviewportals(void);
 ```
 
-No docblock yet.
+Debug menu action that toggles drawing of portals.
 
 ### getviewportals
 
@@ -248,7 +274,9 @@ No docblock yet.
 char *getviewportals(void);
 ```
 
-No docblock yet.
+Debug menu label for portal drawing.
+
+Returns: On text or off text.
 
 ### toggleviewportalrects
 
@@ -256,7 +284,7 @@ No docblock yet.
 void toggleviewportalrects(void);
 ```
 
-No docblock yet.
+Debug menu action that toggles drawing of portal rectangles.
 
 ### getviewportalrects
 
@@ -264,7 +292,9 @@ No docblock yet.
 char *getviewportalrects(void);
 ```
 
-No docblock yet.
+Debug menu label for portal rectangle drawing.
+
+Returns: On text or off text.
 
 ### toggleviewfloors
 
@@ -272,7 +302,7 @@ No docblock yet.
 void toggleviewfloors(void);
 ```
 
-No docblock yet.
+Debug menu action that toggles drawing of floors.
 
 ### getviewfloors
 
@@ -280,7 +310,9 @@ No docblock yet.
 char *getviewfloors(void);
 ```
 
-No docblock yet.
+Debug menu label for floor drawing.
+
+Returns: On text or off text.
 
 ### toggleviewwalls
 
@@ -288,7 +320,7 @@ No docblock yet.
 void toggleviewwalls(void);
 ```
 
-No docblock yet.
+Debug menu action that toggles drawing of walls.
 
 ### getviewwalls
 
@@ -296,7 +328,9 @@ No docblock yet.
 char *getviewwalls(void);
 ```
 
-No docblock yet.
+Debug menu label for wall drawing.
+
+Returns: On text or off text.
 
 ### toggleviewvolumes
 
@@ -304,7 +338,7 @@ No docblock yet.
 void toggleviewvolumes(void);
 ```
 
-No docblock yet.
+Debug menu action that toggles drawing of volumes.
 
 ### getviewvolumes
 
@@ -312,7 +346,9 @@ No docblock yet.
 char *getviewvolumes(void);
 ```
 
-No docblock yet.
+Debug menu label for volume drawing.
+
+Returns: On text or off text.
 
 ### toggleviewguns
 
@@ -320,7 +356,7 @@ No docblock yet.
 void toggleviewguns(void);
 ```
 
-No docblock yet.
+Debug menu action that toggles drawing of the player gun.
 
 ### getviewguns
 
@@ -328,7 +364,9 @@ No docblock yet.
 char *getviewguns(void);
 ```
 
-No docblock yet.
+Debug menu label for gun drawing.
+
+Returns: On text or off text.
 
 ### toggleviewbg
 
@@ -336,7 +374,7 @@ No docblock yet.
 void toggleviewbg(void);
 ```
 
-No docblock yet.
+Debug menu action that toggles drawing of the background.
 
 ### getviewbg
 
@@ -344,7 +382,9 @@ No docblock yet.
 char *getviewbg(void);
 ```
 
-No docblock yet.
+Debug menu label for background drawing.
+
+Returns: On text or off text.
 
 ### togglepadlinkedit
 
@@ -352,7 +392,7 @@ No docblock yet.
 void togglepadlinkedit(void);
 ```
 
-No docblock yet.
+Debug menu action that toggles the pad and link editor and turns the prop editor off.
 
 ### getpadlinkedit
 
@@ -360,7 +400,9 @@ No docblock yet.
 char *getpadlinkedit(void);
 ```
 
-No docblock yet.
+Debug menu label for the pad and link editor.
+
+Returns: On text or off text.
 
 ### togglepropedit
 
@@ -368,7 +410,7 @@ No docblock yet.
 void togglepropedit(void);
 ```
 
-No docblock yet.
+Debug menu action that toggles the prop editor and turns the pad and link editor off.
 
 ### getpropedit
 
@@ -376,7 +418,9 @@ No docblock yet.
 char *getpropedit(void);
 ```
 
-No docblock yet.
+Debug menu label for the prop editor.
+
+Returns: On text or off text.
 
 ### getturtlecpu
 
@@ -384,7 +428,9 @@ No docblock yet.
 char *getturtlecpu(void);
 ```
 
-No docblock yet.
+Debug menu label for the CPU profiling hook.
+
+Returns: On text or off text.
 
 ### getturtlegs
 
@@ -392,7 +438,9 @@ No docblock yet.
 char *getturtlegs(void);
 ```
 
-No docblock yet.
+Debug menu label for the GS profiling hook.
+
+Returns: On text or off text.
 
 ### toggleturtlecpu
 
@@ -400,7 +448,7 @@ No docblock yet.
 void toggleturtlecpu(void);
 ```
 
-No docblock yet.
+Debug menu action that toggles the CPU profiling hook.
 
 ### toggleturtlegs
 
@@ -408,7 +456,7 @@ No docblock yet.
 void toggleturtlegs(void);
 ```
 
-No docblock yet.
+Debug menu action that toggles the GS profiling hook.
 
 ### debugmenuSetJoyMode
 
@@ -416,7 +464,11 @@ No docblock yet.
 void debugmenuSetJoyMode(int mode);
 ```
 
-No docblock yet.
+Sets who owns the controller while the debug menu is open.
+
+Parameters:
+
+- `mode`: Joy mode, 1 for the menu and 2 for free move control.
 
 ### debugmenuGetJoyMode
 
@@ -424,7 +476,9 @@ No docblock yet.
 int debugmenuGetJoyMode(void);
 ```
 
-No docblock yet.
+Gets who owns the controller while the debug menu is open.
+
+Returns: Current joy mode.
 
 ### displayspeedGfx
 
@@ -432,7 +486,7 @@ No docblock yet.
 void displayspeedGfx(void);
 ```
 
-No docblock yet.
+Empty stub of the speed readout drawing.
 
 ### displayperfstatsGfx
 
@@ -440,7 +494,7 @@ No docblock yet.
 void displayperfstatsGfx(void);
 ```
 
-No docblock yet.
+Empty stub of the performance statistics drawing.
 
 ### displayposGfx
 
@@ -448,7 +502,7 @@ No docblock yet.
 void displayposGfx(void);
 ```
 
-No docblock yet.
+Empty stub of the position readout drawing.
 
 ### debugmenuStart
 
@@ -456,7 +510,7 @@ No docblock yet.
 void debugmenuStart(void);
 ```
 
-No docblock yet.
+Opens the debug menu and gives it the controller.
 
 ### debugmenuTick
 
@@ -464,7 +518,7 @@ No docblock yet.
 void debugmenuTick(void);
 ```
 
-No docblock yet.
+Runs the ticker of the pending debug message box, if any.
 
 ### debugmenuGfx
 
@@ -472,7 +526,7 @@ No docblock yet.
 void debugmenuGfx(void);
 ```
 
-No docblock yet.
+Draws the enabled debug readouts and the message box.
 
 ### debugmenuEnd
 
@@ -480,7 +534,7 @@ No docblock yet.
 void debugmenuEnd(void);
 ```
 
-No docblock yet.
+Leaves the debug menu and picks the joy mode to match the current camera view.
 
 ---
 

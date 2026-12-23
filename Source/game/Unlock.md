@@ -56,7 +56,15 @@ No docblock yet.
 int chrPlayable(int chr);
 ```
 
-No docblock yet.
+Tells whether a character can be picked as a player.
+
+Parameters:
+
+- `chr`: Character number.
+
+Returns: 1 when playable, else 0.
+
+Note: A cheat flag makes every unlockable character playable.
 
 ### chrAvail
 
@@ -64,7 +72,15 @@ No docblock yet.
 int chrAvail(int chr);
 ```
 
-No docblock yet.
+Tells whether a character is available in the character lists.
+
+Parameters:
+
+- `chr`: Character number.
+
+Returns: 1 when available, else 0.
+
+Note: A cheat flag makes every unlockable character available.
 
 ### levelAvailSTORY
 
@@ -72,7 +88,14 @@ No docblock yet.
 int levelAvailSTORY(int lvl, int mode);
 ```
 
-No docblock yet.
+Tells whether a level is available in story mode.
+
+Parameters:
+
+- `lvl`: Level number.
+- `mode`: Story difficulty or mode.
+
+Returns: 1 when available, else 0.
 
 ### levelAvail
 
@@ -80,7 +103,13 @@ No docblock yet.
 int levelAvail(int lvl);
 ```
 
-No docblock yet.
+Tells whether a level is unlocked for play.
+
+Parameters:
+
+- `lvl`: Level number.
+
+Returns: 1 when available, else 0.
 
 ### botsetAvail
 
@@ -88,7 +117,13 @@ No docblock yet.
 int botsetAvail(int idx);
 ```
 
-No docblock yet.
+Tells whether a bot set is unlocked.
+
+Parameters:
+
+- `idx`: Bot set index.
+
+Returns: 1 when unlocked, else 0.
 
 ### challengeModeAvail
 
@@ -96,7 +131,9 @@ No docblock yet.
 int challengeModeAvail(void);
 ```
 
-No docblock yet.
+Tells whether challenge mode is unlocked.
+
+Returns: 1 when unlocked, else 0.
 
 ### challengeAvail
 
@@ -104,7 +141,13 @@ No docblock yet.
 int challengeAvail(int chal);
 ```
 
-No docblock yet.
+Tells whether a challenge is unlocked.
+
+Parameters:
+
+- `chal`: Challenge number, three per set.
+
+Returns: 1 when unlocked, else 0.
 
 ### unlockedset
 
@@ -112,7 +155,13 @@ No docblock yet.
 int unlockedset(UnlockSet *set);
 ```
 
-No docblock yet.
+Tells whether all the definitions of an unlock set are met.
+
+Parameters:
+
+- `set`: Set to test.
+
+Returns: 1 when every definition is met, else 0.
 
 ### unlockedEx
 
@@ -120,7 +169,16 @@ No docblock yet.
 int unlockedEx(UnlockDef *def, int mode);
 ```
 
-No docblock yet.
+Tells whether one unlock definition is met by the save data.
+
+Parameters:
+
+- `def`: Definition to test.
+- `mode`: Test mode.
+
+Returns: 1 when met, else 0.
+
+Note: A cheat flag makes every definition count as met.
 
 ---
 

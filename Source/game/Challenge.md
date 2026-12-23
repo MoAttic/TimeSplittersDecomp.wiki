@@ -72,7 +72,13 @@ No docblock yet.
 ChallengeDef *challengeGetSetupNum(int idx);
 ```
 
-No docblock yet.
+Gets the definition of a challenge by number.
+
+Parameters:
+
+- `idx`: Challenge number.
+
+Returns: Challenge definition.
 
 ### challengeGetSetup
 
@@ -80,7 +86,9 @@ No docblock yet.
 ChallengeDef *challengeGetSetup(void);
 ```
 
-No docblock yet.
+Gets the definition of the challenge being played.
+
+Returns: Challenge definition of the current game setup.
 
 ### challengeGetScore
 
@@ -88,7 +96,9 @@ No docblock yet.
 int challengeGetScore(void);
 ```
 
-No docblock yet.
+Gets the score of the current challenge run.
+
+Returns: Current challenge score.
 
 ### challengeIsBestScore
 
@@ -96,7 +106,11 @@ No docblock yet.
 int challengeIsBestScore(void);
 ```
 
-No docblock yet.
+Tells whether the score of this run beats the saved record of the first player.
+
+Returns: 1 when it is a new best, else 0.
+
+Note: How the scores compare depends on the challenge, since some count down and some count up.
 
 ### challengeFormatScore
 
@@ -104,7 +118,16 @@ No docblock yet.
 char *challengeFormatScore(int idx, int score);
 ```
 
-No docblock yet.
+Formats a challenge score as text according to the score type of the challenge.
+
+Parameters:
+
+- `idx`: Challenge number.
+- `score`: Raw score value.
+
+Returns: Text in the shared format buffer.
+
+Note: The score type decides between a time, a count and a plain number.
 
 ### challengeGetScoreCondition
 
@@ -112,7 +135,13 @@ No docblock yet.
 ChallengeCondition *challengeGetScoreCondition(int idx);
 ```
 
-No docblock yet.
+Finds the condition of a challenge that defines its score.
+
+Parameters:
+
+- `idx`: Challenge number.
+
+Returns: The condition with the score flag, or null when none is flagged.
 
 ### challengeRestart
 
@@ -120,7 +149,7 @@ No docblock yet.
 void challengeRestart(void);
 ```
 
-No docblock yet.
+Clears the challenge score at the start of a run.
 
 ### GetChallengeTimeLeft
 
@@ -128,7 +157,9 @@ No docblock yet.
 int GetChallengeTimeLeft(void);
 ```
 
-No docblock yet.
+Gets the frames left before the time limit of the current challenge.
+
+Returns: Frames remaining, or 0 when the challenge has no time limit.
 
 ### challengeGetDisplayScore
 
@@ -136,7 +167,12 @@ No docblock yet.
 void challengeGetDisplayScore(const char **label, char **value);
 ```
 
-No docblock yet.
+Chooses the label and value text shown for the current challenge score.
+
+Parameters:
+
+- `label`: Receives the label text, or null when none is shown.
+- `value`: Receives the formatted value text.
 
 ### challengeGetDisplayFailed
 
@@ -144,7 +180,13 @@ No docblock yet.
 void challengeGetDisplayFailed(const char **outLabel, char **value, const char **message);
 ```
 
-No docblock yet.
+Chooses the label, value and message shown when the challenge is failed.
+
+Parameters:
+
+- `outLabel`: Receives the label text.
+- `value`: Receives the value text.
+- `message`: Receives the failure message.
 
 ### DisplayChallengeDebug
 
@@ -152,7 +194,7 @@ No docblock yet.
 void DisplayChallengeDebug(void);
 ```
 
-No docblock yet.
+Debug hook that refreshes the time left of the current challenge.
 
 ### challengeMessagesTick
 
@@ -160,7 +202,9 @@ No docblock yet.
 void challengeMessagesTick(void);
 ```
 
-No docblock yet.
+Shows the time warning and other timed messages of a challenge.
+
+Note: The warning frame count is 500 in eu and 600 in the other versions.
 
 ### challengeTick
 
@@ -168,7 +212,7 @@ No docblock yet.
 void challengeTick(void);
 ```
 
-No docblock yet.
+Checks the conditions of the current challenge each frame and completes or fails it.
 
 ---
 

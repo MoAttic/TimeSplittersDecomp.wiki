@@ -18,7 +18,7 @@ None.
 void ilinkMake(void);
 ```
 
-No docblock yet.
+Creates the link module. Does nothing because i.Link is not used.
 
 ### ilinkConnect
 
@@ -26,7 +26,7 @@ No docblock yet.
 void ilinkConnect(void);
 ```
 
-No docblock yet.
+Connects the link. Does nothing.
 
 ### ilinkTick
 
@@ -34,7 +34,7 @@ No docblock yet.
 void ilinkTick(void);
 ```
 
-No docblock yet.
+Ticks the link, which only polls the joypads here.
 
 ### ilinkOKToTick
 
@@ -42,7 +42,9 @@ No docblock yet.
 int ilinkOKToTick(void);
 ```
 
-No docblock yet.
+Tells whether the game may tick.
+
+Returns: Always 1.
 
 ### ilinkGetNumLocalPlayers
 
@@ -50,7 +52,9 @@ No docblock yet.
 int ilinkGetNumLocalPlayers(void);
 ```
 
-No docblock yet.
+Gets the number of local players.
+
+Returns: The level player count.
 
 ### ilinkSetNumLocalPlayers
 
@@ -58,7 +62,11 @@ No docblock yet.
 void ilinkSetNumLocalPlayers(int n);
 ```
 
-No docblock yet.
+Sets the number of local players. Does nothing.
+
+Parameters:
+
+- `n`: Requested count, ignored.
 
 ### ilinkGetStartLocalPlayerNum
 
@@ -66,7 +74,9 @@ No docblock yet.
 int ilinkGetStartLocalPlayerNum(void);
 ```
 
-No docblock yet.
+Gets the first local player number.
+
+Returns: Always 0.
 
 ### ilinkIsILinkGame
 
@@ -74,7 +84,9 @@ No docblock yet.
 int ilinkIsILinkGame(void);
 ```
 
-No docblock yet.
+Tells whether this is a link game.
+
+Returns: Always 0.
 
 ### ilinkSetFramesi
 
@@ -82,7 +94,11 @@ No docblock yet.
 void ilinkSetFramesi(int n);
 ```
 
-No docblock yet.
+Sets the integer frame count. Does nothing.
+
+Parameters:
+
+- `n`: Frame count, ignored.
 
 ---
 

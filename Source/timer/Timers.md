@@ -32,7 +32,7 @@ No docblock yet.
 void timerRestart(void);
 ```
 
-No docblock yet.
+Clears every timer.
 
 ### timerReset
 
@@ -40,7 +40,7 @@ No docblock yet.
 void timerReset(void);
 ```
 
-No docblock yet.
+Resets the timer module, the same as a restart.
 
 ### timerNew
 
@@ -48,7 +48,16 @@ No docblock yet.
 int timerNew(int type, int arg, void (*func)(int), float time);
 ```
 
-No docblock yet.
+Starts a timer. Quirk: the empty asm statements pin register use for the original codegen.
+
+Parameters:
+
+- `type`: Timer kind.
+- `arg`: Argument passed to the callback.
+- `func`: Callback run when the timer fires.
+- `time`: Delay before the timer fires.
+
+Returns: The timer index, or -1 when all 75 slots are used.
 
 ### timerTick
 
@@ -56,7 +65,7 @@ No docblock yet.
 void timerTick(void);
 ```
 
-No docblock yet.
+Runs the timers by the frames that passed since the last tick and fires the ones that are due.
 
 ### timerEnd
 
@@ -64,7 +73,7 @@ No docblock yet.
 void timerEnd(void);
 ```
 
-No docblock yet.
+Ends the timer module. Does nothing.
 
 ### timerRelease
 
@@ -72,7 +81,11 @@ No docblock yet.
 void timerRelease(int idx);
 ```
 
-No docblock yet.
+Frees a timer by moving the last one into its slot.
+
+Parameters:
+
+- `idx`: Timer index.
 
 ---
 

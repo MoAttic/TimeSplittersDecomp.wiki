@@ -24,7 +24,13 @@ No docblock yet.
 static void musicOpen(int tune);
 ```
 
-No docblock yet.
+Opens a music stream file on the disc by tune number.
+
+Parameters:
+
+- `tune`: Tune number, 0 for none.
+
+Note: The file is named after the tune number plus 1000 and the stream state is marked open.
 
 ### musicClose
 
@@ -32,7 +38,7 @@ No docblock yet.
 static void musicClose(void);
 ```
 
-No docblock yet.
+Closes the open music stream and clears the current tune.
 
 ### musicGetState
 
@@ -40,7 +46,9 @@ No docblock yet.
 static int musicGetState(void);
 ```
 
-No docblock yet.
+Gets the music state flag.
+
+Returns: 1 when the stream was paused, else 0.
 
 ### musicStart
 
@@ -48,7 +56,9 @@ No docblock yet.
 static void musicStart(void);
 ```
 
-No docblock yet.
+Starts or resumes the music stream.
+
+Note: Uses a resume command when the state is paused and a start command otherwise.
 
 ### musicStop
 
@@ -56,7 +66,7 @@ No docblock yet.
 static void musicStop(void);
 ```
 
-No docblock yet.
+Pauses the music stream when it is playing.
 
 ### musicPrintState
 
@@ -64,7 +74,7 @@ No docblock yet.
 void musicPrintState(void);
 ```
 
-No docblock yet.
+Empty stub of the music state printout.
 
 ### musicDefinitelyStopped
 
@@ -72,7 +82,9 @@ No docblock yet.
 int musicDefinitelyStopped(void);
 ```
 
-No docblock yet.
+Asks the stream server whether the music has fully stopped.
+
+Returns: 1 when stopped, else 0.
 
 ### musicStopClose
 
@@ -80,7 +92,7 @@ No docblock yet.
 static void musicStopClose(void);
 ```
 
-No docblock yet.
+Stops the music stream when playing and closes it.
 
 ### musicSetVol
 
@@ -88,7 +100,12 @@ No docblock yet.
 void musicSetVol(int vol, int immediate);
 ```
 
-No docblock yet.
+Sets the music volume of both channels.
+
+Parameters:
+
+- `vol`: Volume with the left channel in the high half and the right in the low half.
+- `immediate`: Non zero to apply at once instead of fading.
 
 ### musicSetFrontEndVolume
 
@@ -96,7 +113,7 @@ No docblock yet.
 void musicSetFrontEndVolume(void);
 ```
 
-No docblock yet.
+Sets the music volume from the options, with the music switch able to mute it.
 
 ### musicMake
 
@@ -104,7 +121,7 @@ No docblock yet.
 void musicMake(void);
 ```
 
-No docblock yet.
+Connects to the stream server and sets its initial mode.
 
 ### musicRestart
 
@@ -112,7 +129,7 @@ No docblock yet.
 void musicRestart(void);
 ```
 
-No docblock yet.
+Chooses the tune of the level and starts it, unless music is switched off.
 
 ### musicReset
 
@@ -120,7 +137,7 @@ No docblock yet.
 void musicReset(void);
 ```
 
-No docblock yet.
+Resets the music, which is the same work as a restart.
 
 ### musicEnd
 
@@ -128,7 +145,7 @@ No docblock yet.
 void musicEnd(void);
 ```
 
-No docblock yet.
+Stops and closes the music when a tune is playing.
 
 ### musicTick
 
@@ -136,7 +153,7 @@ No docblock yet.
 void musicTick(void);
 ```
 
-No docblock yet.
+Fades the music volume toward its target each frame.
 
 ---
 

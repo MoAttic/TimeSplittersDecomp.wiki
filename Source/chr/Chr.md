@@ -336,7 +336,7 @@ No docblock yet.
 void chrRestart(void);
 ```
 
-No docblock yet.
+Clears the character table. Holds 4 characters in the front end level 102 and 108 otherwise.
 
 ### chrReset
 
@@ -344,7 +344,7 @@ No docblock yet.
 void chrReset(void);
 ```
 
-No docblock yet.
+Allocates the character table and clears it.
 
 ### chrEnd
 
@@ -352,7 +352,7 @@ No docblock yet.
 void chrEnd(void);
 ```
 
-No docblock yet.
+Drops the character table unless the level is only restarting.
 
 ### chrConfirmLastHitPart
 
@@ -360,7 +360,7 @@ No docblock yet.
 void chrConfirmLastHitPart(void);
 ```
 
-No docblock yet.
+Commits the body part that was possibly hit as the last hit part.
 
 ### chrGetLastHitPart
 
@@ -368,7 +368,9 @@ No docblock yet.
 int chrGetLastHitPart(void);
 ```
 
-No docblock yet.
+Gets the body part that was hit last.
+
+Returns: The part index.
 
 ### chrSetLastHitPart
 
@@ -376,7 +378,11 @@ No docblock yet.
 void chrSetLastHitPart(int part);
 ```
 
-No docblock yet.
+Sets the body part that was hit last.
+
+Parameters:
+
+- `part`: Part index.
 
 ### chrAddFloorMoveToPos
 
@@ -384,7 +390,13 @@ No docblock yet.
 void chrAddFloorMoveToPos(int index, float *pos, float *yaw);
 ```
 
-No docblock yet.
+Carries a character with the moving floor it stands on. Applies the floor move and turn since the last stamp to the position and the yaw.
+
+Parameters:
+
+- `index`: Character index.
+- `pos`: Position, updated.
+- `yaw`: Yaw, updated.
 
 ### FindBestBonePos
 
@@ -392,7 +404,16 @@ No docblock yet.
 void FindBestBonePos(BbOb *ob, int idx, float *p0, float *p1, float *outA, float *outB);
 ```
 
-No docblock yet.
+Finds the pair of points on a bone box that is nearest to a segment.
+
+Parameters:
+
+- `ob`: Model holding the part.
+- `idx`: Part index.
+- `p0`: Segment start.
+- `p1`: Segment end.
+- `outA`: Receives the point on the segment.
+- `outB`: Receives the point on the bone.
 
 ### FindPartCenterPos
 
@@ -400,7 +421,13 @@ No docblock yet.
 void FindPartCenterPos(FpOb *ob, int idx, float *out);
 ```
 
-No docblock yet.
+Finds the center of a model part in world space.
+
+Parameters:
+
+- `ob`: Model holding the part.
+- `idx`: Part index.
+- `out`: Receives the center.
 
 ### InitialiseChrBoundingBoxData
 
@@ -408,7 +435,11 @@ No docblock yet.
 void InitialiseChrBoundingBoxData(ChrBounds *chr);
 ```
 
-No docblock yet.
+Builds the bounding box and radius of a character from the parts of its model.
+
+Parameters:
+
+- `chr`: Character whose bounds are filled.
 
 ### chrLineTestChr
 
@@ -416,7 +447,20 @@ No docblock yet.
 int chrLineTestChr(ChrHitProp *prop, float *start, float *direction, float *end, int mode, float *pos, float *normal, int flags);
 ```
 
-No docblock yet.
+Tests a line against the hit boxes of a character. Takes the nearest hit within the line limit.
+
+Parameters:
+
+- `prop`: Character prop.
+- `start`: Line start.
+- `direction`: Line direction.
+- `end`: Line end.
+- `mode`: Test mode.
+- `pos`: Receives the hit position.
+- `normal`: Receives the hit normal.
+- `flags`: Test flags.
+
+Returns: Nonzero when the line hit.
 
 ### chrSwipeTestChr
 
@@ -424,7 +468,18 @@ No docblock yet.
 int chrSwipeTestChr(ChrHitProp *prop, float *start, float *a, float *b, float *pos, float *normal);
 ```
 
-No docblock yet.
+Tests a swipe, the area between two edges moving through the world, against the hit boxes of a character.
+
+Parameters:
+
+- `prop`: Character prop.
+- `start`: Swipe origin.
+- `a`: First swipe edge.
+- `b`: Second swipe edge.
+- `pos`: Receives the hit position.
+- `normal`: Receives the hit normal.
+
+Returns: Nonzero when the swipe hit.
 
 ### chrNew
 
@@ -432,7 +487,22 @@ No docblock yet.
 CnProp *chrNew(int type, int head, int alt, int chrnum, int pad, int bbox, float x, float y, float z, float angle);
 ```
 
-No docblock yet.
+Creates a character prop of a type at a position and sets up its model, heads and bounds.
+
+Parameters:
+
+- `type`: Character type.
+- `head`: Head to use.
+- `alt`: Nonzero to use the second model.
+- `chrnum`: Slot in the character table.
+- `pad`: Spawn pad.
+- `bbox`: Bounding box setting.
+- `x`: Position x.
+- `y`: Position y.
+- `z`: Position z.
+- `angle`: Facing angle.
+
+Returns: The new prop.
 
 ### chrRespawn
 
@@ -440,7 +510,11 @@ No docblock yet.
 void chrRespawn(int *c);
 ```
 
-No docblock yet.
+Brings a dead character back with full state and clears its transient values. Sets the flag bits that a living character has.
+
+Parameters:
+
+- `c`: Character record.
 
 ### chrGetChrHeadPropUse
 
@@ -448,7 +522,14 @@ No docblock yet.
 int chrGetChrHeadPropUse(int body, int head);
 ```
 
-No docblock yet.
+Maps a body to its head prop number. Gives 431 and up for the first bodies.
+
+Parameters:
+
+- `body`: Body type.
+- `head`: Ignored, the head is chosen from the body.
+
+Returns: The head prop number.
 
 ### chrGetChrHeadProp
 
@@ -456,7 +537,14 @@ No docblock yet.
 int chrGetChrHeadProp(int body, int head);
 ```
 
-No docblock yet.
+Gets the head prop to use for a body and a head. Uses the body head table when the head swap cheat is on.
+
+Parameters:
+
+- `body`: Body type.
+- `head`: Head type.
+
+Returns: The head prop number.
 
 ### chrSelectTeam
 
@@ -464,7 +552,11 @@ No docblock yet.
 void chrSelectTeam(ChrSelect *chr);
 ```
 
-No docblock yet.
+Picks the team and color of a character for the level. Level 25 forces team 5.
+
+Parameters:
+
+- `chr`: Character select record.
 
 ### chrPreload
 
@@ -472,7 +564,12 @@ No docblock yet.
 void chrPreload(int chr, int head);
 ```
 
-No docblock yet.
+Queues the model and sounds that a character type needs.
+
+Parameters:
+
+- `chr`: Character type.
+- `head`: Head type.
 
 ### chrResetAmmo
 
@@ -480,7 +577,11 @@ No docblock yet.
 void chrResetAmmo(u8 *chr);
 ```
 
-No docblock yet.
+Clears the ammo counts of a character.
+
+Parameters:
+
+- `chr`: Character record.
 
 ### chrClearGuns
 
@@ -488,7 +589,11 @@ No docblock yet.
 void chrClearGuns(ChrGunClear *chr);
 ```
 
-No docblock yet.
+Drops the held items and clears the guns and mines of a character. Does nothing for a character of mode 2 or 3.
+
+Parameters:
+
+- `chr`: Character record.
 
 ### chrSelectDeathAnim
 
@@ -496,7 +601,16 @@ No docblock yet.
 void chrSelectDeathAnim(SdProp *prop, int weapon, float *pos, float *dir, int hit, int front);
 ```
 
-No docblock yet.
+Chooses the death animation from the weapon, the hit position and the facing.
+
+Parameters:
+
+- `prop`: Character prop.
+- `weapon`: Weapon that killed, or -1.
+- `pos`: Hit position.
+- `dir`: Hit direction.
+- `hit`: Body part that was hit.
+- `front`: Nonzero when hit from the front.
 
 ### updateTeamFlags
 
@@ -504,7 +618,13 @@ No docblock yet.
 void updateTeamFlags(ChrTeamProp *prop, ChrFlagProp *bagprop, int pickedUp);
 ```
 
-No docblock yet.
+Updates the flag carry state of a team when a flag is picked up or dropped.
+
+Parameters:
+
+- `prop`: Character prop.
+- `bagprop`: Flag prop.
+- `pickedUp`: Nonzero when picked up, 0 when dropped.
 
 ### chrCountKills
 
@@ -512,7 +632,13 @@ No docblock yet.
 int chrCountKills(ChrLossEntry *c);
 ```
 
-No docblock yet.
+Counts the kills of a character from the losses of the other teams.
+
+Parameters:
+
+- `c`: Loss table row of the character.
+
+Returns: Number of kills.
 
 ### chrCountLosses
 
@@ -520,7 +646,13 @@ No docblock yet.
 int chrCountLosses(int *c);
 ```
 
-No docblock yet.
+Counts how often a character was killed by all the others.
+
+Parameters:
+
+- `c`: Index of the character.
+
+Returns: Number of losses.
 
 ### teamGetScore
 
@@ -528,7 +660,13 @@ No docblock yet.
 int teamGetScore(int team);
 ```
 
-No docblock yet.
+Totals the score of a team by the scoring rule of the game.
+
+Parameters:
+
+- `team`: Team number.
+
+Returns: The score.
 
 ### chrGetScore
 
@@ -536,7 +674,13 @@ No docblock yet.
 int chrGetScore(int index);
 ```
 
-No docblock yet.
+Gets the score of a character by the scoring rule of the game.
+
+Parameters:
+
+- `index`: Character index.
+
+Returns: The score.
 
 ### chrGetScale
 
@@ -544,7 +688,13 @@ No docblock yet.
 float chrGetScale(int type);
 ```
 
-No docblock yet.
+Gets the model scale of a character type.
+
+Parameters:
+
+- `type`: Character type.
+
+Returns: The scale.
 
 ---
 

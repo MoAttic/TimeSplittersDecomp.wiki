@@ -64,7 +64,13 @@ No docblock yet.
 char *gvGetStringValue(GameVar *gv);
 ```
 
-No docblock yet.
+Gets the display text of a game variable for its current value.
+
+Parameters:
+
+- `gv`: Game variable to describe.
+
+Returns: Display text, or the number formatted as text when no display table applies.
 
 ### gvSetValue
 
@@ -72,7 +78,14 @@ No docblock yet.
 void gvSetValue(GameVar *gv, int val);
 ```
 
-No docblock yet.
+Sets a game variable and clamps or wraps it into its range.
+
+Parameters:
+
+- `gv`: Game variable to change.
+- `val`: New value.
+
+Note: Out of range values clamp when flag 1 is set and wrap around otherwise.
 
 ### gvDispIndex
 
@@ -80,7 +93,14 @@ No docblock yet.
 int gvDispIndex(GVDisp *d, int val);
 ```
 
-No docblock yet.
+Finds the index of a value in a display table.
+
+Parameters:
+
+- `d`: Display table, ended by an entry with no text.
+- `val`: Value to look up.
+
+Returns: Index of the entry, or the table length when none matches.
 
 ### frontGetPageSize
 
@@ -88,7 +108,12 @@ No docblock yet.
 void frontGetPageSize(Page *p, int *rect);
 ```
 
-No docblock yet.
+Computes the bounding rectangle of the boxes of a page.
+
+Parameters:
+
+- `p`: Page to measure.
+- `rect`: Receives left, top, right and bottom.
 
 ### frontGetBox
 
@@ -96,7 +121,14 @@ No docblock yet.
 Box *frontGetBox(Page *p, unsigned short id);
 ```
 
-No docblock yet.
+Finds a box of a page by id.
+
+Parameters:
+
+- `p`: Page to search.
+- `id`: Box id.
+
+Returns: The box, or null when the page has none with that id.
 
 ### frontControlsTick
 
@@ -104,7 +136,11 @@ No docblock yet.
 void frontControlsTick(int player);
 ```
 
-No docblock yet.
+Reads one player's controller and turns it into front end movement and button events.
+
+Parameters:
+
+- `player`: Player index.
 
 ### frontMouseTick
 
@@ -112,7 +148,7 @@ No docblock yet.
 void frontMouseTick(void);
 ```
 
-No docblock yet.
+Moves the front end pointer from the stick with a speed that builds up while held.
 
 ### frontFocusTick
 
@@ -120,7 +156,11 @@ No docblock yet.
 void frontFocusTick(Page *p);
 ```
 
-No docblock yet.
+Focuses the box of a page under the pointer.
+
+Parameters:
+
+- `p`: Page to test.
 
 ### frontRestart
 
@@ -128,7 +168,7 @@ No docblock yet.
 void frontRestart(void);
 ```
 
-No docblock yet.
+Clears the page stacks of all four front end players.
 
 ### frontReset
 
@@ -136,7 +176,7 @@ No docblock yet.
 void frontReset(void);
 ```
 
-No docblock yet.
+Clears the front end state and links each player to its page storage.
 
 ### frontSet
 
@@ -144,7 +184,11 @@ No docblock yet.
 void frontSet(int idx);
 ```
 
-No docblock yet.
+Selects the front end of a player as the current one.
+
+Parameters:
+
+- `idx`: Player index.
 
 ### frontGet
 
@@ -152,7 +196,13 @@ No docblock yet.
 FrontDef *frontGet(int idx);
 ```
 
-No docblock yet.
+Gets the front end of a player.
+
+Parameters:
+
+- `idx`: Player index.
+
+Returns: Front end state of that player.
 
 ### frontTick
 
@@ -160,7 +210,7 @@ No docblock yet.
 void frontTick(void);
 ```
 
-No docblock yet.
+Per frame update of the current front end, handling page changes, input and box ticks.
 
 ### frontGfx
 
@@ -168,7 +218,7 @@ No docblock yet.
 void frontGfx(void);
 ```
 
-No docblock yet.
+Draws the pages and boxes of the current front end.
 
 ### frontEnd
 
@@ -176,7 +226,7 @@ No docblock yet.
 void frontEnd(void);
 ```
 
-No docblock yet.
+Clears the page stacks of all four front end players at the end of the level.
 
 ### frontPageSet
 
@@ -184,7 +234,12 @@ No docblock yet.
 void frontPageSet(int idx, PageDef *page);
 ```
 
-No docblock yet.
+Requests a page change for the current front end.
+
+Parameters:
+
+- `idx`: Index of the page slot.
+- `page`: Definition of the page to show.
 
 ---
 

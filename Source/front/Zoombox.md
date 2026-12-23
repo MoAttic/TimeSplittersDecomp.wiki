@@ -40,7 +40,7 @@ No docblock yet.
 void zoomboxPreload(void);
 ```
 
-No docblock yet.
+Queues the zoom box texture.
 
 ### zoomboxReset
 
@@ -48,7 +48,7 @@ No docblock yet.
 void zoomboxReset(void);
 ```
 
-No docblock yet.
+Looks up the loaded zoom box texture.
 
 ### zoomboxDraw
 
@@ -56,7 +56,18 @@ No docblock yet.
 void zoomboxDraw(int x0, int y0, int x1, int y1, int fill, int col);
 ```
 
-No docblock yet.
+Draws the frame of a zoom box.
+
+Parameters:
+
+- `x0`: Left edge.
+- `y0`: Top edge.
+- `x1`: Right edge.
+- `y1`: Bottom edge.
+- `fill`: Packed fill color.
+- `col`: Packed frame color.
+
+Note: The frame is drawn 8 pixels wider and 4 pixels taller on each side.
 
 ### zoomboxInit
 
@@ -64,7 +75,13 @@ No docblock yet.
 void zoomboxInit(int idx, Rect *rect, int fill);
 ```
 
-No docblock yet.
+Starts a zoom box animation toward a rectangle.
+
+Parameters:
+
+- `idx`: Zoom box index.
+- `rect`: Target rectangle.
+- `fill`: Packed fill color.
 
 ### zoomboxSet
 
@@ -72,7 +89,13 @@ No docblock yet.
 void zoomboxSet(int idx, Rect *rect, int fill);
 ```
 
-No docblock yet.
+Places a zoom box at its final rectangle at once.
+
+Parameters:
+
+- `idx`: Zoom box index.
+- `rect`: Target rectangle.
+- `fill`: Packed fill color.
 
 ### zoomboxTick
 
@@ -80,7 +103,11 @@ No docblock yet.
 void zoomboxTick(int idx);
 ```
 
-No docblock yet.
+Advances the zoom animation of a box.
+
+Parameters:
+
+- `idx`: Zoom box index.
 
 ### zoomboxGfx
 
@@ -88,7 +115,11 @@ No docblock yet.
 void zoomboxGfx(int n);
 ```
 
-No docblock yet.
+Draws a zoom box at its current size.
+
+Parameters:
+
+- `n`: Zoom box index.
 
 ---
 

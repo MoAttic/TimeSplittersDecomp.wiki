@@ -32,7 +32,7 @@ No docblock yet.
 void windowMake(void);
 ```
 
-No docblock yet.
+Sets the screen window to the full screen size. The EU build uses the PAL height.
 
 ### windowRestart
 
@@ -40,7 +40,7 @@ No docblock yet.
 void windowRestart(void);
 ```
 
-No docblock yet.
+Resets the active window to the full screen window.
 
 ### windowReset
 
@@ -48,7 +48,7 @@ No docblock yet.
 void windowReset(void);
 ```
 
-No docblock yet.
+Resets the window module, the same as a restart.
 
 ### windowEnd
 
@@ -56,7 +56,7 @@ No docblock yet.
 void windowEnd(void);
 ```
 
-No docblock yet.
+Ends the window module. Does nothing.
 
 ### windowSet
 
@@ -64,7 +64,14 @@ No docblock yet.
 void windowSet(int x0, int y0, int x1, int y1);
 ```
 
-No docblock yet.
+Sets the active window from screen corners and derives the width, height, center and scales.
+
+Parameters:
+
+- `x0`: Left edge.
+- `y0`: Top edge.
+- `x1`: Right edge.
+- `y1`: Bottom edge.
 
 ### windowSave
 
@@ -72,7 +79,7 @@ No docblock yet.
 void windowSave(void);
 ```
 
-No docblock yet.
+Saves the active window.
 
 ### windowSwitch
 
@@ -80,7 +87,7 @@ No docblock yet.
 void windowSwitch(void);
 ```
 
-No docblock yet.
+Swaps the active window with the saved one.
 
 ### windowTick
 
@@ -88,7 +95,7 @@ No docblock yet.
 void windowTick(void);
 ```
 
-No docblock yet.
+Ticks the window module. Does nothing.
 
 ### windowGfx
 
@@ -96,7 +103,7 @@ No docblock yet.
 void windowGfx(void);
 ```
 
-No docblock yet.
+Queues the display list packet that sets the window clip and center.
 
 ---
 

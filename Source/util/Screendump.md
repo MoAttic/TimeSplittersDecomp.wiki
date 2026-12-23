@@ -18,7 +18,7 @@ None.
 void screenDumpGetFrame1(void);
 ```
 
-No docblock yet.
+Grabs the first frame for a screen dump. Does nothing.
 
 ### screenDumpGetFrame2
 
@@ -26,7 +26,7 @@ No docblock yet.
 void screenDumpGetFrame2(void);
 ```
 
-No docblock yet.
+Grabs the second frame for a screen dump. Does nothing.
 
 ### screenDumpSave
 
@@ -34,7 +34,7 @@ No docblock yet.
 void screenDumpSave(void);
 ```
 
-No docblock yet.
+Saves a screen dump. Does nothing.
 
 ### zbDump
 
@@ -42,7 +42,7 @@ No docblock yet.
 void zbDump(void);
 ```
 
-No docblock yet.
+Dumps the depth buffer. Does nothing.
 
 ---
 

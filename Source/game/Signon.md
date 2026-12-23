@@ -112,7 +112,11 @@ No docblock yet.
 void playerprefsNew(PlayerPrefs *prefs);
 ```
 
-No docblock yet.
+Fills a player preferences record with default values.
+
+Parameters:
+
+- `prefs`: Record to fill.
 
 ### statsCombine
 
@@ -120,7 +124,11 @@ No docblock yet.
 void statsCombine(int numplayers);
 ```
 
-No docblock yet.
+Merges the stats of the local players into the current game status.
+
+Parameters:
+
+- `numplayers`: Number of players.
 
 ### statsGet
 
@@ -128,7 +136,9 @@ No docblock yet.
 int statsGet(void);
 ```
 
-No docblock yet.
+Gets the current game status block.
+
+Returns: Address of the status block.
 
 ### statsGetPlayer
 
@@ -136,7 +146,13 @@ No docblock yet.
 int *statsGetPlayer(int idx);
 ```
 
-No docblock yet.
+Gets the stats of a player's save profile.
+
+Parameters:
+
+- `idx`: Player slot.
+
+Returns: Stats block of the profile, or the shared multiplayer block when none applies.
 
 ### statsDebug
 
@@ -144,7 +160,7 @@ No docblock yet.
 void statsDebug(void);
 ```
 
-No docblock yet.
+Debug hook that walks the stats, with no output.
 
 ### statsNew
 
@@ -152,7 +168,11 @@ No docblock yet.
 void statsNew(int *stats);
 ```
 
-No docblock yet.
+Zeroes a stats block.
+
+Parameters:
+
+- `stats`: Block to clear.
 
 ### settingsGet
 
@@ -160,7 +180,9 @@ No docblock yet.
 int *settingsGet(void);
 ```
 
-No docblock yet.
+Gets the settings of the first player's profile.
+
+Returns: Pointer to the settings.
 
 ### settingsNew
 
@@ -168,7 +190,11 @@ No docblock yet.
 void settingsNew(int *s);
 ```
 
-No docblock yet.
+Resets a settings block.
+
+Parameters:
+
+- `s`: Settings block to clear.
 
 ### signonFileGetFree
 
@@ -176,7 +202,13 @@ No docblock yet.
 int signonFileGetFree(Signon *s);
 ```
 
-No docblock yet.
+Finds a free profile slot in a save file list.
+
+Parameters:
+
+- `s`: Start of the list of 16 profiles.
+
+Returns: Index of the free slot, or -1 when full.
 
 ### signonGetFree
 
@@ -184,7 +216,9 @@ No docblock yet.
 int signonGetFree(void);
 ```
 
-No docblock yet.
+Finds a free profile slot in the main list of 144 profiles.
+
+Returns: Index of the free slot, or -1 when full.
 
 ### signonMakeFileId
 
@@ -192,7 +226,9 @@ No docblock yet.
 int signonMakeFileId(void);
 ```
 
-No docblock yet.
+Builds a file id from the clock and the frame counter.
+
+Returns: Id value.
 
 ### signonNew
 
@@ -200,7 +236,13 @@ No docblock yet.
 int signonNew(const char *name);
 ```
 
-No docblock yet.
+Creates a new profile with default preferences.
+
+Parameters:
+
+- `name`: Name of the profile.
+
+Returns: Index of the new profile, or -1 when the list is full.
 
 ### signonFileGetName
 
@@ -208,7 +250,14 @@ No docblock yet.
 int signonFileGetName(Signon *s, const char *name);
 ```
 
-No docblock yet.
+Finds a profile by name in a save file list.
+
+Parameters:
+
+- `s`: Start of the list of 16 profiles.
+- `name`: Name to search for.
+
+Returns: Index of the profile, or -1 when missing.
 
 ### signonGetName
 
@@ -216,7 +265,13 @@ No docblock yet.
 int signonGetName(const char *name);
 ```
 
-No docblock yet.
+Finds a profile by name in the main list.
+
+Parameters:
+
+- `name`: Name to search for.
+
+Returns: Index of the profile, or -1 when missing.
 
 ### signonCheckSlot
 
@@ -224,7 +279,12 @@ No docblock yet.
 void signonCheckSlot(int *file, int slot);
 ```
 
-No docblock yet.
+Makes the profile and slot choices of the four players consistent.
+
+Parameters:
+
+- `file`: File being checked.
+- `slot`: Slot number.
 
 ### signonAddFile
 
@@ -232,7 +292,12 @@ No docblock yet.
 void signonAddFile(int *header, int source);
 ```
 
-No docblock yet.
+Adds the profiles of a save file to the main list.
+
+Parameters:
+
+- `header`: Save file header.
+- `source`: Source slot of the file.
 
 ### signonFileCount
 
@@ -240,7 +305,13 @@ No docblock yet.
 int signonFileCount(Signon *s);
 ```
 
-No docblock yet.
+Counts the profiles of a save file list.
+
+Parameters:
+
+- `s`: Start of the list of 16 profiles.
+
+Returns: Number of profiles.
 
 ### signonFileDelete
 
@@ -248,7 +319,12 @@ No docblock yet.
 void signonFileDelete(Signon *s, int idx);
 ```
 
-No docblock yet.
+Removes a profile from a save file list and shifts the rest down.
+
+Parameters:
+
+- `s`: Start of the list of 16 profiles.
+- `idx`: Index to remove.
 
 ### signonFileSize
 
@@ -256,7 +332,9 @@ No docblock yet.
 int signonFileSize(void);
 ```
 
-No docblock yet.
+Gets the size of a profile file on the memory card.
+
+Returns: Size in bytes.
 
 ### signonDelete
 
@@ -264,7 +342,11 @@ No docblock yet.
 void signonDelete(int idx);
 ```
 
-No docblock yet.
+Removes a profile from the main list and fixes the player assignments.
+
+Parameters:
+
+- `idx`: Index to remove.
 
 ### signonCount
 
@@ -272,7 +354,9 @@ No docblock yet.
 int signonCount(void);
 ```
 
-No docblock yet.
+Counts the profiles in the main list.
+
+Returns: Number of profiles.
 
 ### signonMemCount
 
@@ -280,7 +364,9 @@ No docblock yet.
 int signonMemCount(void);
 ```
 
-No docblock yet.
+Counts the profiles that came from the memory card.
+
+Returns: Number of profiles.
 
 ### signonSet
 
@@ -288,7 +374,12 @@ No docblock yet.
 void signonSet(int idx, int val);
 ```
 
-No docblock yet.
+Assigns a profile to a player.
+
+Parameters:
+
+- `idx`: Player index.
+- `val`: Profile index, or -1 for none.
 
 ### signonMake
 
@@ -296,7 +387,7 @@ No docblock yet.
 void signonMake(void);
 ```
 
-No docblock yet.
+Allocates and clears the main profile list at boot.
 
 ### debugsignon
 
@@ -304,7 +395,7 @@ No docblock yet.
 void debugsignon(void);
 ```
 
-No docblock yet.
+Debug hook that lists the profiles once a second.
 
 ---
 

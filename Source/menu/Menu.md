@@ -48,7 +48,7 @@ No docblock yet.
 void toggledebug(void);
 ```
 
-No docblock yet.
+Swaps the active menu stack with the saved debug stack.
 
 ### focusnext
 
@@ -56,7 +56,7 @@ No docblock yet.
 void focusnext(void);
 ```
 
-No docblock yet.
+Moves the focus to the next focusable item, wrapping around.
 
 ### focusprev
 
@@ -64,7 +64,7 @@ No docblock yet.
 void focusprev(void);
 ```
 
-No docblock yet.
+Moves the focus to the previous focusable item, wrapping around.
 
 ### istext
 
@@ -72,7 +72,15 @@ No docblock yet.
 int istext(unsigned int ptr);
 ```
 
-No docblock yet.
+Tells whether a pointer value points at text data rather than at a function.
+
+Parameters:
+
+- `ptr`: Pointer value to test.
+
+Returns: 1 when the value lies above the text and data split marker, else 0.
+
+Note: Menu item labels can be either a string or a function that returns one, and this test tells them apart by address.
 
 ### gettextfromfunction
 
@@ -80,7 +88,14 @@ No docblock yet.
 void *gettextfromfunction(void *(*fn)(MenuItem *), MenuItem *it);
 ```
 
-No docblock yet.
+Calls a label function of a menu item.
+
+Parameters:
+
+- `fn`: Label function.
+- `it`: Item to pass to it.
+
+Returns: The text the function returns.
 
 ### menuitemCalcSize
 
@@ -88,7 +103,12 @@ No docblock yet.
 void menuitemCalcSize(MenuItem *it, int *sz);
 ```
 
-No docblock yet.
+Measures the size of a menu item from its text.
+
+Parameters:
+
+- `it`: Item to measure.
+- `sz`: Receives the width and height in pixels.
 
 ### menuitemCalcPos
 
@@ -96,7 +116,17 @@ No docblock yet.
 int menuitemCalcPos(int align, int x, int sz, int r1, int r2);
 ```
 
-No docblock yet.
+Computes one coordinate of an item from its alignment.
+
+Parameters:
+
+- `align`: Alignment mode.
+- `x`: Anchor coordinate.
+- `sz`: Item size along this axis.
+- `r1`: Start of the reference range.
+- `r2`: End of the reference range.
+
+Returns: Position along this axis.
 
 ### menuitemInit
 
@@ -104,7 +134,11 @@ No docblock yet.
 void menuitemInit(MenuItem *it);
 ```
 
-No docblock yet.
+Measures an item and places it relative to its reference item.
+
+Parameters:
+
+- `it`: Item to place.
 
 ### menuStart
 
@@ -112,7 +146,11 @@ No docblock yet.
 void menuStart(Menu *m);
 ```
 
-No docblock yet.
+Pushes a menu on the stack, lays out its items and focuses the first one.
+
+Parameters:
+
+- `m`: Menu to open.
 
 ### menuEnd
 
@@ -120,7 +158,7 @@ No docblock yet.
 void menuEnd(void);
 ```
 
-No docblock yet.
+Pops the top menu, and closes the debug menu when the stack is empty.
 
 ### menuTick
 
@@ -128,7 +166,7 @@ No docblock yet.
 void menuTick(void);
 ```
 
-No docblock yet.
+Reads the controller each frame and moves the focus or runs the focused item.
 
 ### menuitemGfx
 
@@ -136,7 +174,11 @@ No docblock yet.
 void menuitemGfx(MenuItem *it);
 ```
 
-No docblock yet.
+Draws one menu item, highlighted when focused.
+
+Parameters:
+
+- `it`: Item to draw.
 
 ### menuGfx
 
@@ -144,7 +186,7 @@ No docblock yet.
 void menuGfx(void);
 ```
 
-No docblock yet.
+Draws the active menu and its crosshair.
 
 ### menuDefMsgWaitFunc
 
@@ -152,7 +194,7 @@ No docblock yet.
 void menuDefMsgWaitFunc(void);
 ```
 
-No docblock yet.
+Default message ticker that ends the message on a button press.
 
 ### menuStartMessage
 
@@ -160,7 +202,14 @@ No docblock yet.
 void menuStartMessage(char *msg, void (*tick)(void));
 ```
 
-No docblock yet.
+Shows a message box and clears the pressed buttons.
+
+Parameters:
+
+- `msg`: Message text.
+- `tick`: Ticker run every frame while the message is shown, or null.
+
+Note: Ignored when a message is already shown.
 
 ### menuEndMessage
 
@@ -168,7 +217,7 @@ No docblock yet.
 void menuEndMessage(void);
 ```
 
-No docblock yet.
+Closes the current message box.
 
 ### menuTextBoxGfx
 
@@ -176,7 +225,7 @@ No docblock yet.
 void menuTextBoxGfx(void);
 ```
 
-No docblock yet.
+Draws the message box text on a centered panel.
 
 ---
 

@@ -18,7 +18,14 @@ None.
 unsigned int crcCalc(unsigned char *data, int len);
 ```
 
-No docblock yet.
+Computes the CRC of a byte buffer, starting from an all ones value.
+
+Parameters:
+
+- `data`: Bytes to check.
+- `len`: Number of bytes.
+
+Returns: The CRC value.
 
 ### crcCheck
 
@@ -26,7 +33,15 @@ No docblock yet.
 int crcCheck(unsigned char *data, int len, unsigned int crc);
 ```
 
-No docblock yet.
+Tests a buffer against a stored CRC.
+
+Parameters:
+
+- `data`: Bytes to check.
+- `len`: Number of bytes.
+- `crc`: Expected CRC.
+
+Returns: Nonzero when the CRC matches.
 
 ---
 

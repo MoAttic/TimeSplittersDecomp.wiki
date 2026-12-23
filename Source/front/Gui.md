@@ -48,7 +48,7 @@ No docblock yet.
 void guiFlashAlpha(void);
 ```
 
-No docblock yet.
+Updates the pulsing alpha used for flashing items.
 
 ### guiPreload
 
@@ -56,7 +56,7 @@ No docblock yet.
 void guiPreload(void);
 ```
 
-No docblock yet.
+Queues the button textures.
 
 ### guiRestart
 
@@ -64,7 +64,7 @@ No docblock yet.
 void guiRestart(void);
 ```
 
-No docblock yet.
+Looks up the loaded button textures.
 
 ### guiReset
 
@@ -72,7 +72,7 @@ No docblock yet.
 void guiReset(void);
 ```
 
-No docblock yet.
+Resets the gui, which is the same work as a restart.
 
 ### guiDrawButton
 
@@ -80,7 +80,14 @@ No docblock yet.
 void guiDrawButton(int x, int y, int idx, int lit);
 ```
 
-No docblock yet.
+Draws a button icon.
+
+Parameters:
+
+- `x`: Left edge in pixels.
+- `y`: Top edge in pixels.
+- `idx`: Button image index.
+- `lit`: Non zero to draw it lit.
 
 ### guiGetImageWidth
 
@@ -88,7 +95,13 @@ No docblock yet.
 int guiGetImageWidth(int idx);
 ```
 
-No docblock yet.
+Gets the width of a gui image.
+
+Parameters:
+
+- `idx`: Image index.
+
+Returns: Width in pixels.
 
 ### guiGetImageHeight
 
@@ -96,7 +109,13 @@ No docblock yet.
 int guiGetImageHeight(int idx);
 ```
 
-No docblock yet.
+Gets the height of a gui image.
+
+Parameters:
+
+- `idx`: Image index.
+
+Returns: Height in pixels.
 
 ### guiDrawImage
 
@@ -104,7 +123,14 @@ No docblock yet.
 void guiDrawImage(int idx, float x, float y, unsigned int col);
 ```
 
-No docblock yet.
+Draws a gui image at a position.
+
+Parameters:
+
+- `idx`: Image index.
+- `x`: Left edge in pixels.
+- `y`: Top edge in pixels.
+- `col`: Packed color.
 
 ### hsv2col
 
@@ -112,7 +138,15 @@ No docblock yet.
 unsigned int hsv2col(float h, float s, float v);
 ```
 
-No docblock yet.
+Converts a hue, saturation and value to a packed color.
+
+Parameters:
+
+- `h`: Hue.
+- `s`: Saturation.
+- `v`: Value.
+
+Returns: Packed color.
 
 ### guiHGradient
 
@@ -120,7 +154,17 @@ No docblock yet.
 void guiHGradient(int x1, int y1, int x2, int y2, unsigned int col, int alphaA, int alphaB);
 ```
 
-No docblock yet.
+Fills a rectangle with a horizontal alpha gradient.
+
+Parameters:
+
+- `x1`: Left edge.
+- `y1`: Top edge.
+- `x2`: Right edge.
+- `y2`: Bottom edge.
+- `col`: Packed color, its alpha byte is ignored.
+- `alphaA`: Alpha at the left edge.
+- `alphaB`: Alpha at the right edge.
 
 ### guiVGradient
 
@@ -128,7 +172,17 @@ No docblock yet.
 void guiVGradient(int x1, int y1, int x2, int y2, unsigned int col, int alphaA, int alphaB);
 ```
 
-No docblock yet.
+Fills a rectangle with a vertical alpha gradient.
+
+Parameters:
+
+- `x1`: Left edge.
+- `y1`: Top edge.
+- `x2`: Right edge.
+- `y2`: Bottom edge.
+- `col`: Packed color, its alpha byte is ignored.
+- `alphaA`: Alpha at the top edge.
+- `alphaB`: Alpha at the bottom edge.
 
 ### guiTriGradient
 
@@ -136,7 +190,17 @@ No docblock yet.
 void guiTriGradient(int x1, int y1, int x2, int y2, unsigned int col, int alphaA, int alphaB);
 ```
 
-No docblock yet.
+Fills a rectangle with a diagonal alpha gradient.
+
+Parameters:
+
+- `x1`: Left edge.
+- `y1`: Top edge.
+- `x2`: Right edge.
+- `y2`: Bottom edge.
+- `col`: Packed color, its alpha byte is ignored.
+- `alphaA`: Alpha at the first corner.
+- `alphaB`: Alpha at the opposite corner.
 
 ### guiDrawFormattedText
 
@@ -144,7 +208,16 @@ No docblock yet.
 void guiDrawFormattedText(unsigned char *text, int unused, int y, int font, unsigned int col1, unsigned int col2);
 ```
 
-No docblock yet.
+Prints text lines with control codes for color and centering.
+
+Parameters:
+
+- `text`: Text with control codes.
+- `unused`: Unused.
+- `y`: Top edge in pixels.
+- `font`: Font index.
+- `col1`: First packed color.
+- `col2`: Second packed color.
 
 ### guiDrawBox
 
@@ -152,7 +225,16 @@ No docblock yet.
 void guiDrawBox(int x1, int y1, int x2, int y2, unsigned int col, unsigned int fillcol);
 ```
 
-No docblock yet.
+Draws a one pixel frame with an optional fill.
+
+Parameters:
+
+- `x1`: Left edge.
+- `y1`: Top edge.
+- `x2`: Right edge.
+- `y2`: Bottom edge.
+- `col`: Packed color of the frame.
+- `fillcol`: Packed fill color, or 0 for none.
 
 ### guiLoadingGfx
 
@@ -160,7 +242,7 @@ No docblock yet.
 void guiLoadingGfx(void);
 ```
 
-No docblock yet.
+Draws the loading indicator.
 
 ---
 

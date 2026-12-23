@@ -40,7 +40,7 @@ No docblock yet.
 void preloadReset(void);
 ```
 
-No docblock yet.
+Clears all 500 preload entries.
 
 ### preloadInsert
 
@@ -48,7 +48,11 @@ No docblock yet.
 void preloadInsert(Preload *e);
 ```
 
-No docblock yet.
+Inserts an entry into the list that is sorted by disc sector.
+
+Parameters:
+
+- `e`: Entry to insert.
 
 ### preloadAddFile
 
@@ -56,7 +60,12 @@ No docblock yet.
 void preloadAddFile(void *name, void *arg);
 ```
 
-No docblock yet.
+Queues a file load. Does nothing when the name is queued already.
+
+Parameters:
+
+- `name`: File name.
+- `arg`: Destination buffer.
 
 ### preloadAddOb
 
@@ -64,7 +73,12 @@ No docblock yet.
 void preloadAddOb(void *name, void *arg);
 ```
 
-No docblock yet.
+Queues an object file load. Does nothing when the name is queued already.
+
+Parameters:
+
+- `name`: Object file name.
+- `arg`: Destination for the object.
 
 ### preloadAddTexName
 
@@ -72,7 +86,12 @@ No docblock yet.
 void preloadAddTexName(void *name, void *arg);
 ```
 
-No docblock yet.
+Queues a texture load by name. Does nothing when the name is queued already.
+
+Parameters:
+
+- `name`: Texture file name.
+- `arg`: Destination for the texture.
 
 ### preloadAddTexNum
 
@@ -80,7 +99,12 @@ No docblock yet.
 void preloadAddTexNum(int num, void *arg);
 ```
 
-No docblock yet.
+Queues a texture load by number. Does nothing when the number is queued already.
+
+Parameters:
+
+- `num`: Texture number.
+- `arg`: Destination for the texture.
 
 ### preloadGetFile
 
@@ -88,7 +112,13 @@ No docblock yet.
 Preload *preloadGetFile(void *name);
 ```
 
-No docblock yet.
+Finds a queued file load by name.
+
+Parameters:
+
+- `name`: File name.
+
+Returns: The entry, or null.
 
 ### preloadGetOb
 
@@ -96,7 +126,13 @@ No docblock yet.
 Preload *preloadGetOb(void *name);
 ```
 
-No docblock yet.
+Finds a queued object load by name.
+
+Parameters:
+
+- `name`: Object file name.
+
+Returns: The entry, or null.
 
 ### preloadGetTexName
 
@@ -104,7 +140,13 @@ No docblock yet.
 Preload *preloadGetTexName(void *name);
 ```
 
-No docblock yet.
+Finds a queued texture load by name.
+
+Parameters:
+
+- `name`: Texture file name.
+
+Returns: The entry, or null.
 
 ### preloadGetTexNum
 
@@ -112,7 +154,13 @@ No docblock yet.
 Preload *preloadGetTexNum(int num);
 ```
 
-No docblock yet.
+Finds a queued texture load by number.
+
+Parameters:
+
+- `num`: Texture number.
+
+Returns: The entry, or null.
 
 ### preloadExec
 
@@ -120,7 +168,7 @@ No docblock yet.
 void preloadExec(void);
 ```
 
-No docblock yet.
+Runs every queued load in sector order.
 
 ### preloadPass2Insert
 
@@ -128,7 +176,11 @@ No docblock yet.
 void preloadPass2Insert(PreloadPass2 *entry);
 ```
 
-No docblock yet.
+Inserts a second pass entry into its sorted list.
+
+Parameters:
+
+- `entry`: Entry to insert.
 
 ### preloadPass2AddTexNum
 
@@ -136,7 +188,13 @@ No docblock yet.
 void preloadPass2AddTexNum(int texnum, int param1, int param2);
 ```
 
-No docblock yet.
+Queues a second pass texture load.
+
+Parameters:
+
+- `texnum`: Texture number.
+- `param1`: Destination buffer.
+- `param2`: Size output.
 
 ### preloadPass2Exec
 
@@ -144,7 +202,7 @@ No docblock yet.
 void preloadPass2Exec(void);
 ```
 
-No docblock yet.
+Runs every queued second pass texture load.
 
 ---
 

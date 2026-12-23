@@ -72,7 +72,7 @@ No docblock yet.
 void frontfxPreload(void);
 ```
 
-No docblock yet.
+Queues the logo and background textures of the front end effects.
 
 ### frontfxReset
 
@@ -80,7 +80,7 @@ No docblock yet.
 void frontfxReset(void);
 ```
 
-No docblock yet.
+Resolves the loaded effect textures and resets the effect state.
 
 ### frontfxFinished
 
@@ -88,7 +88,13 @@ No docblock yet.
 int frontfxFinished(int layer);
 ```
 
-No docblock yet.
+Tells whether an effect layer has finished its animation.
+
+Parameters:
+
+- `layer`: Layer number.
+
+Returns: 1 when finished, else 0.
 
 ### frontfxTick
 
@@ -96,7 +102,11 @@ No docblock yet.
 void frontfxTick(int state);
 ```
 
-No docblock yet.
+Advances the front end effects and handles a change of their state.
+
+Parameters:
+
+- `state`: Effect state to be in, such as the logo or menu state.
 
 ### frontfxGfx
 
@@ -104,7 +114,11 @@ No docblock yet.
 void frontfxGfx(int state);
 ```
 
-No docblock yet.
+Draws the front end effect layers.
+
+Parameters:
+
+- `state`: Effect state to draw.
 
 ### frontfxLogoGfx
 
@@ -112,7 +126,11 @@ No docblock yet.
 void frontfxLogoGfx(int state);
 ```
 
-No docblock yet.
+Draws the animated logo layers.
+
+Parameters:
+
+- `state`: Effect state to draw.
 
 ### frontfxRenderLayer
 
@@ -120,7 +138,17 @@ No docblock yet.
 void frontfxRenderLayer(int layer, float sx, float sy, float a, float b, float g, float r);
 ```
 
-No docblock yet.
+Draws one logo layer with a scale and color.
+
+Parameters:
+
+- `layer`: Layer number.
+- `sx`: Horizontal scale.
+- `sy`: Vertical scale.
+- `a`: Alpha, from 0 to 1.
+- `b`: Blue, from 0 to 1.
+- `g`: Green, from 0 to 1.
+- `r`: Red, from 0 to 1.
 
 ### frontfxPageIn
 
@@ -128,7 +156,9 @@ No docblock yet.
 void frontfxPageIn(void);
 ```
 
-No docblock yet.
+Hook called when a page opens.
+
+Note: Empty in most versions, and resets the background scroll in one.
 
 ### frontfxPageOut
 
@@ -136,7 +166,9 @@ No docblock yet.
 void frontfxPageOut(void);
 ```
 
-No docblock yet.
+Hook called when a page closes.
+
+Note: Empty in most versions, and resets the background scroll in one.
 
 ### frontfxBgTick
 
@@ -144,7 +176,7 @@ No docblock yet.
 void frontfxBgTick(void);
 ```
 
-No docblock yet.
+Advances the scrolling of the background layers.
 
 ### drawWaveQuad
 
@@ -152,7 +184,11 @@ No docblock yet.
 static inline void drawWaveQuad(int *v);
 ```
 
-No docblock yet.
+Emits one wavy quad of the background into the display list.
+
+Parameters:
+
+- `v`: Vertex data of the quad.
 
 ### frontfxWaveyTexture
 
@@ -160,7 +196,26 @@ No docblock yet.
 void frontfxWaveyTexture(int tex, unsigned int colour, int repeatX, int repeatY, float xx, float xy, float yx, float yy, float tx, float ty, float ux, float uy, float ampX, float ampY, float scrollX, float scrollY);
 ```
 
-No docblock yet.
+Draws a texture warped by sine waves across a grid.
+
+Parameters:
+
+- `tex`: Texture number.
+- `colour`: Packed color.
+- `repeatX`: Horizontal repeat count.
+- `repeatY`: Vertical repeat count.
+- `xx`: Horizontal axis x component.
+- `xy`: Horizontal axis y component.
+- `yx`: Vertical axis x component.
+- `yy`: Vertical axis y component.
+- `tx`: Horizontal offset.
+- `ty`: Vertical offset.
+- `ux`: Horizontal size.
+- `uy`: Vertical size.
+- `ampX`: Wave amplitude in x.
+- `ampY`: Wave amplitude in y.
+- `scrollX`: Horizontal scroll.
+- `scrollY`: Vertical scroll.
 
 ### frontfxBgGfx
 
@@ -168,7 +223,7 @@ No docblock yet.
 void frontfxBgGfx(void);
 ```
 
-No docblock yet.
+Draws the two wavy background layers of the front end.
 
 ### frontfxGoodiesReset
 
@@ -176,7 +231,7 @@ No docblock yet.
 void frontfxGoodiesReset(void);
 ```
 
-No docblock yet.
+Clears the unlock announcement effect.
 
 ### frontfxGoodiesTick
 
@@ -184,7 +239,7 @@ No docblock yet.
 void frontfxGoodiesTick(void);
 ```
 
-No docblock yet.
+Advances the unlock announcement effect.
 
 ### frontfxGoodiesGfx
 
@@ -192,7 +247,7 @@ No docblock yet.
 void frontfxGoodiesGfx(void);
 ```
 
-No docblock yet.
+Draws the unlock announcement effect.
 
 ---
 

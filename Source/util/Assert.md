@@ -18,7 +18,7 @@ None.
 void _game_assert_fail(void);
 ```
 
-No docblock yet.
+Handler for a failed assertion. Does nothing in this build.
 
 ---
 

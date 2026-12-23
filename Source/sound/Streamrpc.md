@@ -24,7 +24,9 @@ No docblock yet.
 int stream_RPCinit(void);
 ```
 
-No docblock yet.
+Binds to the stream RPC server on the IOP.
+
+Returns: 0 on success, -1 when the bind fails.
 
 ### stream_RPC
 
@@ -32,7 +34,14 @@ No docblock yet.
 int stream_RPC(int command, int *data);
 ```
 
-No docblock yet.
+Sends one command to the stream server and returns its answer.
+
+Parameters:
+
+- `command`: Command code.
+- `data`: Argument value, or a file name pointer for the open command.
+
+Returns: First word of the server reply.
 
 ---
 

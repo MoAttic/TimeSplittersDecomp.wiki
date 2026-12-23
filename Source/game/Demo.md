@@ -24,7 +24,9 @@ No docblock yet.
 void demoMakeHeader(void);
 ```
 
-No docblock yet.
+Allocates the demo header buffer.
+
+Note: Exits when the allocation fails.
 
 ### demoFileName
 
@@ -32,7 +34,15 @@ No docblock yet.
 char *demoFileName(int n);
 ```
 
-No docblock yet.
+Builds the file path of a demo recording.
+
+Parameters:
+
+- `n`: Demo number.
+
+Returns: Path in the shared format buffer.
+
+Note: eu uses the pal demo file names.
 
 ### demoLoad
 
@@ -40,7 +50,11 @@ No docblock yet.
 void demoLoad(int n);
 ```
 
-No docblock yet.
+Loads a demo recording and starts its playback.
+
+Parameters:
+
+- `n`: Demo number.
 
 ### demoGetHeader
 
@@ -48,7 +62,9 @@ No docblock yet.
 int *demoGetHeader(void);
 ```
 
-No docblock yet.
+Gets the header of the loaded demo.
+
+Returns: Pointer to the demo header.
 
 ### demoStart
 
@@ -56,7 +72,11 @@ No docblock yet.
 void demoStart(int n);
 ```
 
-No docblock yet.
+Starts a game session that plays a demo.
+
+Parameters:
+
+- `n`: Demo number.
 
 ### demoEnd
 
@@ -64,7 +84,7 @@ No docblock yet.
 void demoEnd(void);
 ```
 
-No docblock yet.
+Ends demo playback by switching the game state to leaving the level.
 
 ---
 

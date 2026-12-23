@@ -56,7 +56,7 @@ No docblock yet.
 void loadingReset(void);
 ```
 
-No docblock yet.
+Resets the loading screen state.
 
 ### loadingPreload
 
@@ -64,7 +64,7 @@ No docblock yet.
 void loadingPreload(void);
 ```
 
-No docblock yet.
+Queues the loading screen textures.
 
 ### loadingTick
 
@@ -72,7 +72,7 @@ No docblock yet.
 void loadingTick(void);
 ```
 
-No docblock yet.
+Per frame update of the loading screen, which picks the language art and starts the attract demo.
 
 ### loadingGfx
 
@@ -80,7 +80,7 @@ No docblock yet.
 void loadingGfx(void);
 ```
 
-No docblock yet.
+Draws the loading screen.
 
 ---
 

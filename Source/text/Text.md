@@ -72,7 +72,9 @@ No docblock yet.
 void textPreload(void);
 ```
 
-No docblock yet.
+Queues the font textures for loading.
+
+Note: The set of fonts depends on the version and skips some fonts on level 104.
 
 ### textRestart
 
@@ -80,7 +82,7 @@ No docblock yet.
 void textRestart(void);
 ```
 
-No docblock yet.
+Binds the loaded font textures to the font table.
 
 ### textReset
 
@@ -88,7 +90,7 @@ No docblock yet.
 void textReset(void);
 ```
 
-No docblock yet.
+Rebuilds the glyph rectangles of the first font once.
 
 ### textEnd
 
@@ -96,7 +98,7 @@ No docblock yet.
 void textEnd(void);
 ```
 
-No docblock yet.
+Empty hook called when the level ends.
 
 ### textSelect
 
@@ -104,7 +106,13 @@ No docblock yet.
 int textSelect(int idx);
 ```
 
-No docblock yet.
+Selects the current font.
+
+Parameters:
+
+- `idx`: Font index.
+
+Returns: Index of the previously selected font.
 
 ### GetXOffset
 
@@ -112,7 +120,15 @@ No docblock yet.
 int GetXOffset(const char *s);
 ```
 
-No docblock yet.
+Gets the kerning adjustment of the font for the first characters of a string.
+
+Parameters:
+
+- `s`: Text to measure.
+
+Returns: Pixel offset to apply.
+
+Note: Characters with the high bit set are mapped through a table of seven bit equivalents outside us-1.1.
 
 ### textOutline
 
@@ -120,7 +136,17 @@ No docblock yet.
 void textOutline(int x, int y, const char *s, unsigned int fg, unsigned int outline);
 ```
 
-No docblock yet.
+Prints text with a four way dark outline under it.
+
+Parameters:
+
+- `x`: Left edge in pixels.
+- `y`: Top edge in pixels.
+- `s`: Text to print.
+- `fg`: Packed fill color.
+- `outline`: Packed outline color.
+
+Note: Uses dither matrix 2 while drawing and restores the old one.
 
 ### textPrint
 
@@ -128,7 +154,14 @@ No docblock yet.
 void textPrint(int *px, int *py, const char *str, int col);
 ```
 
-No docblock yet.
+Prints text at a position with the current font and advances the cursor.
+
+Parameters:
+
+- `px`: Cursor x, updated to the end of the text.
+- `py`: Cursor y, updated to the final line.
+- `str`: Text to print, with embedded control codes.
+- `col`: Packed color.
 
 ### textWidth
 
@@ -136,7 +169,13 @@ No docblock yet.
 int textWidth(const char *s);
 ```
 
-No docblock yet.
+Measures the width of a text string in the current font.
+
+Parameters:
+
+- `s`: Text to measure.
+
+Returns: Width in pixels.
 
 ### textHeight
 
@@ -144,7 +183,13 @@ No docblock yet.
 int textHeight(const char *s);
 ```
 
-No docblock yet.
+Measures the height of a text string in the current font.
+
+Parameters:
+
+- `s`: Text to measure.
+
+Returns: Height in pixels.
 
 ### textSize
 
@@ -152,7 +197,13 @@ No docblock yet.
 void textSize(int *w, int *h, const char *str);
 ```
 
-No docblock yet.
+Measures the width and height of a text string in the current font.
+
+Parameters:
+
+- `w`: Receives the width in pixels.
+- `h`: Receives the height in pixels.
+- `str`: Text to measure.
 
 ---
 

@@ -32,7 +32,13 @@ No docblock yet.
 void stringeditDraw(int idx, void *page, int active);
 ```
 
-No docblock yet.
+Draws the on screen keyboard and the text being edited.
+
+Parameters:
+
+- `idx`: Text box index.
+- `page`: Page the keyboard is on.
+- `active`: Non zero when the box has the focus.
 
 ### stringeditTick
 
@@ -40,7 +46,11 @@ No docblock yet.
 void stringeditTick(int idx);
 ```
 
-No docblock yet.
+Processes controller input for the on screen keyboard.
+
+Parameters:
+
+- `idx`: Text box index.
 
 ### stringeditStart
 
@@ -48,7 +58,17 @@ No docblock yet.
 void stringeditStart(int idx, unsigned char *buf, int maxlen, int mode, int unk20, int x, int y);
 ```
 
-No docblock yet.
+Starts editing a text buffer.
+
+Parameters:
+
+- `idx`: Text box index.
+- `buf`: Buffer to edit.
+- `maxlen`: Maximum length of the text.
+- `mode`: Edit mode.
+- `unk20`: Extra mode value.
+- `x`: Left edge of the box.
+- `y`: Top edge of the box.
 
 ### stringeditSet
 
@@ -56,7 +76,11 @@ No docblock yet.
 void stringeditSet(int idx);
 ```
 
-No docblock yet.
+Selects the text box that later calls act on.
+
+Parameters:
+
+- `idx`: Text box index.
 
 ---
 

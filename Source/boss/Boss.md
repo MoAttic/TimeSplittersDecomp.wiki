@@ -80,7 +80,13 @@ No docblock yet.
 void logevent(int event);
 ```
 
-No docblock yet.
+Counts a logged event in lognum. The event id itself is dropped.
+
+Parameters:
+
+- `event`: Event id passed by the caller, unused.
+
+Note: Only built for us-1.1, where the GS thread calls it with small ids as a lockup trace.
 
 ### bossCheckParm
 
@@ -88,7 +94,15 @@ No docblock yet.
 int bossCheckParm(const char *parm);
 ```
 
-No docblock yet.
+Looks for a command line argument by name, case insensitively, and remembers where it was found.
+
+Parameters:
+
+- `parm`: Argument text to look for.
+
+Returns: Index of the matching argument, or 0 when absent.
+
+Note: Sets parmfound to the index or 0, so bossIsNextParm and bossGetNextParm read the value that follows.
 
 ### bossIsNextParm
 
@@ -96,7 +110,9 @@ No docblock yet.
 int bossIsNextParm(void);
 ```
 
-No docblock yet.
+Tells whether the argument after the last found one is a value rather than another switch.
+
+Returns: 1 when a value follows and does not start with a dash, else 0.
 
 ### bossGetNextParm
 
@@ -104,7 +120,11 @@ No docblock yet.
 char *bossGetNextParm(void);
 ```
 
-No docblock yet.
+Consumes and returns the value argument after the last found switch.
+
+Returns: The value string, or 0 when none follows.
+
+Note: Advances parmfound, so repeated calls walk a list of values.
 
 ### bossMakeAll
 
@@ -112,7 +132,9 @@ No docblock yet.
 void bossMakeAll(void);
 ```
 
-No docblock yet.
+Boot time constructor chain that creates every engine subsystem in dependency order.
+
+Note: The memory pool size differs per version, with a different buffer length for eu, us-1.1 and us-2.0.
 
 ### sjeGsSetDefDBuff
 
@@ -120,7 +142,19 @@ No docblock yet.
 void sjeGsSetDefDBuff(short psm, short w, short h, short ztest, short zpsm, short clear, int fill);
 ```
 
-No docblock yet.
+Sets up the default GS double buffer description and patches in the engine's fill color and tweaks.
+
+Parameters:
+
+- `psm`: Pixel storage format of the frame buffers.
+- `w`: Frame width in pixels.
+- `h`: Frame height in pixels.
+- `ztest`: Z test mode.
+- `zpsm`: Z buffer pixel storage format.
+- `clear`: Non zero to clear the frame buffer on swap.
+- `fill`: Fill color written to both clear packets.
+
+Note: Forces a fixed value into the low 12 bits of a register word and mirrors it into the matching word of the second context.
 
 ### sjeGsSetHalfOffset
 
@@ -128,7 +162,12 @@ No docblock yet.
 void sjeGsSetHalfOffset(int buf, int dy);
 ```
 
-No docblock yet.
+Sets the GS half pixel drawing offset for one of the two draw buffers.
+
+Parameters:
+
+- `buf`: Which buffer to use, 0 or 1.
+- `dy`: Vertical offset to add.
 
 ### sjeGsSwapDBuff
 
@@ -136,7 +175,11 @@ No docblock yet.
 void sjeGsSwapDBuff(int buf);
 ```
 
-No docblock yet.
+Swaps the double buffers on the shared display buffer description.
+
+Parameters:
+
+- `buf`: Index of the buffer to show.
 
 ### bossMake
 
@@ -144,7 +187,7 @@ No docblock yet.
 void bossMake(void);
 ```
 
-No docblock yet.
+Reboots the IOP, loads its eight modules, and creates the four frame sync semaphores and the vblank and GS interrupt handlers.
 
 ### bossDmaFromSpr
 
@@ -152,7 +195,15 @@ No docblock yet.
 void bossDmaFromSpr(unsigned int spraddr, void *addr, unsigned int size);
 ```
 
-No docblock yet.
+Sends a block of scratchpad memory to main memory over the SPR DMA channel.
+
+Parameters:
+
+- `spraddr`: Scratchpad address to read from.
+- `addr`: Destination address in main memory.
+- `size`: Size in bytes, a multiple of 16.
+
+Note: The size is converted to quadwords before the transfer.
 
 ### bossTurtleCpu
 
@@ -160,7 +211,7 @@ No docblock yet.
 void bossTurtleCpu(void);
 ```
 
-No docblock yet.
+Empty hook left from the profiling build of the CPU thread.
 
 ### bossTurtleGs
 
@@ -168,7 +219,7 @@ No docblock yet.
 void bossTurtleGs(void);
 ```
 
-No docblock yet.
+Empty hook left from the profiling build of the GS thread.
 
 ### bossMainLoop
 
@@ -176,7 +227,7 @@ No docblock yet.
 void bossMainLoop(void);
 ```
 
-No docblock yet.
+Runs one frame of CPU side work, ticking input, sound, game state and building the display list for the GS thread.
 
 ### bossScreenDump
 
@@ -184,7 +235,7 @@ No docblock yet.
 void bossScreenDump(void);
 ```
 
-No docblock yet.
+Empty stub of the screen dump feature.
 
 ### cpuMain
 
@@ -192,7 +243,7 @@ No docblock yet.
 void cpuMain(void);
 ```
 
-No docblock yet.
+Entry point of the CPU thread, an endless loop that handles restarts, level setup and then the frame loop.
 
 ### lockupalarm
 
@@ -200,7 +251,15 @@ No docblock yet.
 void lockupalarm(int id, int time, int arg);
 ```
 
-No docblock yet.
+Alarm handler that wakes the GS thread when it appears stuck.
+
+Parameters:
+
+- `id`: Alarm id, unused.
+- `time`: Elapsed time, unused.
+- `arg`: Value to publish in alarm_activated.
+
+Note: In us-1.1 it also stamps a trace marker around the semaphore signal.
 
 ### gsMain
 
@@ -208,7 +267,7 @@ No docblock yet.
 void gsMain(void);
 ```
 
-No docblock yet.
+Entry point of the GS thread, which waits for a finished display list and sends it to the GS.
 
 ### vblIntHandler
 
@@ -216,7 +275,9 @@ No docblock yet.
 int vblIntHandler(void);
 ```
 
-No docblock yet.
+Vertical blank interrupt handler that flips the frame buffer and kicks off the next GS display list when one is ready.
+
+Returns: Handler status value for the interrupt dispatcher.
 
 ---
 
