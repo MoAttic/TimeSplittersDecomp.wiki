@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](Mprec) | [Up](Home) | [Next](Anim)
+[Prev](PropLayout) | [Up](Home) | [Next](RoomlightLayout)
 
 # Ps2Regs
 

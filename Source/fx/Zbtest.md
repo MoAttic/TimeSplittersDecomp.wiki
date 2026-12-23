@@ -40,14 +40,6 @@ struct Torch
 
 No docblock yet.
 
-### struct TorchProp
-
-```c
-struct TorchProp
-```
-
-No docblock yet.
-
 ### struct ImagePacket
 
 ```c
@@ -278,6 +270,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [Ps2Regs](Ps2Regs)
+- Uses: [Ps2Regs](Ps2Regs), [ZbtestLayout](ZbtestLayout)
 - Used By: none
 - Related Blobs: none

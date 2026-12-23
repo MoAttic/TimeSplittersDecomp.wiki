@@ -8,61 +8,7 @@ Source: `src/gun/bullet.c`
 
 ## Data
 
-### struct BulletOb
-
-```c
-struct BulletOb
-```
-
-No docblock yet.
-
-### struct BulletPart
-
-```c
-struct BulletPart
-```
-
-No docblock yet.
-
-### struct BulletRoomProp
-
-```c
-struct BulletRoomProp
-```
-
-No docblock yet.
-
-### struct BulletOwnerProp
-
-```c
-struct BulletOwnerProp
-```
-
-No docblock yet.
-
-### struct Bullet
-
-```c
-struct Bullet
-```
-
-No docblock yet.
-
-### struct BulletPlayer
-
-```c
-struct BulletPlayer
-```
-
-No docblock yet.
-
-### struct BulletChr
-
-```c
-struct BulletChr
-```
-
-No docblock yet.
+None.
 
 ## Functions
 
@@ -254,6 +200,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: none
+- Uses: [BulletLayout](BulletLayout)
 - Used By: none
 - Related Blobs: none

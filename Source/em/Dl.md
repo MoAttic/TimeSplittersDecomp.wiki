@@ -8,22 +8,6 @@ Source: `src/em/dl.c`
 
 ## Data
 
-### struct DmaTag
-
-```c
-struct DmaTag
-```
-
-No docblock yet.
-
-### struct TexBufEntry
-
-```c
-struct TexBufEntry
-```
-
-No docblock yet.
-
 ### struct TexBuf
 
 ```c
@@ -230,6 +214,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: none
+- Uses: [DlLayout](DlLayout)
 - Used By: none
 - Related Blobs: none

@@ -16,90 +16,10 @@ struct ObModel
 
 No docblock yet.
 
-### struct ObBgLight
-
-```c
-struct ObBgLight
-```
-
-No docblock yet.
-
-### struct ObGeometry
-
-```c
-struct ObGeometry
-```
-
-No docblock yet.
-
-### struct OgProp
-
-```c
-struct OgProp
-```
-
-No docblock yet.
-
-### struct ObPart
-
-```c
-struct ObPart
-```
-
-No docblock yet.
-
-### struct ObTexInfo
-
-```c
-struct ObTexInfo
-```
-
-No docblock yet.
-
-### struct ObLightOwner
-
-```c
-struct ObLightOwner
-```
-
-No docblock yet.
-
 ### struct ObInst
 
 ```c
 struct ObInst
-```
-
-No docblock yet.
-
-### struct ObInstDel
-
-```c
-struct ObInstDel
-```
-
-No docblock yet.
-
-### struct ObTex
-
-```c
-struct ObTex
-```
-
-No docblock yet.
-
-### struct ObPreloadInfo
-
-```c
-struct ObPreloadInfo
-```
-
-No docblock yet.
-
-### struct ObPreloadTail
-
-```c
-struct ObPreloadTail
 ```
 
 No docblock yet.
@@ -132,46 +52,6 @@ No docblock yet.
 
 ```c
 struct LitInst
-```
-
-No docblock yet.
-
-### struct ObFlashState
-
-```c
-struct ObFlashState
-```
-
-No docblock yet.
-
-### struct ObFlash
-
-```c
-struct ObFlash
-```
-
-No docblock yet.
-
-### struct ObHand
-
-```c
-struct ObHand
-```
-
-No docblock yet.
-
-### struct ObPlayer
-
-```c
-struct ObPlayer
-```
-
-No docblock yet.
-
-### struct ObBullet
-
-```c
-struct ObBullet
 ```
 
 No docblock yet.
@@ -238,6 +118,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [Ps2Regs](Ps2Regs)
+- Uses: [ObLayout](ObLayout), [Ps2Regs](Ps2Regs)
 - Used By: none
 - Related Blobs: none

@@ -32,34 +32,10 @@ struct Override
 
 No docblock yet.
 
-### struct RoomProp
-
-```c
-struct RoomProp
-```
-
-No docblock yet.
-
 ### struct LightPart
 
 ```c
 struct LightPart
-```
-
-No docblock yet.
-
-### struct LightBuffer
-
-```c
-struct LightBuffer
-```
-
-No docblock yet.
-
-### struct LightInstance
-
-```c
-struct LightInstance
 ```
 
 No docblock yet.
@@ -134,6 +110,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: none
+- Uses: [RoomlightLayout](RoomlightLayout)
 - Used By: none
 - Related Blobs: none

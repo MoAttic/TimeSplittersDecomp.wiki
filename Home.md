@@ -10,13 +10,38 @@
 
 ### Source
 
+- [BgLayout](BgLayout): 22 types, 0 functions
+- [BulletLayout](BulletLayout): 7 types, 0 functions
+- [CarLayout](CarLayout): 10 types, 0 functions
+- [CartridgeLayout](CartridgeLayout): 3 types, 0 functions
+- [CreditsLayout](CreditsLayout): 2 types, 0 functions
+- [DecalLayout](DecalLayout): 11 types, 0 functions
+- [DlLayout](DlLayout): 2 types, 0 functions
+- [EmLayout](EmLayout): 1 type, 0 functions
+- [EnemyLayout](EnemyLayout): 13 types, 0 functions
+- [GunLayout](GunLayout): 19 types, 0 functions
+- [ImageprocLayout](ImageprocLayout): 1 type, 0 functions
+- [MmDialogsLayout](MmDialogsLayout): 4 types, 0 functions
+- [MmDrawLayout](MmDrawLayout): 6 types, 0 functions
 - [MmFiles](MmFiles): 3 types, 0 functions
+- [MmMainLayout](MmMainLayout): 5 types, 0 functions
+- [MmMenusLayout](MmMenusLayout): 9 types, 0 functions
+- [MmObjsLayout](MmObjsLayout): 2 types, 0 functions
 - [Mprec](Mprec): 2 types, 0 functions
+- [ObLayout](ObLayout): 15 types, 0 functions
+- [ParticleLayout](ParticleLayout): 20 types, 0 functions
+- [PlayerLayout](PlayerLayout): 48 types, 0 functions
+- [PropLayout](PropLayout): 65 types, 0 functions
 - [Ps2Regs](Ps2Regs): 1 type, 0 functions
+- [RoomlightLayout](RoomlightLayout): 3 types, 0 functions
+- [SpecialLayout](SpecialLayout): 12 types, 0 functions
+- [SpecialfxLayout](SpecialfxLayout): 3 types, 0 functions
+- [StarfieldLayout](StarfieldLayout): 3 types, 0 functions
+- [ZbtestLayout](ZbtestLayout): 1 type, 0 functions
 - anim
   - [Anim](Anim): 37 types, 33 functions
 - bg
-  - [Bg](Bg): 47 types, 74 functions
+  - [Bg](Bg): 25 types, 74 functions
 - boss
   - [Boss](Boss): 8 types, 18 functions
   - [Marker](Marker): 0 types, 1 function
@@ -25,11 +50,11 @@
 - chr
   - [Chr](Chr): 40 types, 27 functions
 - em
-  - [Dl](Dl): 6 types, 21 functions
-  - [Em](Em): 5 types, 13 functions
+  - [Dl](Dl): 4 types, 21 functions
+  - [Em](Em): 4 types, 13 functions
   - [Image](Image): 2 types, 10 functions
 - enemy
-  - [Enemy](Enemy): 17 types, 6 functions
+  - [Enemy](Enemy): 4 types, 6 functions
 - file
   - [File](File): 3 types, 15 functions
   - [Inflate](Inflate): 1 type, 12 functions
@@ -47,15 +72,15 @@
   - [Zoombox](Zoombox): 3 types, 7 functions
 - fx
   - [Blastring](Blastring): 2 types, 4 functions
-  - [Credits](Credits): 10 types, 18 functions
-  - [Decal](Decal): 16 types, 22 functions
-  - [Imageproc](Imageproc): 2 types, 7 functions
-  - [Particle](Particle): 28 types, 54 functions
-  - [Roomlight](Roomlight): 7 types, 8 functions
-  - [Specialfx](Specialfx): 6 types, 5 functions
-  - [Starfield](Starfield): 7 types, 8 functions
+  - [Credits](Credits): 8 types, 18 functions
+  - [Decal](Decal): 5 types, 22 functions
+  - [Imageproc](Imageproc): 1 type, 7 functions
+  - [Particle](Particle): 8 types, 54 functions
+  - [Roomlight](Roomlight): 4 types, 8 functions
+  - [Specialfx](Specialfx): 3 types, 5 functions
+  - [Starfield](Starfield): 4 types, 8 functions
   - [Weather](Weather): 1 type, 10 functions
-  - [Zbtest](Zbtest): 9 types, 24 functions
+  - [Zbtest](Zbtest): 8 types, 24 functions
 - game
   - [Challenge](Challenge): 7 types, 13 functions
   - [Cheats](Cheats): 3 types, 6 functions
@@ -65,9 +90,9 @@
   - [Stats](Stats): 3 types, 25 functions
   - [Unlock](Unlock): 5 types, 9 functions
 - gun
-  - [Bullet](Bullet): 7 types, 23 functions
-  - [Cartridge](Cartridge): 9 types, 5 functions
-  - [Gun](Gun): 68 types, 50 functions
+  - [Bullet](Bullet): 0 types, 23 functions
+  - [Cartridge](Cartridge): 6 types, 5 functions
+  - [Gun](Gun): 49 types, 50 functions
 - hittest
   - [Hittest](Hittest): 0 types, 15 functions
 - hud
@@ -80,11 +105,11 @@
   - [Lv](Lv): 3 types, 4 functions
   - [Lvsetup](Lvsetup): 27 types, 27 functions
 - mapmaker
-  - [MmDialogs](MmDialogs): 26 types, 39 functions
-  - [MmDraw](MmDraw): 10 types, 22 functions
-  - [MmMain](MmMain): 14 types, 31 functions
-  - [MmMenus](MmMenus): 24 types, 37 functions
-  - [MmObjs](MmObjs): 4 types, 19 functions
+  - [MmDialogs](MmDialogs): 22 types, 39 functions
+  - [MmDraw](MmDraw): 4 types, 22 functions
+  - [MmMain](MmMain): 9 types, 31 functions
+  - [MmMenus](MmMenus): 15 types, 37 functions
+  - [MmObjs](MmObjs): 2 types, 19 functions
   - [MmTiles](MmTiles): 2 types, 5 functions
   - [Mmfile](Mmfile): 9 types, 14 functions
 - mcard
@@ -99,15 +124,15 @@
 - move
   - [Move](Move): 6 types, 11 functions
 - ob
-  - [Ob](Ob): 21 types, 7 functions
+  - [Ob](Ob): 6 types, 7 functions
 - pad
   - [Pad](Pad): 11 types, 61 functions
 - player
-  - [Player](Player): 47 types, 19 functions
+  - [Player](Player): 6 types, 19 functions
 - prop
-  - [Car](Car): 12 types, 8 functions
-  - [Prop](Prop): 77 types, 86 functions
-  - [Special](Special): 15 types, 58 functions
+  - [Car](Car): 2 types, 8 functions
+  - [Prop](Prop): 12 types, 86 functions
+  - [Special](Special): 3 types, 58 functions
 - propsetup
   - [Propsetup](Propsetup): 4 types, 8 functions
 - sound

@@ -8,14 +8,6 @@ Source: `src/fx/specialfx.c`
 
 ## Data
 
-### struct SpecialFxProp
-
-```c
-struct SpecialFxProp
-```
-
-No docblock yet.
-
 ### struct SpecialFxGroup
 
 ```c
@@ -32,26 +24,10 @@ struct SpawnFxGroup
 
 No docblock yet.
 
-### struct SpecialFxTexture
-
-```c
-struct SpecialFxTexture
-```
-
-No docblock yet.
-
 ### struct SpecialFxVector
 
 ```c
 struct SpecialFxVector
-```
-
-No docblock yet.
-
-### struct FxManual
-
-```c
-struct FxManual
 ```
 
 No docblock yet.
@@ -102,6 +78,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: none
+- Uses: [SpecialfxLayout](SpecialfxLayout)
 - Used By: none
 - Related Blobs: none

@@ -8,30 +8,6 @@ Source: `src/gun/cartridge.c`
 
 ## Data
 
-### struct CartridgeProp
-
-```c
-struct CartridgeProp
-```
-
-No docblock yet.
-
-### struct Cartridge
-
-```c
-struct Cartridge
-```
-
-No docblock yet.
-
-### struct CartridgeGroup
-
-```c
-struct CartridgeGroup
-```
-
-No docblock yet.
-
 ### struct MatrixValue
 
 ```c
@@ -126,6 +102,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: none
+- Uses: [CartridgeLayout](CartridgeLayout)
 - Used By: none
 - Related Blobs: none

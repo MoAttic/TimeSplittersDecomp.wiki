@@ -1,0 +1,109 @@
+<!-- cakeunbake:generated, do not edit by hand -->
+
+[Prev](CreditsLayout) | [Up](Home) | [Next](DlLayout)
+
+# DecalLayout
+
+Source: `include/decal_layout.h`
+
+## Data
+
+### struct PropRoom
+
+```c
+struct PropRoom
+```
+
+No docblock yet.
+
+### struct DecalPoly
+
+```c
+struct DecalPoly
+```
+
+No docblock yet.
+
+### struct DecalFace
+
+```c
+struct DecalFace
+```
+
+No docblock yet.
+
+### struct DecalRange
+
+```c
+struct DecalRange
+```
+
+No docblock yet.
+
+### struct DecalMesh
+
+```c
+struct DecalMesh
+```
+
+No docblock yet.
+
+### struct DecalPartHeader
+
+```c
+struct DecalPartHeader
+```
+
+No docblock yet.
+
+### struct DecalPart
+
+```c
+struct DecalPart
+```
+
+No docblock yet.
+
+### struct DecalCreateTarget
+
+```c
+struct DecalCreateTarget
+```
+
+No docblock yet.
+
+### struct Decal
+
+```c
+struct Decal
+```
+
+No docblock yet.
+
+### struct DecalTexName
+
+```c
+struct DecalTexName
+```
+
+No docblock yet.
+
+### struct DecalProp
+
+```c
+struct DecalProp
+```
+
+No docblock yet.
+
+## Functions
+
+None.
+
+---
+
+## Related
+
+- Uses: none
+- Used By: [Decal](Decal)
+- Related Blobs: none

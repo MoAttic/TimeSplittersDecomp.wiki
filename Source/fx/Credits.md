@@ -24,22 +24,6 @@ struct TunnelPoint
 
 No docblock yet.
 
-### struct CreditST
-
-```c
-struct CreditST
-```
-
-No docblock yet.
-
-### struct TunnelData
-
-```c
-struct TunnelData
-```
-
-No docblock yet.
-
 ### struct Window
 
 ```c
@@ -238,6 +222,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: none
+- Uses: [CreditsLayout](CreditsLayout)
 - Used By: none
 - Related Blobs: none

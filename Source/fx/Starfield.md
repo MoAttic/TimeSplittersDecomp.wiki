@@ -16,34 +16,10 @@ struct Star
 
 No docblock yet.
 
-### struct StarTexture
-
-```c
-struct StarTexture
-```
-
-No docblock yet.
-
-### struct Fire
-
-```c
-struct Fire
-```
-
-No docblock yet.
-
 ### struct DmaTag
 
 ```c
 struct DmaTag
-```
-
-No docblock yet.
-
-### struct StarPlayer
-
-```c
-struct StarPlayer
 ```
 
 No docblock yet.
@@ -134,6 +110,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: none
+- Uses: [StarfieldLayout](StarfieldLayout)
 - Used By: none
 - Related Blobs: none

@@ -16,14 +16,6 @@ struct Window
 
 No docblock yet.
 
-### struct DmaTag
-
-```c
-struct DmaTag
-```
-
-No docblock yet.
-
 ## Functions
 
 ### ipSetScreenAsTexture
@@ -86,6 +78,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: none
+- Uses: [ImageprocLayout](ImageprocLayout)
 - Used By: none
 - Related Blobs: none

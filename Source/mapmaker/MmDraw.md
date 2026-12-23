@@ -16,46 +16,6 @@ struct MmWindow
 
 No docblock yet.
 
-### struct MmDrawFront
-
-```c
-struct MmDrawFront
-```
-
-No docblock yet.
-
-### struct TileDoor
-
-```c
-struct TileDoor
-```
-
-No docblock yet.
-
-### struct FbTile
-
-```c
-struct FbTile
-```
-
-No docblock yet.
-
-### struct Item
-
-```c
-struct Item
-```
-
-No docblock yet.
-
-### struct FbObj
-
-```c
-struct FbObj
-```
-
-No docblock yet.
-
 ### struct TilePad
 
 ```c
@@ -68,14 +28,6 @@ No docblock yet.
 
 ```c
 struct PadBlock
-```
-
-No docblock yet.
-
-### struct MmLightInfo
-
-```c
-struct MmLightInfo
 ```
 
 No docblock yet.
@@ -270,6 +222,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: none
+- Uses: [MmDrawLayout](MmDrawLayout)
 - Used By: none
 - Related Blobs: none

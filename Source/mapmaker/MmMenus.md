@@ -8,26 +8,10 @@ Source: `src/mapmaker/mm_menus.c`
 
 ## Data
 
-### struct ZoomBox
-
-```c
-struct ZoomBox
-```
-
-No docblock yet.
-
 ### struct FrontBox
 
 ```c
 struct FrontBox
-```
-
-No docblock yet.
-
-### struct MenuItem
-
-```c
-struct MenuItem
 ```
 
 No docblock yet.
@@ -44,62 +28,6 @@ No docblock yet.
 
 ```c
 struct GvVal
-```
-
-No docblock yet.
-
-### struct PageInfo
-
-```c
-struct PageInfo
-```
-
-No docblock yet.
-
-### struct FrontState
-
-```c
-struct FrontState
-```
-
-No docblock yet.
-
-### struct WindowInfo
-
-```c
-struct WindowInfo
-```
-
-No docblock yet.
-
-### struct MmTextBox
-
-```c
-struct MmTextBox
-```
-
-No docblock yet.
-
-### struct TextBox
-
-```c
-struct TextBox
-```
-
-No docblock yet.
-
-### struct MenuChoice
-
-```c
-struct MenuChoice
-```
-
-No docblock yet.
-
-### struct MenuValue
-
-```c
-struct MenuValue
 ```
 
 No docblock yet.
@@ -502,6 +430,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [MmFiles](MmFiles)
+- Uses: [MmFiles](MmFiles), [MmMenusLayout](MmMenusLayout)
 - Used By: none
 - Related Blobs: none

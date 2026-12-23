@@ -8,14 +8,6 @@ Source: `src/mapmaker/mm_dialogs.c`
 
 ## Data
 
-### struct DialogFrontState
-
-```c
-struct DialogFrontState
-```
-
-No docblock yet.
-
 ### enum CursorType
 
 ```c
@@ -116,30 +108,6 @@ No docblock yet.
 
 ```c
 struct SpiItem
-```
-
-No docblock yet.
-
-### struct MmPadIcon
-
-```c
-struct MmPadIcon
-```
-
-No docblock yet.
-
-### struct ZoomProp
-
-```c
-struct ZoomProp
-```
-
-No docblock yet.
-
-### struct ZoomPlayer
-
-```c
-struct ZoomPlayer
 ```
 
 No docblock yet.
@@ -534,6 +502,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: none
+- Uses: [MmDialogsLayout](MmDialogsLayout)
 - Used By: none
 - Related Blobs: none

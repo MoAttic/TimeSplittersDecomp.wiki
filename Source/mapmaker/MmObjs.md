@@ -24,22 +24,6 @@ struct MMObj
 
 No docblock yet.
 
-### struct TileDef
-
-```c
-struct TileDef
-```
-
-No docblock yet.
-
-### struct ItemDef
-
-```c
-struct ItemDef
-```
-
-No docblock yet.
-
 ## Functions
 
 ### debugitems
@@ -198,6 +182,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: none
+- Uses: [MmObjsLayout](MmObjsLayout)
 - Used By: none
 - Related Blobs: none

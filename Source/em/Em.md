@@ -24,14 +24,6 @@ struct TexPage
 
 No docblock yet.
 
-### struct EmTex
-
-```c
-struct EmTex
-```
-
-No docblock yet.
-
 ### struct TexBuf
 
 ```c
@@ -158,6 +150,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [Ps2Regs](Ps2Regs)
+- Uses: [EmLayout](EmLayout), [Ps2Regs](Ps2Regs)
 - Used By: none
 - Related Blobs: none

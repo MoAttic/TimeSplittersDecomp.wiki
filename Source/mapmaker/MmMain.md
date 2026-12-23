@@ -8,46 +8,6 @@ Source: `src/mapmaker/mm_main.c`
 
 ## Data
 
-### struct TileDoor
-
-```c
-struct TileDoor
-```
-
-No docblock yet.
-
-### struct MmTileDef
-
-```c
-struct MmTileDef
-```
-
-No docblock yet.
-
-### struct MmObj
-
-```c
-struct MmObj
-```
-
-No docblock yet.
-
-### struct MmTileLight
-
-```c
-struct MmTileLight
-```
-
-No docblock yet.
-
-### struct MmMainFront
-
-```c
-struct MmMainFront
-```
-
-No docblock yet.
-
 ### struct MmLassoFront
 
 ```c
@@ -374,6 +334,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: none
+- Uses: [MmMainLayout](MmMainLayout)
 - Used By: none
 - Related Blobs: none
