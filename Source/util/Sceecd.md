@@ -95,6 +95,6 @@ Returns: The integer.
 
 ## Related
 
-- Uses: none
+- Uses: [MmFiles](MmFiles)
 - Used By: none
 - Related Blobs: none
