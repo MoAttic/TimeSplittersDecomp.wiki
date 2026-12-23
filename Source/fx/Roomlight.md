@@ -48,7 +48,7 @@ No docblock yet.
 void roomlightRestart(void);
 ```
 
-No docblock yet.
+Restarts the room light system and clears every light.
 
 ### roomlightReset
 
@@ -56,7 +56,7 @@ No docblock yet.
 void roomlightReset(void);
 ```
 
-No docblock yet.
+Resets the room light system for a new level.
 
 ### roomlightEnd
 
@@ -64,7 +64,7 @@ No docblock yet.
 void roomlightEnd(void);
 ```
 
-No docblock yet.
+Ends the room light system.
 
 ### vtxlistcolour
 
@@ -72,7 +72,15 @@ No docblock yet.
 void vtxlistcolour(unsigned *src, unsigned *dst, int count, unsigned col, unsigned fac);
 ```
 
-No docblock yet.
+Tints a vertex colour list by a colour and a factor.
+
+Parameters:
+
+- `src`: Source colours.
+- `dst`: Destination colours.
+- `count`: Number of colours.
+- `col`: Tint colour.
+- `fac`: Blend factor.
 
 ### obInstLight
 
@@ -80,7 +88,12 @@ No docblock yet.
 void obInstLight(void *object, RoomLight *light);
 ```
 
-No docblock yet.
+Applies a room light to an object instance.
+
+Parameters:
+
+- `object`: Object instance.
+- `light`: Light to apply.
 
 ### roomlightGetRoomColourIntensity
 
@@ -88,7 +101,17 @@ No docblock yet.
 int roomlightGetRoomColourIntensity(int room, unsigned int *col, unsigned int *intensity);
 ```
 
-No docblock yet.
+Gets the light colour and intensity of a room.
+
+Parameters:
+
+- `room`: Room index.
+- `col`: Receives the colour.
+- `intensity`: Receives the intensity.
+
+Returns: Nonzero when the room has a light.
+
+Note: Quirk: two build variants exist and share this name.
 
 ### roomlightTick
 
@@ -96,7 +119,7 @@ No docblock yet.
 void roomlightTick(void);
 ```
 
-No docblock yet.
+Ticks every room light each frame. Animates colours by mode and speed.
 
 ### roomlightSet
 
@@ -104,7 +127,16 @@ No docblock yet.
 void roomlightSet(int room, int mode, int col1, int col2, float speed, float phase);
 ```
 
-No docblock yet.
+Sets the light mode of a room.
+
+Parameters:
+
+- `room`: Room index.
+- `mode`: Light mode.
+- `col1`: First colour.
+- `col2`: Second colour.
+- `speed`: Animation speed.
+- `phase`: Animation phase.
 
 ---
 

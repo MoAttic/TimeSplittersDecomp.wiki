@@ -88,7 +88,9 @@ No docblock yet.
 void mmfileDirBuiltinMaps(void);
 ```
 
-No docblock yet.
+Fills the map directory with the names of the ten built in maps.
+
+Note: Quirk: names come from the language table, except in the early US build where they are fixed strings.
 
 ### mmfilePreloadBuiltinMaps
 
@@ -96,7 +98,7 @@ No docblock yet.
 void mmfilePreloadBuiltinMaps(void);
 ```
 
-No docblock yet.
+Queues the ten built in map files for loading.
 
 ### mmfileLoadBuiltinMap
 
@@ -104,7 +106,13 @@ No docblock yet.
 int mmfileLoadBuiltinMap(int n);
 ```
 
-No docblock yet.
+Copies a preloaded built in map into the temporary map buffer and checks its header.
+
+Parameters:
+
+- `n`: Built in map index.
+
+Returns: 1 on success, 0 if the file is missing or the header is not valid.
 
 ### mmfileGetInfo
 
@@ -112,7 +120,13 @@ No docblock yet.
 void *mmfileGetInfo(void *buf);
 ```
 
-No docblock yet.
+Finds the header chunk of a map file image.
+
+Parameters:
+
+- `buf`: Map file image.
+
+Returns: Pointer to the header data, or null.
 
 ### mmfileGetItemCount
 
@@ -120,7 +134,14 @@ No docblock yet.
 int mmfileGetItemCount(void *buf, int type);
 ```
 
-No docblock yet.
+Counts the items of one type in a map file image.
+
+Parameters:
+
+- `buf`: Map file image.
+- `type`: Item type to count.
+
+Returns: Number of matching items, or 0 for an invalid image.
 
 ### mmfileDirSize
 
@@ -128,7 +149,9 @@ No docblock yet.
 int mmfileDirSize(void);
 ```
 
-No docblock yet.
+Gives the size of the map directory in bytes.
+
+Returns: 4016.
 
 ### mmfileMaxSize
 
@@ -136,7 +159,9 @@ No docblock yet.
 int mmfileMaxSize(void);
 ```
 
-No docblock yet.
+Gives the size of the largest map file, the directory plus 800 KiB of block data.
+
+Returns: Size in bytes.
 
 ### mmfileDirReset
 
@@ -144,7 +169,7 @@ No docblock yet.
 void mmfileDirReset(void);
 ```
 
-No docblock yet.
+Clears the map directory.
 
 ### mmfileReset
 
@@ -152,7 +177,7 @@ No docblock yet.
 void mmfileReset(void);
 ```
 
-No docblock yet.
+Allocates the map directory, with room for block data on level 103, and clears it.
 
 ### mmfileOffset
 
@@ -160,7 +185,13 @@ No docblock yet.
 int mmfileOffset(int block);
 ```
 
-No docblock yet.
+Gives the file offset of a data block. Blocks are 8 KiB and follow the directory.
+
+Parameters:
+
+- `block`: Block number.
+
+Returns: Byte offset.
 
 ### mmfileDirLoaded
 
@@ -168,7 +199,11 @@ No docblock yet.
 void mmfileDirLoaded(void *buf);
 ```
 
-No docblock yet.
+Copies a loaded directory image into the map directory.
+
+Parameters:
+
+- `buf`: Directory image.
 
 ### mmfileGetFreeBlock
 
@@ -176,7 +211,9 @@ No docblock yet.
 int mmfileGetFreeBlock(void);
 ```
 
-No docblock yet.
+Finds the first data block no directory entry uses.
+
+Returns: Block number, or 100 if all are used.
 
 ### mmfileEntryNew
 
@@ -184,7 +221,13 @@ No docblock yet.
 int mmfileEntryNew(MapDirEntry *entry);
 ```
 
-No docblock yet.
+Appends a directory entry.
+
+Parameters:
+
+- `entry`: Entry to copy in.
+
+Returns: Index of the new entry, or -1 if the directory is full at 100 entries.
 
 ### mmfileEntryDelete
 
@@ -192,7 +235,11 @@ No docblock yet.
 void mmfileEntryDelete(int idx);
 ```
 
-No docblock yet.
+Removes a directory entry and shifts the later ones down. Ignores an index out of range.
+
+Parameters:
+
+- `idx`: Entry index.
 
 ---
 

@@ -192,7 +192,11 @@ No docblock yet.
 void mmDialogsSetCurLightCol(int col);
 ```
 
-No docblock yet.
+Stores a colour in the custom palette slot of the selected light colour.
+
+Parameters:
+
+- `col`: Packed RGBA colour to store.
 
 ### mmDialogsGetCurLightColRGB
 
@@ -200,7 +204,9 @@ No docblock yet.
 int mmDialogsGetCurLightColRGB(void);
 ```
 
-No docblock yet.
+Reads the colour in the custom palette slot of the selected light colour.
+
+Returns: Packed RGBA colour of the selected slot.
 
 ### draw_neattext
 
@@ -208,7 +214,13 @@ No docblock yet.
 void draw_neattext(NtBox *b);
 ```
 
-No docblock yet.
+Draws one text box of a mapmaker dialog. Fills the background if the style has one, then draws the outlined text, centred when the style asks for it.
+
+Parameters:
+
+- `b`: Text box with position, size, text and style.
+
+Note: Quirk: the style flags are 1 centre, 2 big font and 4 greyed out. The previous font is restored after drawing.
 
 ### exitDialogs
 
@@ -216,7 +228,7 @@ No docblock yet.
 void exitDialogs(void);
 ```
 
-No docblock yet.
+Closes the mapmaker dialog stack. Clears the pages, drops the dialog edit flag and restores the saved cursor position.
 
 ### mmResetCursorPos
 
@@ -224,7 +236,7 @@ No docblock yet.
 void mmResetCursorPos(void);
 ```
 
-No docblock yet.
+Centres the dialog mouse in the window and fills the whole cursor stack with that position and the default cursor.
 
 ### mmPushCursorPos
 
@@ -232,7 +244,7 @@ No docblock yet.
 void mmPushCursorPos(void);
 ```
 
-No docblock yet.
+Saves the current mouse position and cursor type on the cursor stack and loads the entry above it. Does nothing when the stack is full.
 
 ### mmPopCursorPos
 
@@ -240,7 +252,7 @@ No docblock yet.
 void mmPopCursorPos(void);
 ```
 
-No docblock yet.
+Saves the current mouse position into the top slot, steps down the stack and restores the position and cursor type found there. Does nothing on an empty stack.
 
 ### mmDrawCursor
 
@@ -248,7 +260,13 @@ No docblock yet.
 void mmDrawCursor(CursorBox *box);
 ```
 
-No docblock yet.
+Draws the dialog cursor and a flashing frame around the hovered box. The cursor image is offset by a hotspot that depends on the cursor type.
+
+Parameters:
+
+- `box`: Box under the cursor, or null for none.
+
+Note: Quirk: the frame is skipped for the colour wheel and slider boxes. The blend mode number differs in the early US build.
 
 ### zoomtilePreload
 
@@ -256,7 +274,7 @@ No docblock yet.
 void zoomtilePreload(void);
 ```
 
-No docblock yet.
+Clears the pad info table and queues the tile models, tile pad files and icon props for loading.
 
 ### zoomtileReset
 
@@ -264,7 +282,7 @@ No docblock yet.
 void zoomtileReset(void);
 ```
 
-No docblock yet.
+Builds the props for the 21 tile models, caches each tile pad block and loads the 12 icon models. Also creates the aim circle prop.
 
 ### mm_makepadinfo
 
@@ -272,7 +290,11 @@ No docblock yet.
 void mm_makepadinfo(int n);
 ```
 
-No docblock yet.
+Collects the item pads of one tile into the pad info table, up to 64 entries. Creates a marker prop per entry and picks its icon. Clears the aim pad.
+
+Parameters:
+
+- `n`: Tile index.
 
 ### mm_setpadicon
 
@@ -280,7 +302,13 @@ No docblock yet.
 void mm_setpadicon(int **z);
 ```
 
-No docblock yet.
+Chooses the marker icon for a pad from the type of the item placed on it and assigns that model to the pad prop slot.
+
+Parameters:
+
+- `z`: Pair of pointers, the pad data and the icon slot record.
+
+Note: Quirk: an empty pad uses icon 1.
 
 ### zoomtileWindow
 
@@ -288,7 +316,15 @@ No docblock yet.
 void zoomtileWindow(int x, int y, int w);
 ```
 
-No docblock yet.
+Sets the zoom tile window directly. The height keeps a fixed aspect ratio and any pending animation is cancelled.
+
+Parameters:
+
+- `x`: Centre x.
+- `y`: Centre y.
+- `w`: Width.
+
+Note: Quirk: the aspect ratio differs in the EU build, 256 over 640 against 224 over 640.
 
 ### zoomtileWindowDest
 
@@ -296,7 +332,14 @@ No docblock yet.
 void zoomtileWindowDest(int x, int y, int w, int frames);
 ```
 
-No docblock yet.
+Starts an animation of the zoom tile window towards a target centre and width.
+
+Parameters:
+
+- `x`: Target centre x.
+- `y`: Target centre y.
+- `w`: Target width.
+- `frames`: Number of frames to take.
 
 ### zoomtileWindowTick
 
@@ -304,7 +347,7 @@ No docblock yet.
 void zoomtileWindowTick(void);
 ```
 
-No docblock yet.
+Advances the window animation one frame by moving a fraction of the remaining distance and updating the height.
 
 ### zoomtileZoomed
 
@@ -312,7 +355,9 @@ No docblock yet.
 int zoomtileZoomed(void);
 ```
 
-No docblock yet.
+Tells whether the window animation has finished.
+
+Returns: Nonzero when no animation frames remain.
 
 ### zoomtileSizeToDist
 
@@ -320,7 +365,13 @@ No docblock yet.
 float zoomtileSizeToDist(int type);
 ```
 
-No docblock yet.
+Picks a camera distance that frames a tile of the given footprint.
+
+Parameters:
+
+- `type`: Tile index.
+
+Returns: Camera distance, larger for bigger tiles.
 
 ### zoomtileTick
 
@@ -328,7 +379,9 @@ No docblock yet.
 void zoomtileTick(void);
 ```
 
-No docblock yet.
+Updates the rotating tile preview. Positions the tile prop and pad markers, spins the aimed marker, places the aim circle and computes the preview camera from tilt and distance.
+
+Note: Quirk: the volatile stores into the camera vector are needed to match the original code.
 
 ### findHighlightPad
 
@@ -336,7 +389,9 @@ No docblock yet.
 void findHighlightPad(void);
 ```
 
-No docblock yet.
+Finds the pad marker nearest the mouse in screen space and stores it as the aimed pad. Projects every marker with the current player matrices.
+
+Note: Quirk: the vertical distance is doubled and a deeper marker only wins on a clear margin.
 
 ### zoomtileGfx
 
@@ -344,7 +399,9 @@ No docblock yet.
 void zoomtileGfx(void);
 ```
 
-No docblock yet.
+Draws the tile preview in its window. Draws each level of the tile, highlights the level being edited, then draws the pad markers and aim circle in the placement view.
+
+Note: Quirk: the blend mode numbers differ in the early US build. Register pins fix the compiler argument order.
 
 ### rotateMiniTile
 
@@ -352,7 +409,9 @@ No docblock yet.
 void rotateMiniTile(void);
 ```
 
-No docblock yet.
+Reads the sticks and buttons to rotate, tilt and zoom the preview tile. Clamps tilt to 45 degrees each way, wraps the yaw and keeps the distance between 1 and 50.
+
+Note: Quirk: in spin mode a slow stick leaves a decaying automatic spin.
 
 ### draw_colourwheel
 
@@ -360,7 +419,13 @@ No docblock yet.
 void draw_colourwheel(NtBox *b);
 ```
 
-No docblock yet.
+Draws the hue and saturation wheel as a triangle strip of 24 hue wedges and then the marker for the current colour.
+
+Parameters:
+
+- `b`: Box giving the wheel area.
+
+Note: Quirk: register pins fix the float register use and the strip is closed by copying the first vertices.
 
 ### draw_colourslide
 
@@ -368,7 +433,11 @@ No docblock yet.
 void draw_colourslide(NtBox *b);
 ```
 
-No docblock yet.
+Draws the brightness slider as a shaded strip in the current hue and a marker at the current volume.
+
+Parameters:
+
+- `b`: Box giving the slider area.
 
 ### makecolourdialog
 
@@ -376,7 +445,13 @@ No docblock yet.
 int makecolourdialog(NtBox *b);
 ```
 
-No docblock yet.
+Builds the boxes of the colour picker page, a label, the wheel and the slider.
+
+Parameters:
+
+- `b`: Output array of boxes.
+
+Returns: Number of boxes written.
 
 ### mapmakercolour_pageDraw
 
@@ -384,7 +459,7 @@ No docblock yet.
 void mapmakercolour_pageDraw(void);
 ```
 
-No docblock yet.
+Draws the frame of the colour picker page. The frame position differs in the EU build.
 
 ### mapmakercolour_pageTick
 
@@ -392,7 +467,13 @@ No docblock yet.
 void mapmakercolour_pageTick(ColourPage *page);
 ```
 
-No docblock yet.
+Runs the colour picker. A confirm press stores the colour and closes the page. Dragging picks hue and saturation on the wheel or volume on the slider, then the boxes are rebuilt.
+
+Parameters:
+
+- `page`: Page record holding the box array.
+
+Note: Quirk: the mouse is pulled back onto the wheel rim when it leaves the circle.
 
 ### draw_selectbrick
 
@@ -400,7 +481,13 @@ No docblock yet.
 void draw_selectbrick(ColourBox *b);
 ```
 
-No docblock yet.
+Draws a tile choice in the tile list with its grid and preview. Temporarily swaps the map scale and object list so the tile draws small and restores them after.
+
+Parameters:
+
+- `b`: Box carrying the tile choice id, 200 plus the tile index.
+
+Note: Quirk: register pins fix the compiler allocation.
 
 ### draw_colourbox
 
@@ -408,7 +495,11 @@ No docblock yet.
 void draw_colourbox(ColourBox *b);
 ```
 
-No docblock yet.
+Draws one palette swatch and a bright frame if it is the selected slot.
+
+Parameters:
+
+- `b`: Box whose id is 64 plus the palette slot.
 
 ### makedialog
 
@@ -416,7 +507,16 @@ No docblock yet.
 int makedialog(ColourPage *page, NtBox *b);
 ```
 
-No docblock yet.
+Builds the boxes of the main mapmaker dialog for the current edit mode. Adds the mode tabs and the buttons, then the tile choices, the palette and light type list.
+
+Parameters:
+
+- `page`: Page record for the dialog.
+- `b`: Output array of boxes.
+
+Returns: Number of boxes written.
+
+Note: Quirk: the asm macros above pin registers so the compiler matches the original schedule.
 
 ### mapmakermain_pageDraw
 
@@ -424,7 +524,13 @@ No docblock yet.
 void mapmakermain_pageDraw(void *page);
 ```
 
-No docblock yet.
+Draws the main dialog frame and in the item mode the table of start and drop counts, item counts and group states.
+
+Parameters:
+
+- `page`: Page being drawn.
+
+Note: Quirk: layout offsets differ in the EU build and register pins keep the early US schedule.
 
 ### mapmakermain_pageDrawAfter
 
@@ -432,7 +538,11 @@ No docblock yet.
 void mapmakermain_pageDrawAfter(void *page);
 ```
 
-No docblock yet.
+Draws the page arrows after the page body. In tile mode it also draws the tile preview, and dims the frame area for pages that are not on top.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### cycleTilePage
 
@@ -440,7 +550,7 @@ No docblock yet.
 void cycleTilePage(void);
 ```
 
-No docblock yet.
+Switches between the first and second page of tile choices.
 
 ### mapmakermain_pageTick
 
@@ -448,7 +558,13 @@ No docblock yet.
 void mapmakermain_pageTick(ColourPage *page);
 ```
 
-No docblock yet.
+Handles input for the main dialog. Switches edit modes, drives the tile preview, and acts on a confirm press on a tab, tile, palette slot or light type.
+
+Parameters:
+
+- `page`: Page record holding the box array.
+
+Note: Quirk: confirming the selected palette slot opens the colour picker.
 
 ### mmStartMainDialog
 
@@ -456,7 +572,7 @@ No docblock yet.
 void mmStartMainDialog(void);
 ```
 
-No docblock yet.
+Opens the main mapmaker dialog and resets the cursor stack and preview state.
 
 ### zoomtile_pageDraw
 
@@ -464,7 +580,11 @@ No docblock yet.
 void zoomtile_pageDraw(void *page);
 ```
 
-No docblock yet.
+Draws the zoomed tile view with the button help and a popup naming the aimed item.
+
+Parameters:
+
+- `page`: Page being drawn.
 
 ### zoomtile_pageTick
 
@@ -472,7 +592,11 @@ No docblock yet.
 void zoomtile_pageTick(ZPage *page);
 ```
 
-No docblock yet.
+Updates the zoomed tile view. Exit stores the chosen item, otherwise it rotates the tile, ticks the animation, finds the aimed pad and lets the pad action page run.
+
+Parameters:
+
+- `page`: Page record of the view.
 
 ### mmStartZoomTileView
 
@@ -480,7 +604,13 @@ No docblock yet.
 void mmStartZoomTileView(ZtObj *o);
 ```
 
-No docblock yet.
+Opens the zoomed tile view for a placed tile. Sets the starting angle from the tile rotation and starts the zoom in animation.
+
+Parameters:
+
+- `o`: Tile object to show.
+
+Note: Quirk: animation numbers differ in the EU build.
 
 ### mmDialogsMake
 
@@ -488,7 +618,7 @@ No docblock yet.
 void mmDialogsMake(void);
 ```
 
-No docblock yet.
+Seeds the custom palette from the default light palette.
 
 ### mmDialogsReset
 
@@ -496,7 +626,7 @@ No docblock yet.
 void mmDialogsReset(void);
 ```
 
-No docblock yet.
+Resets the dialog state, selecting palette slot 4 and the first tile page, and clears the cursor stack.
 
 ---
 

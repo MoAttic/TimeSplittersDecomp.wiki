@@ -24,7 +24,11 @@ No docblock yet.
 void ipSetScreenAsTexture(int page);
 ```
 
-No docblock yet.
+Points texture state at a screen buffer page so it can be sampled.
+
+Parameters:
+
+- `page`: Screen page index.
 
 ### ipSetCurScreenAsTexture
 
@@ -32,7 +36,7 @@ No docblock yet.
 void ipSetCurScreenAsTexture(void);
 ```
 
-No docblock yet.
+Uses the current screen buffer as the texture.
 
 ### ipSetLastScreenAsTexture
 
@@ -40,7 +44,7 @@ No docblock yet.
 void ipSetLastScreenAsTexture(void);
 ```
 
-No docblock yet.
+Uses the previous frame screen buffer as the texture.
 
 ### ipSetZBAsTexture
 
@@ -48,7 +52,7 @@ No docblock yet.
 void ipSetZBAsTexture(void);
 ```
 
-No docblock yet.
+Uses the depth buffer as the texture.
 
 ### ipDefocus
 
@@ -56,7 +60,7 @@ No docblock yet.
 void ipDefocus(void);
 ```
 
-No docblock yet.
+Applies a defocus blur by drawing the screen over itself.
 
 ### ipMotionBlur
 
@@ -64,7 +68,11 @@ No docblock yet.
 void ipMotionBlur(int alpha);
 ```
 
-No docblock yet.
+Applies a motion blur by blending the previous frame over the screen.
+
+Parameters:
+
+- `alpha`: Blend alpha of the old frame.
 
 ### ipViewZB
 
@@ -72,7 +80,7 @@ No docblock yet.
 void ipViewZB(void);
 ```
 
-No docblock yet.
+Draws the depth buffer to the screen for debugging.
 
 ---
 

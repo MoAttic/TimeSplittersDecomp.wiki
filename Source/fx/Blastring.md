@@ -32,7 +32,7 @@ No docblock yet.
 void blastringReset(void);
 ```
 
-No docblock yet.
+Resets the blast ring effect. Nothing needs clearing, so the body is empty.
 
 ### blastringNew
 
@@ -40,7 +40,9 @@ No docblock yet.
 void blastringNew(void);
 ```
 
-No docblock yet.
+Starts a new set of blast rings. Fills the ring slots from the shared ring table.
+
+Note: Quirk: the angle and two constants are pinned to float registers and a barrier keeps the compiler from moving them.
 
 ### blastringGfx
 
@@ -48,7 +50,7 @@ No docblock yet.
 void blastringGfx(void);
 ```
 
-No docblock yet.
+Draws every active blast ring around the first player. Builds each ring from inner and outer rim points and queues the quads.
 
 ### blastringEnd
 
@@ -56,7 +58,7 @@ No docblock yet.
 void blastringEnd(void);
 ```
 
-No docblock yet.
+Ends the blast ring effect. Nothing needs freeing, so the body is empty.
 
 ---
 

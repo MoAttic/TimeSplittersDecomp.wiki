@@ -88,7 +88,14 @@ No docblock yet.
 MmObj *mmCheckObject(int x, int z);
 ```
 
-No docblock yet.
+Finds the tile on the edit level that has a solid cell at a map position.
+
+Parameters:
+
+- `x`: Map x in fixed point.
+- `z`: Map z in fixed point.
+
+Returns: Tile object found, or null.
 
 ### mmCellBits
 
@@ -96,7 +103,16 @@ No docblock yet.
 int mmCellBits(int x, int z);
 ```
 
-No docblock yet.
+Reads the cell bits at a map position, from the placed tiles first. If none is found and a tile is held, the held tile is checked at the cursor.
+
+Parameters:
+
+- `x`: Map x in fixed point.
+- `z`: Map z in fixed point.
+
+Returns: Cell bits, or 0 if the cell is empty.
+
+Note: Quirk: sets the held tile flag in the edit flags and stores the tile found in a global. Cells are 2 to the 21st units wide.
 
 ### mmObjectUnderCursor
 
@@ -104,7 +120,9 @@ No docblock yet.
 MmObj *mmObjectUnderCursor(void);
 ```
 
-No docblock yet.
+Finds the map object under the cursor. Looks for the same kind as the held object, otherwise tries the object kinds in order.
+
+Returns: Object under the cursor, or null.
 
 ### mmCheckPlacement
 
@@ -112,7 +130,9 @@ No docblock yet.
 int mmCheckPlacement(void);
 ```
 
-No docblock yet.
+Checks whether the held tiles fit at the cursor. Fails outside the map bounds or on overlap with a placed cell, and then raises the overlap warning for that level.
+
+Returns: 1 if placement is valid, otherwise 0.
 
 ### mmFindLassoed
 
@@ -120,7 +140,7 @@ No docblock yet.
 void mmFindLassoed(void);
 ```
 
-No docblock yet.
+Marks the tiles inside the lasso rectangle between the lasso start and the cursor. Does nothing while the box is smaller than a cell.
 
 ### mmClearLassoed
 
@@ -128,7 +148,7 @@ No docblock yet.
 void mmClearLassoed(void);
 ```
 
-No docblock yet.
+Clears the lasso mark of every object and resets the lasso count.
 
 ### mmCenterFlyingObj
 
@@ -136,7 +156,7 @@ No docblock yet.
 void mmCenterFlyingObj(void);
 ```
 
-No docblock yet.
+Recentres the held tiles around their bounding box, snapped to the cell grid. Does nothing unless the held object is a tile.
 
 ### mmDeleteAllMarked
 
@@ -144,7 +164,7 @@ No docblock yet.
 void mmDeleteAllMarked(void);
 ```
 
-No docblock yet.
+Saves an undo copy and frees every object that has a mark.
 
 ### mmDoCopy
 
@@ -152,7 +172,11 @@ No docblock yet.
 void mmDoCopy(int cut);
 ```
 
-No docblock yet.
+Copies the object under the cursor or the lassoed objects into the held list. Stores positions relative to the cursor.
+
+Parameters:
+
+- `cut`: Nonzero to move the items out and delete the source.
 
 ### mmDoPaste
 
@@ -160,7 +184,9 @@ No docblock yet.
 int mmDoPaste(void);
 ```
 
-No docblock yet.
+Places the held objects at the cursor on the edit level and then frees the held list.
+
+Returns: 1 on success, 0 if a placement failed.
 
 ### mmSetTileLight
 
@@ -168,7 +194,14 @@ No docblock yet.
 void mmSetTileLight(MmTileLight *t, u8 r, u8 g, int light);
 ```
 
-No docblock yet.
+Sets the light fields of a tile.
+
+Parameters:
+
+- `t`: Tile light record.
+- `r`: Red value.
+- `g`: Green value.
+- `light`: Packed light colour.
 
 ### mmSetLightFromRGB
 
@@ -176,7 +209,13 @@ No docblock yet.
 void mmSetLightFromRGB(u32 col);
 ```
 
-No docblock yet.
+Converts a packed colour into the hue, saturation and volume used by the colour picker.
+
+Parameters:
+
+- `col`: Packed RGBA colour.
+
+Note: Quirk: the low bit of each channel is dropped before conversion.
 
 ### mmClearMap
 
@@ -184,7 +223,7 @@ No docblock yet.
 void mmClearMap(void);
 ```
 
-No docblock yet.
+Clears all objects, the map name and description and the highlight.
 
 ### mmClampView
 
@@ -192,7 +231,7 @@ No docblock yet.
 void mmClampView(void);
 ```
 
-No docblock yet.
+Pans the view back so its centre stays inside the map bounds.
 
 ### mmMapViewHelp
 
@@ -200,7 +239,9 @@ No docblock yet.
 void mmMapViewHelp(void);
 ```
 
-No docblock yet.
+Chooses the button help texts and cursor shape for the map view from the edit mode, the lasso and the object under the cursor.
+
+Note: Quirk: the help strings are asm symbols in the early US build and language table entries in the later builds.
 
 ### mmClampMouse
 
@@ -208,7 +249,11 @@ No docblock yet.
 void mmClampMouse(int *rect);
 ```
 
-No docblock yet.
+Clamps the dialog mouse position into a rectangle.
+
+Parameters:
+
+- `rect`: Four values, min y, max y, min x and max x in fixed point.
 
 ### mmUpdateMapCost
 
@@ -216,7 +261,7 @@ No docblock yet.
 void mmUpdateMapCost(void);
 ```
 
-No docblock yet.
+Recomputes the cost of the map and of the held objects and raises the over limit flag above 5000.
 
 ### confirmPasteTileNoItems
 
@@ -224,7 +269,9 @@ No docblock yet.
 int confirmPasteTileNoItems(void);
 ```
 
-No docblock yet.
+Waits for the answer to the prompt about pasting a tile without its items. Confirm strips the items and pastes. Cancel drops the held tiles.
+
+Returns: 1 when pasted, 2 when cancelled, 0 while waiting.
 
 ### mapmakerTick
 
@@ -232,7 +279,7 @@ No docblock yet.
 void mapmakerTick(void);
 ```
 
-No docblock yet.
+Runs one frame of the mapmaker. Reads the pad, drives the view, lasso, tile placement, item editing, copy and paste, undo, saving, the dialogs and the help text.
 
 ### mmWriteChunk
 
@@ -240,7 +287,16 @@ No docblock yet.
 int mmWriteChunk(u8 *base, int off, int a, int b);
 ```
 
-No docblock yet.
+Writes a two word chunk header into a file buffer.
+
+Parameters:
+
+- `base`: Start of the buffer.
+- `off`: Byte offset to write at.
+- `a`: First word, the chunk tag.
+- `b`: Second word, the chunk size.
+
+Returns: Offset after the header.
 
 ### mmMakeSeals
 
@@ -248,7 +304,15 @@ No docblock yet.
 int mmMakeSeals(MmObj *o);
 ```
 
-No docblock yet.
+Builds the mask of tile doors that need a seal. A door is sealed when no tile with a matching plug sits on the other side.
+
+Parameters:
+
+- `o`: Tile object.
+
+Returns: Bit mask with one bit per door.
+
+Note: Quirk: register pins fix the allocation, and it leaves the edit level changed.
 
 ### mmCheckGameModes
 
@@ -256,7 +320,13 @@ No docblock yet.
 int mmCheckGameModes(int flags);
 ```
 
-No docblock yet.
+Works out which game modes the map supports from its starts and special items. Shows a message for any mode named in flags that is missing.
+
+Parameters:
+
+- `flags`: Bits for the modes to warn about.
+
+Returns: Bit mask of the supported modes.
 
 ### mmCalcFileSize
 
@@ -264,7 +334,9 @@ No docblock yet.
 int mmCalcFileSize(void);
 ```
 
-No docblock yet.
+Computes the size in bytes of the saved map file.
+
+Returns: Size of the header, tiles and items.
 
 ### mmSaveMapFile
 
@@ -272,7 +344,14 @@ No docblock yet.
 int mmSaveMapFile(void *buf, int flag);
 ```
 
-No docblock yet.
+Writes the map into a buffer as header, tile and end chunks. Item positions are rotated by the tile direction.
+
+Parameters:
+
+- `buf`: Output buffer.
+- `flag`: Nonzero for an undo backup, which keeps the held objects and the unsaved flag.
+
+Returns: Number of bytes written, or 0 for an empty map.
 
 ### mmLoadMapFile
 
@@ -280,7 +359,14 @@ No docblock yet.
 int mmLoadMapFile(void *buf, int flag);
 ```
 
-No docblock yet.
+Clears the map and loads one from a buffer. Rebuilds tiles with their light and items, and picks the lowest level to edit.
+
+Parameters:
+
+- `buf`: Map file image.
+- `flag`: Nonzero for an undo restore, which keeps the edit level.
+
+Returns: 1 on success, 0 if the header is not valid.
 
 ### mmBackupMap
 
@@ -288,7 +374,9 @@ No docblock yet.
 int mmBackupMap(void);
 ```
 
-No docblock yet.
+Saves the map into the undo buffer.
+
+Returns: 0 if the map does not fit, otherwise 1.
 
 ### mmUndoMap
 
@@ -296,7 +384,7 @@ No docblock yet.
 void mmUndoMap(void);
 ```
 
-No docblock yet.
+Restores the map from the undo buffer.
 
 ### mapmakerMake
 
@@ -304,7 +392,7 @@ No docblock yet.
 void mapmakerMake(void);
 ```
 
-No docblock yet.
+Allocates and clears the undo buffer and sets up the dialogs.
 
 ### mapmakerPreload
 
@@ -312,7 +400,7 @@ No docblock yet.
 void mapmakerPreload(void);
 ```
 
-No docblock yet.
+Queues the files the mapmaker needs.
 
 ### mapmakerReset
 
@@ -320,7 +408,7 @@ No docblock yet.
 void mapmakerReset(void);
 ```
 
-No docblock yet.
+Starts the mapmaker. Sets up the menu colours and loads the tiles, then restores a map from the undo buffer if one is there.
 
 ### mapmakerEnd
 
@@ -328,7 +416,7 @@ No docblock yet.
 void mapmakerEnd(void);
 ```
 
-No docblock yet.
+Ends the mapmaker. Does nothing.
 
 ---
 

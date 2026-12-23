@@ -112,7 +112,9 @@ No docblock yet.
 int propControlPanelActivated(void);
 ```
 
-No docblock yet.
+Returns whether a control panel has been activated.
+
+Returns: Nonzero once activated.
 
 ### propRestartWallMem
 
@@ -120,7 +122,7 @@ No docblock yet.
 void propRestartWallMem(void);
 ```
 
-No docblock yet.
+Marks every wall memory block as empty without freeing it.
 
 ### propResetWallMem
 
@@ -128,7 +130,7 @@ No docblock yet.
 void propResetWallMem(void);
 ```
 
-No docblock yet.
+Clears the wall memory chain and then empties it.
 
 ### propAllocWallMem
 
@@ -136,7 +138,13 @@ No docblock yet.
 void *propAllocWallMem(int size);
 ```
 
-No docblock yet.
+Allocates wall memory from the 4096 byte blocks.
+
+Parameters:
+
+- `size`: Bytes needed.
+
+Returns: Pointer to the memory, or 0 when size exceeds a block.
 
 ### propGetOriginalWalls
 
@@ -144,7 +152,13 @@ No docblock yet.
 void propGetOriginalWalls(int propNum, PropWall ***walls, int **parts);
 ```
 
-No docblock yet.
+Returns the original wall list and part counts for a prop type.
+
+Parameters:
+
+- `propNum`: Prop type.
+- `walls`: Receives the wall list.
+- `parts`: Receives the wall part counts.
 
 ### propGetOriginalFloors
 
@@ -152,7 +166,13 @@ No docblock yet.
 void propGetOriginalFloors(int propNum, PropFloor ***floors, int **parts);
 ```
 
-No docblock yet.
+Returns the original floor list and part counts for a prop type.
+
+Parameters:
+
+- `propNum`: Prop type.
+- `floors`: Receives the floor list.
+- `parts`: Receives the floor part counts.
 
 ### propDump
 
@@ -160,7 +180,14 @@ No docblock yet.
 void propDump(const Prop *props, int count);
 ```
 
-No docblock yet.
+Debug scan over an array of props. Only classifies each prop type.
+
+Parameters:
+
+- `props`: First prop.
+- `count`: Number of props.
+
+Note: Quirk: an asm barrier keeps the type check as in the original.
 
 ### propRestart
 
@@ -168,7 +195,7 @@ No docblock yet.
 void propRestart(void);
 ```
 
-No docblock yet.
+Clears the prop counters and collision lists for a level restart.
 
 ### propReset
 
@@ -176,7 +203,9 @@ No docblock yet.
 void propReset(void);
 ```
 
-No docblock yet.
+Allocates the level prop tables and initializes wall and floor data when a level loads.
+
+Note: Quirk: pins registers to match the original.
 
 ### propEnd
 
@@ -184,7 +213,7 @@ No docblock yet.
 void propEnd(void);
 ```
 
-No docblock yet.
+Releases the level prop tables unless the level is restarting.
 
 ### propGetName
 
@@ -192,7 +221,13 @@ No docblock yet.
 char *propGetName(int type);
 ```
 
-No docblock yet.
+Returns the name of a prop type.
+
+Parameters:
+
+- `type`: Prop type.
+
+Returns: Name string.
 
 ### propSetOb
 
@@ -200,7 +235,12 @@ No docblock yet.
 void propSetOb(int type, void *ob);
 ```
 
-No docblock yet.
+Sets the object used by a prop type.
+
+Parameters:
+
+- `type`: Prop type.
+- `ob`: Object pointer.
 
 ### propSetHandler
 
@@ -208,7 +248,14 @@ No docblock yet.
 void propSetHandler(Prop *p, int idx, void *fn, void *data);
 ```
 
-No docblock yet.
+Sets a handler slot on a prop.
+
+Parameters:
+
+- `p`: Prop.
+- `idx`: Handler slot.
+- `fn`: Handler function.
+- `data`: Handler data.
 
 ### getPropType
 
@@ -216,7 +263,13 @@ No docblock yet.
 int getPropType(int type);
 ```
 
-No docblock yet.
+Returns the kind of a prop type from the table.
+
+Parameters:
+
+- `type`: Prop type.
+
+Returns: Kind value.
 
 ### propAddPreLoad
 
@@ -224,7 +277,11 @@ No docblock yet.
 void propAddPreLoad(int type);
 ```
 
-No docblock yet.
+Queues the object of a prop type for preloading.
+
+Parameters:
+
+- `type`: Prop type.
 
 ### propGetAimProp
 
@@ -232,7 +289,9 @@ No docblock yet.
 Prop *propGetAimProp(void);
 ```
 
-No docblock yet.
+Finds the prop the player is aiming at using a small box test around each prop.
+
+Returns: The aimed prop, or 0.
 
 ### propCalculateWalls
 
@@ -240,7 +299,14 @@ No docblock yet.
 void propCalculateWalls(Prop *p, int animated);
 ```
 
-No docblock yet.
+Builds the world space walls of a prop from its original walls.
+
+Parameters:
+
+- `p`: Prop.
+- `animated`: Nonzero when the prop moves.
+
+Note: Quirk: uses pinned registers.
 
 ### propCalculateFloors
 
@@ -248,7 +314,14 @@ No docblock yet.
 void propCalculateFloors(Prop *p, int animated);
 ```
 
-No docblock yet.
+Builds the world space floors of a prop from its original floors.
+
+Parameters:
+
+- `p`: Prop.
+- `animated`: Nonzero when the prop moves.
+
+Note: Quirk: line number sensitive, so keep this file's line numbers.
 
 ### propCalculateWallsFloorsOriginal
 
@@ -256,7 +329,12 @@ No docblock yet.
 void propCalculateWallsFloorsOriginal(int type, int id);
 ```
 
-No docblock yet.
+Computes the original wall and floor data and bounds of a prop model.
+
+Parameters:
+
+- `type`: Prop type.
+- `id`: Prop id.
 
 ### propCalculateCentrePos
 
@@ -264,7 +342,11 @@ No docblock yet.
 void propCalculateCentrePos(Prop *p);
 ```
 
-No docblock yet.
+Computes the centre position of a prop from its model part bounds.
+
+Parameters:
+
+- `p`: Prop.
 
 ### propAllocateWallsFloors
 
@@ -272,7 +354,11 @@ No docblock yet.
 void propAllocateWallsFloors(Prop *p);
 ```
 
-No docblock yet.
+Allocates the wall and floor lists of a prop from its original bounds.
+
+Parameters:
+
+- `p`: Prop.
 
 ### propNeedsWallsFloorsCalculating
 
@@ -280,7 +366,13 @@ No docblock yet.
 int propNeedsWallsFloorsCalculating(int type);
 ```
 
-No docblock yet.
+Tells whether a prop type needs walls or floors calculated.
+
+Parameters:
+
+- `type`: Prop type.
+
+Returns: Nonzero if flags 6 are set.
 
 ### propNeedsBoundsCalculating
 
@@ -288,7 +380,13 @@ No docblock yet.
 int propNeedsBoundsCalculating(int type);
 ```
 
-No docblock yet.
+Tells whether a prop type needs bounds calculated.
+
+Parameters:
+
+- `type`: Prop type.
+
+Returns: Nonzero if flag 1 is set.
 
 ### propDoCollisionsCanNotPush
 
@@ -296,7 +394,13 @@ No docblock yet.
 int propDoCollisionsCanNotPush(int type);
 ```
 
-No docblock yet.
+Tells whether a prop type does collisions but cannot push.
+
+Parameters:
+
+- `type`: Prop type.
+
+Returns: Nonzero if flag 0x10 is set.
 
 ### propDoCollisionsCanPush
 
@@ -304,7 +408,13 @@ No docblock yet.
 int propDoCollisionsCanPush(int type);
 ```
 
-No docblock yet.
+Tells whether a prop type does collisions and can push.
+
+Parameters:
+
+- `type`: Prop type.
+
+Returns: Nonzero if flag 8 is set.
 
 ### propPutPropInCollisionList
 
@@ -312,7 +422,11 @@ No docblock yet.
 void propPutPropInCollisionList(Prop *p);
 ```
 
-No docblock yet.
+Adds a prop to the matching collision list, reusing a deleted slot when one exists.
+
+Parameters:
+
+- `p`: Prop.
 
 ### getfreehead
 
@@ -320,7 +434,9 @@ No docblock yet.
 PropHead *getfreehead(void);
 ```
 
-No docblock yet.
+Takes a free head slot from the head pool.
+
+Returns: The head, or 0 if all 15 are used.
 
 ### freehead
 
@@ -328,7 +444,11 @@ No docblock yet.
 void freehead(PropHead *head);
 ```
 
-No docblock yet.
+Returns a head to the pool.
+
+Parameters:
+
+- `head`: Head to free.
 
 ### propNew
 
@@ -336,7 +456,19 @@ No docblock yet.
 Prop *propNew(int propId, float xArg, float yArg, float zArg, float yaw);
 ```
 
-No docblock yet.
+Creates a prop of a type at a position, reusing a deleted slot when possible.
+
+Parameters:
+
+- `propId`: Prop type.
+- `xArg`: X position.
+- `yArg`: Y position.
+- `zArg`: Z position.
+- `yaw`: Yaw angle.
+
+Returns: The new prop.
+
+Note: Quirk: pins registers.
 
 ### initDamagedProps
 
@@ -344,7 +476,11 @@ No docblock yet.
 void initDamagedProps(Prop *p);
 ```
 
-No docblock yet.
+Sets up damage handlers and gun links for a prop based on its object flags.
+
+Parameters:
+
+- `p`: Prop.
 
 ### getPropViewportDrawFlags
 
@@ -352,7 +488,9 @@ No docblock yet.
 int getPropViewportDrawFlags(void);
 ```
 
-No docblock yet.
+Builds the viewport draw mask for the current player count.
+
+Returns: Mask with one bit per player.
 
 ### WritePropKeyFile
 
@@ -360,7 +498,7 @@ No docblock yet.
 void WritePropKeyFile(void);
 ```
 
-No docblock yet.
+Writes the prop key file for the editor into a large buffer, keeping a backup copy.
 
 ### propEditSave
 
@@ -368,7 +506,7 @@ No docblock yet.
 void propEditSave(void);
 ```
 
-No docblock yet.
+Saves the edited props of the current level to a file named from the level number.
 
 ### propGetNewExtref
 
@@ -376,7 +514,9 @@ No docblock yet.
 int propGetNewExtref(void);
 ```
 
-No docblock yet.
+Finds an unused external reference id.
+
+Returns: One more than the highest used id, starting above 1000.
 
 ### propDelete
 
@@ -384,7 +524,13 @@ No docblock yet.
 void propDelete(Prop *p);
 ```
 
-No docblock yet.
+Deletes a prop, frees its object and head, and removes it from collision lists.
+
+Parameters:
+
+- `p`: Prop.
+
+Note: Quirk: pins registers to keep store order.
 
 ### propRemovePropFromCollisionList
 
@@ -392,7 +538,11 @@ No docblock yet.
 void propRemovePropFromCollisionList(Prop *p);
 ```
 
-No docblock yet.
+Removes a prop from the push collision list and counts the freed slot.
+
+Parameters:
+
+- `p`: Prop.
 
 ### remoteGetPivoteOffset
 
@@ -400,7 +550,13 @@ No docblock yet.
 int remoteGetPivoteOffset(Prop *p);
 ```
 
-No docblock yet.
+Returns the pivot offset of a remote prop part.
+
+Parameters:
+
+- `p`: Remote prop.
+
+Returns: Pointer to the offset, passed as an int.
 
 ### remoteGetPivotePos
 
@@ -408,7 +564,12 @@ No docblock yet.
 void remoteGetPivotePos(Prop *p, float *result);
 ```
 
-No docblock yet.
+Computes the world position of a remote pivot.
+
+Parameters:
+
+- `p`: Remote prop.
+- `result`: Receives the position.
 
 ### remotePropNew
 
@@ -416,7 +577,24 @@ No docblock yet.
 Prop *remotePropNew(int id, float *positionArg, float yaw, float *originArg, int flagsArg, float range, float yawMinArg, float yawMax, float angle, float velocity, int ownerArg, int teamArg);
 ```
 
-No docblock yet.
+Creates a remote controlled prop such as a turret with its limits and owner.
+
+Parameters:
+
+- `id`: Prop type.
+- `positionArg`: Position.
+- `yaw`: Yaw angle.
+- `originArg`: Origin.
+- `flagsArg`: Flags.
+- `range`: Range.
+- `yawMinArg`: Minimum yaw.
+- `yawMax`: Maximum yaw.
+- `angle`: Angle.
+- `velocity`: Velocity.
+- `ownerArg`: Owner.
+- `teamArg`: Team.
+
+Returns: The new prop.
 
 ### doorNewInVolume
 
@@ -424,7 +602,15 @@ No docblock yet.
 Prop *doorNewInVolume(int id, int volumeId, int direction);
 ```
 
-No docblock yet.
+Creates a door placed and rotated from a level volume.
+
+Parameters:
+
+- `id`: Prop type.
+- `volumeId`: Volume id.
+- `direction`: Door direction.
+
+Returns: The door prop.
 
 ### doorActivate
 
@@ -432,7 +618,11 @@ No docblock yet.
 void doorActivate(Prop *p);
 ```
 
-No docblock yet.
+Handler that flags a door as activated.
+
+Parameters:
+
+- `p`: Door prop.
 
 ### doorNew
 
@@ -440,7 +630,17 @@ No docblock yet.
 Prop *doorNew(int id, float x, float y, float z, int index);
 ```
 
-No docblock yet.
+Creates a door prop and sets its travel, origin and handler.
+
+Parameters:
+
+- `id`: Prop type.
+- `x`: X position.
+- `y`: Y position.
+- `z`: Z position.
+- `index`: Door direction.
+
+Returns: The door prop.
 
 ### gunNew
 
@@ -448,7 +648,17 @@ No docblock yet.
 Prop *gunNew(int id, float x, float y, float z, float yaw);
 ```
 
-No docblock yet.
+Creates a gun prop.
+
+Parameters:
+
+- `id`: Prop type.
+- `x`: X position.
+- `y`: Y position.
+- `z`: Z position.
+- `yaw`: Yaw angle.
+
+Returns: The new prop.
 
 ### propCalcRooms
 
@@ -456,7 +666,11 @@ No docblock yet.
 void propCalcRooms(Prop *p);
 ```
 
-No docblock yet.
+Finds the rooms a prop touches from its bounds.
+
+Parameters:
+
+- `p`: Prop.
 
 ### propSetRoom
 
@@ -464,7 +678,11 @@ No docblock yet.
 void propSetRoom(Prop *p);
 ```
 
-No docblock yet.
+Chooses the main room of a prop from its touched rooms.
+
+Parameters:
+
+- `p`: Prop.
 
 ### propUpdate
 
@@ -472,7 +690,13 @@ No docblock yet.
 void propUpdate(Prop *p);
 ```
 
-No docblock yet.
+Rebuilds the position and rotation of a prop and its walls and floors.
+
+Parameters:
+
+- `p`: Prop.
+
+Note: Quirk: pins float registers.
 
 ### propUpdateRooms
 
@@ -480,7 +704,7 @@ No docblock yet.
 void propUpdateRooms(void);
 ```
 
-No docblock yet.
+Updates the room of every prop that is not attached.
 
 ### propChrCanPickupBag
 
@@ -488,7 +712,14 @@ No docblock yet.
 int propChrCanPickupBag(BagChr *chr, BagProp *bag);
 ```
 
-No docblock yet.
+Tells whether a character can pick up a bag.
+
+Parameters:
+
+- `chr`: Character.
+- `bag`: Bag prop.
+
+Returns: 1 if allowed, else 0.
 
 ### lobsterPropTick
 
@@ -496,7 +727,11 @@ No docblock yet.
 void lobsterPropTick(Prop *p);
 ```
 
-No docblock yet.
+Animates a lobster prop claw and parts each frame.
+
+Parameters:
+
+- `p`: Lobster prop.
 
 ### pickupPropTick
 
@@ -504,7 +739,11 @@ No docblock yet.
 void pickupPropTick(Prop *p);
 ```
 
-No docblock yet.
+Runs one frame of a pickup prop, including fade out and respawn.
+
+Parameters:
+
+- `p`: Pickup prop.
 
 ### propDropBagOnDrop
 
@@ -512,7 +751,13 @@ No docblock yet.
 void propDropBagOnDrop(void *character, void *pad, Prop *p);
 ```
 
-No docblock yet.
+Drops a bag at a drop pad and handles securing it.
+
+Parameters:
+
+- `character`: Character dropping the bag.
+- `pad`: Drop pad prop.
+- `p`: Bag prop.
 
 ### bagSecuredMessage
 
@@ -520,7 +765,11 @@ No docblock yet.
 void bagSecuredMessage(BagChr *character);
 ```
 
-No docblock yet.
+Shows the bag secured message to the team.
+
+Parameters:
+
+- `character`: Character who secured the bag.
 
 ### headPropNew
 
@@ -528,7 +777,14 @@ No docblock yet.
 Prop *headPropNew(Prop *source, float *velocity);
 ```
 
-No docblock yet.
+Creates a flying head prop from a source prop.
+
+Parameters:
+
+- `source`: Source prop.
+- `velocity`: Starting velocity.
+
+Returns: The head prop.
 
 ### headPropTick
 
@@ -536,7 +792,11 @@ No docblock yet.
 void headPropTick(Prop *p);
 ```
 
-No docblock yet.
+Moves a head prop each frame with bounce and collision.
+
+Parameters:
+
+- `p`: Head prop.
 
 ### doorPropTick
 
@@ -544,7 +804,11 @@ No docblock yet.
 void doorPropTick(Prop *p);
 ```
 
-No docblock yet.
+Runs one frame of a door, moving it between open and closed.
+
+Parameters:
+
+- `p`: Door prop.
 
 ### doorLock
 
@@ -552,7 +816,11 @@ No docblock yet.
 void doorLock(int idx);
 ```
 
-No docblock yet.
+Locks a door.
+
+Parameters:
+
+- `idx`: Door index.
 
 ### doorUnlock
 
@@ -560,7 +828,11 @@ No docblock yet.
 void doorUnlock(int idx);
 ```
 
-No docblock yet.
+Unlocks a door.
+
+Parameters:
+
+- `idx`: Door index.
 
 ### doorOpen
 
@@ -568,7 +840,11 @@ No docblock yet.
 void doorOpen(int idx);
 ```
 
-No docblock yet.
+Opens a door.
+
+Parameters:
+
+- `idx`: Door index.
 
 ### doorClose
 
@@ -576,7 +852,11 @@ No docblock yet.
 void doorClose(int idx);
 ```
 
-No docblock yet.
+Closes a door.
+
+Parameters:
+
+- `idx`: Door index.
 
 ### remoteGetStandPos
 
@@ -584,7 +864,13 @@ No docblock yet.
 void remoteGetStandPos(Prop *p, float yaw, float *position);
 ```
 
-No docblock yet.
+Computes where a player stands to use a remote prop.
+
+Parameters:
+
+- `p`: Remote prop.
+- `yaw`: Yaw angle.
+- `position`: Receives the position.
 
 ### remoteGetStandAngle
 
@@ -592,7 +878,14 @@ No docblock yet.
 float remoteGetStandAngle(Prop *p, const float *position);
 ```
 
-No docblock yet.
+Computes the angle toward a remote prop from a position.
+
+Parameters:
+
+- `p`: Remote prop.
+- `position`: Position.
+
+Returns: The angle.
 
 ### remotePropTick
 
@@ -600,7 +893,11 @@ No docblock yet.
 void remotePropTick(Prop *p);
 ```
 
-No docblock yet.
+Runs one frame of a remote controlled prop.
+
+Parameters:
+
+- `p`: Remote prop.
 
 ### chrPropTick
 
@@ -608,7 +905,13 @@ No docblock yet.
 void chrPropTick(Prop *p);
 ```
 
-No docblock yet.
+Runs one frame of a character prop.
+
+Parameters:
+
+- `p`: Character prop.
+
+Note: Quirk: reads fields through fixed byte offsets.
 
 ### chrPropTickAfter
 
@@ -616,7 +919,11 @@ No docblock yet.
 void chrPropTickAfter(Prop *p);
 ```
 
-No docblock yet.
+Runs the character prop work that follows the main tick, such as gun placement.
+
+Parameters:
+
+- `p`: Character prop.
 
 ### corpsePropTick
 
@@ -624,7 +931,11 @@ No docblock yet.
 void corpsePropTick(Prop *p);
 ```
 
-No docblock yet.
+Updates corpse flags each frame.
+
+Parameters:
+
+- `p`: Corpse prop.
 
 ### gunPropTick
 
@@ -632,7 +943,7 @@ No docblock yet.
 void gunPropTick(void);
 ```
 
-No docblock yet.
+Tick for gun props. Does nothing.
 
 ### droppingPickupPropTick
 
@@ -640,7 +951,11 @@ No docblock yet.
 void droppingPickupPropTick(Prop *p);
 ```
 
-No docblock yet.
+Runs one frame of a pickup that is being dropped.
+
+Parameters:
+
+- `p`: Pickup prop.
 
 ### propDrop
 
@@ -648,7 +963,13 @@ No docblock yet.
 void propDrop(Prop *p, PdChr *chrArg, int *thrown);
 ```
 
-No docblock yet.
+Drops a prop from a character and places it.
+
+Parameters:
+
+- `p`: Prop.
+- `chrArg`: Character.
+- `thrown`: Receives whether it was thrown.
 
 ### propUnattach
 
@@ -656,7 +977,11 @@ No docblock yet.
 void propUnattach(Prop *p);
 ```
 
-No docblock yet.
+Detaches a prop from its owner and resets its matrices.
+
+Parameters:
+
+- `p`: Prop.
 
 ### propTickBefore
 
@@ -664,7 +989,7 @@ No docblock yet.
 void propTickBefore(void);
 ```
 
-No docblock yet.
+Runs the pre tick for every prop each frame.
 
 ### propUpdateObjectLighting
 
@@ -672,7 +997,12 @@ No docblock yet.
 static __inline__ void propUpdateObjectLighting(Prop *p, int attached);
 ```
 
-No docblock yet.
+Updates the object lighting of a prop.
+
+Parameters:
+
+- `p`: Prop.
+- `attached`: Nonzero if attached.
 
 ### propTickAfter
 
@@ -680,7 +1010,9 @@ No docblock yet.
 void propTickAfter(void);
 ```
 
-No docblock yet.
+Runs the post tick for every prop each frame.
+
+Note: Quirk: pins registers.
 
 ### propTickPlayer
 
@@ -688,7 +1020,7 @@ No docblock yet.
 void propTickPlayer(void);
 ```
 
-No docblock yet.
+Handles player use of props, such as pressing the action button near a prop.
 
 ### propGfxRoomPreproc
 
@@ -696,7 +1028,7 @@ No docblock yet.
 void propGfxRoomPreproc(void);
 ```
 
-No docblock yet.
+Builds the per room prop lists before drawing.
 
 ### propGfxRoom
 
@@ -704,7 +1036,12 @@ No docblock yet.
 void propGfxRoom(int room, int renderPass);
 ```
 
-No docblock yet.
+Draws the props of a room.
+
+Parameters:
+
+- `room`: Room index.
+- `renderPass`: Render pass.
 
 ### propAttachUpdate
 
@@ -712,7 +1049,11 @@ No docblock yet.
 void propAttachUpdate(Prop *p);
 ```
 
-No docblock yet.
+Updates the matrices of an attached prop from its owner.
+
+Parameters:
+
+- `p`: Prop.
 
 ### propSetAttached
 
@@ -720,7 +1061,14 @@ No docblock yet.
 void propSetAttached(Prop *p, Prop *parent, int param2, int param3);
 ```
 
-No docblock yet.
+Attaches a prop to a parent.
+
+Parameters:
+
+- `p`: Prop.
+- `parent`: Parent prop.
+- `param2`: Attach value.
+- `param3`: Attach value.
 
 ### propSetMtxRoll
 
@@ -728,7 +1076,15 @@ No docblock yet.
 void propSetMtxRoll(Prop *p, PropOb *ob, const float pos[3], float roll, float yaw);
 ```
 
-No docblock yet.
+Sets the roll and position used for a prop matrix.
+
+Parameters:
+
+- `p`: Prop.
+- `ob`: Object.
+- `pos`: Position.
+- `roll`: Roll.
+- `yaw`: Yaw.
 
 ### propGetNext
 
@@ -736,7 +1092,14 @@ No docblock yet.
 Prop *propGetNext(Prop *p, int type);
 ```
 
-No docblock yet.
+Finds the next prop of a type after a given prop, wrapping the list.
+
+Parameters:
+
+- `p`: Start prop or 0.
+- `type`: Prop type.
+
+Returns: The next prop, or 0.
 
 ### propGetNum
 
@@ -744,7 +1107,13 @@ No docblock yet.
 Prop *propGetNum(int id);
 ```
 
-No docblock yet.
+Finds a prop by id.
+
+Parameters:
+
+- `id`: Prop id.
+
+Returns: The prop, or 0.
 
 ### propLineTestRoom
 
@@ -752,7 +1121,20 @@ No docblock yet.
 Prop *propLineTestRoom(int room, float *start, float *dir, int mode, float *outPos, float *outNormal, int mask, int flags);
 ```
 
-No docblock yet.
+Tests a line against the props in a room.
+
+Parameters:
+
+- `room`: Room.
+- `start`: Start.
+- `dir`: Direction.
+- `mode`: Mode.
+- `outPos`: Hit position.
+- `outNormal`: Hit normal.
+- `mask`: Mask.
+- `flags`: Flags.
+
+Returns: The prop hit, or 0.
 
 ### MoveTestPropWalls
 
@@ -760,7 +1142,21 @@ No docblock yet.
 float MoveTestPropWalls(int param0, Prop *p, float *box, float *pos, float radius, float height, float *dir, float *normal, float *out);
 ```
 
-No docblock yet.
+Tests a moving circle against prop walls.
+
+Parameters:
+
+- `param0`: Test mode.
+- `p`: Prop.
+- `box`: Bounds.
+- `pos`: Position.
+- `radius`: Radius.
+- `height`: Height.
+- `dir`: Direction.
+- `normal`: Hit normal.
+- `out`: Output.
+
+Returns: Fraction of the move allowed.
 
 ### propMoveTestRoom
 
@@ -768,7 +1164,24 @@ No docblock yet.
 int propMoveTestRoom(int chrnum, int room, float *box, float *pos, float radius, float height, float *dir, float *outFrac, float *outNormal, float *outRadius, float *outRadiusNormal, int canPush);
 ```
 
-No docblock yet.
+Tests a character move against the props in a room.
+
+Parameters:
+
+- `chrnum`: Character number.
+- `room`: Room.
+- `box`: Bounds.
+- `pos`: Position.
+- `radius`: Radius.
+- `height`: Height.
+- `dir`: Move.
+- `outFrac`: Fraction allowed.
+- `outNormal`: Hit normal.
+- `outRadius`: Hit radius.
+- `outRadiusNormal`: Radius normal.
+- `canPush`: Nonzero if pushing is allowed.
+
+Returns: Id of the prop hit, or -1.
 
 ### propFindFloorHeightRoom
 
@@ -776,7 +1189,16 @@ No docblock yet.
 float propFindFloorHeightRoom(int room, float *position, int *flags, void **floorProp);
 ```
 
-No docblock yet.
+Finds the highest prop floor under a position in a room.
+
+Parameters:
+
+- `room`: Room.
+- `position`: Position.
+- `flags`: Receives floor flags.
+- `floorProp`: Receives the floor prop.
+
+Returns: Floor height.
 
 ### propSwipeTest
 
@@ -784,7 +1206,18 @@ No docblock yet.
 int propSwipeTest(Prop *p, float *pos, float *a, float *b, float *hitPos, float *hitNormal);
 ```
 
-No docblock yet.
+Tests a swipe segment against a prop.
+
+Parameters:
+
+- `p`: Prop.
+- `pos`: Position.
+- `a`: Swipe start.
+- `b`: Swipe end.
+- `hitPos`: Receives the hit position.
+- `hitNormal`: Receives the hit normal.
+
+Returns: Nonzero on a hit.
 
 ### propDamage
 
@@ -792,7 +1225,19 @@ No docblock yet.
 void propDamage(Prop *p, float damage, Prop *source, const float *pos, int type, int hitType, const float *hitDir, int extra, int flags);
 ```
 
-No docblock yet.
+Applies damage to a prop and calls its damage handler.
+
+Parameters:
+
+- `p`: Prop.
+- `damage`: Damage.
+- `source`: Source prop.
+- `pos`: Hit position.
+- `type`: Damage type.
+- `hitType`: Hit type.
+- `hitDir`: Hit direction.
+- `extra`: Extra value.
+- `flags`: Flags.
 
 ---
 

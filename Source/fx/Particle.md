@@ -80,7 +80,9 @@ No docblock yet.
 float particleGetScale(void);
 ```
 
-No docblock yet.
+Gets the global particle scale.
+
+Returns: The scale.
 
 ### particleGetNum
 
@@ -88,7 +90,13 @@ No docblock yet.
 int particleGetNum(int n);
 ```
 
-No docblock yet.
+Gets how many particles to use for a base count.
+
+Parameters:
+
+- `n`: Base count.
+
+Returns: The adjusted count.
 
 ### particlePreload
 
@@ -96,7 +104,7 @@ No docblock yet.
 void particlePreload(void);
 ```
 
-No docblock yet.
+Preloads the textures used by particles.
 
 ### particleRestart
 
@@ -104,7 +112,7 @@ No docblock yet.
 void particleRestart(void);
 ```
 
-No docblock yet.
+Restarts the particle system and clears every list and group.
 
 ### particleReset
 
@@ -112,7 +120,7 @@ No docblock yet.
 void particleReset(void);
 ```
 
-No docblock yet.
+Resets the particle system for a new level.
 
 ### particleEnd
 
@@ -120,7 +128,7 @@ No docblock yet.
 void particleEnd(void);
 ```
 
-No docblock yet.
+Ends the particle system.
 
 ### particleprintlist
 
@@ -128,7 +136,11 @@ No docblock yet.
 void particleprintlist(ParticleList *p);
 ```
 
-No docblock yet.
+Prints one particle list for debugging.
+
+Parameters:
+
+- `p`: List to print.
 
 ### particleprintsizes
 
@@ -136,7 +148,7 @@ No docblock yet.
 void particleprintsizes(void);
 ```
 
-No docblock yet.
+Prints the sizes of the particle pools for debugging.
 
 ### particleFree
 
@@ -144,7 +156,11 @@ No docblock yet.
 void particleFree(ParticleList *pl);
 ```
 
-No docblock yet.
+Frees a particle list and returns its slot to the pool.
+
+Parameters:
+
+- `pl`: List to free.
 
 ### getlastinusedlist
 
@@ -152,7 +168,13 @@ No docblock yet.
 ParticleList *getlastinusedlist(int idx);
 ```
 
-No docblock yet.
+Finds the last list in use at or after an index.
+
+Parameters:
+
+- `idx`: Index to start from.
+
+Returns: The list found.
 
 ### particledebug
 
@@ -160,7 +182,7 @@ No docblock yet.
 void particledebug(void);
 ```
 
-No docblock yet.
+Prints particle usage for debugging.
 
 ### getgroup
 
@@ -168,7 +190,13 @@ No docblock yet.
 void *getgroup(int type);
 ```
 
-No docblock yet.
+Allocates a particle group of a type.
+
+Parameters:
+
+- `type`: Group type.
+
+Returns: The new group, or null when none is free.
 
 ### particleSetViewmask
 
@@ -176,7 +204,12 @@ No docblock yet.
 void particleSetViewmask(int *p, int m);
 ```
 
-No docblock yet.
+Sets the view mask of a group.
+
+Parameters:
+
+- `p`: Group view mask to write.
+- `m`: New view mask.
 
 ### particleUpdateRate
 
@@ -184,7 +217,12 @@ No docblock yet.
 void particleUpdateRate(ParticleList *p, float rate);
 ```
 
-No docblock yet.
+Changes the emit rate of a group.
+
+Parameters:
+
+- `p`: List to change.
+- `rate`: New rate.
 
 ### particleUpdatePos
 
@@ -192,7 +230,12 @@ No docblock yet.
 void particleUpdatePos(ParticleList *p, float *pos);
 ```
 
-No docblock yet.
+Moves a group to a new position.
+
+Parameters:
+
+- `p`: List to move.
+- `pos`: New position.
 
 ### particleUpdateGroundHeight
 
@@ -200,7 +243,12 @@ No docblock yet.
 void particleUpdateGroundHeight(float *p, float h);
 ```
 
-No docblock yet.
+Updates the ground height stored for a group.
+
+Parameters:
+
+- `p`: Group position data.
+- `h`: New ground height.
 
 ### particleNewSparks
 
@@ -208,7 +256,15 @@ No docblock yet.
 PGroup *particleNewSparks(int owner, float *pos, float *dir);
 ```
 
-No docblock yet.
+Creates a spark group.
+
+Parameters:
+
+- `owner`: Owner of the effect.
+- `pos`: Spawn position.
+- `dir`: Spray direction.
+
+Returns: The new group.
 
 ### particleNewGunSparks
 
@@ -216,7 +272,15 @@ No docblock yet.
 PGroup *particleNewGunSparks(int owner, float *pos, float *dir);
 ```
 
-No docblock yet.
+Creates a gun spark group.
+
+Parameters:
+
+- `owner`: Owner of the effect.
+- `pos`: Spawn position.
+- `dir`: Spray direction.
+
+Returns: The new group.
 
 ### particleNewSpriteSparks
 
@@ -224,7 +288,16 @@ No docblock yet.
 PGroup *particleNewSpriteSparks(int owner, int type, float *pos, float *dir);
 ```
 
-No docblock yet.
+Creates a sprite spark group.
+
+Parameters:
+
+- `owner`: Owner of the effect.
+- `type`: Spark type.
+- `pos`: Spawn position.
+- `dir`: Spray direction.
+
+Returns: The new group.
 
 ### particleNewExplosion
 
@@ -232,7 +305,20 @@ No docblock yet.
 ExplosionGroup *particleNewExplosion(int owner, int kind, float *pos, int source, float *a, float *b, int arg, int *target);
 ```
 
-No docblock yet.
+Creates an explosion group.
+
+Parameters:
+
+- `owner`: Owner of the effect.
+- `kind`: Explosion kind.
+- `pos`: Centre of the blast.
+- `source`: Source of the blast.
+- `a`: First extra vector.
+- `b`: Second extra vector.
+- `arg`: Extra argument.
+- `target`: Optional target slot.
+
+Returns: The new group.
 
 ### particleNewSmoke
 
@@ -240,7 +326,14 @@ No docblock yet.
 PGroup *particleNewSmoke(int owner, float *pos);
 ```
 
-No docblock yet.
+Creates a smoke group.
+
+Parameters:
+
+- `owner`: Owner of the effect.
+- `pos`: Spawn position.
+
+Returns: The new group.
 
 ### particleNewPulse
 
@@ -248,7 +341,17 @@ No docblock yet.
 PGroup *particleNewPulse(int owner, int in_type, float *pos, float *dir, int mask);
 ```
 
-No docblock yet.
+Creates a pulse group.
+
+Parameters:
+
+- `owner`: Owner of the effect.
+- `in_type`: Pulse type.
+- `pos`: Spawn position.
+- `dir`: Pulse direction.
+- `mask`: View mask.
+
+Returns: The new group.
 
 ### particleNewRay
 
@@ -256,7 +359,16 @@ No docblock yet.
 PGroup *particleNewRay(int a, float *pos, float *vec, int d);
 ```
 
-No docblock yet.
+Creates a ray group.
+
+Parameters:
+
+- `a`: Owner of the effect.
+- `pos`: Start position.
+- `vec`: Ray vector.
+- `d`: Extra argument.
+
+Returns: The new group.
 
 ### particleNewTracer
 
@@ -264,7 +376,16 @@ No docblock yet.
 PGroup *particleNewTracer(int a, float *pos, float *vec, int d);
 ```
 
-No docblock yet.
+Creates a tracer group.
+
+Parameters:
+
+- `a`: Owner of the effect.
+- `pos`: Start position.
+- `vec`: Tracer vector.
+- `d`: Extra argument.
+
+Returns: The new group.
 
 ### particleNewTrail
 
@@ -272,7 +393,16 @@ No docblock yet.
 PGroup *particleNewTrail(int a, int index, float *pos, int in_rate);
 ```
 
-No docblock yet.
+Creates a trail group that follows a moving point.
+
+Parameters:
+
+- `a`: Owner of the effect.
+- `index`: Trail type index.
+- `pos`: Start position.
+- `in_rate`: Emit rate.
+
+Returns: The new group.
 
 ### particleNewManual
 
@@ -280,7 +410,15 @@ No docblock yet.
 PGroup *particleNewManual(void *owner, int index, float *pos);
 ```
 
-No docblock yet.
+Creates a manual group whose particles the owner places each frame.
+
+Parameters:
+
+- `owner`: Owner of the effect.
+- `index`: Group type index.
+- `pos`: Start position.
+
+Returns: The new group.
 
 ### particleNewBurst
 
@@ -288,7 +426,17 @@ No docblock yet.
 BurstGroup *particleNewBurst(int in_owner, int in_type, float *pos, int in_flag, float floor);
 ```
 
-No docblock yet.
+Creates a burst group.
+
+Parameters:
+
+- `in_owner`: Owner of the effect.
+- `in_type`: Burst type.
+- `pos`: Spawn position.
+- `in_flag`: Behaviour flags.
+- `floor`: Floor height for bounces.
+
+Returns: The new group.
 
 ### particleNewStream
 
@@ -296,7 +444,18 @@ No docblock yet.
 PGroup *particleNewStream(int a, int in_index, float *pos, int in_flag, float height, int in_rate);
 ```
 
-No docblock yet.
+Creates a stream group such as a fountain.
+
+Parameters:
+
+- `a`: Owner of the effect.
+- `in_index`: Stream type index.
+- `pos`: Spawn position.
+- `in_flag`: Behaviour flags.
+- `height`: Stream height.
+- `in_rate`: Emit rate.
+
+Returns: The new group.
 
 ### particleNewGlass
 
@@ -304,7 +463,25 @@ No docblock yet.
 GlassGroup *particleNewGlass(int owner, int flags, int texture, int mode, float *a, float *b, float *c, float *d, float *hit, float *vec, float *colour, float *normal, float speed);
 ```
 
-No docblock yet.
+Creates a glass shard group.
+
+Parameters:
+
+- `owner`: Owner of the effect.
+- `flags`: Behaviour flags.
+- `texture`: Texture index.
+- `mode`: Shatter mode.
+- `a`: First pane corner.
+- `b`: Second pane corner.
+- `c`: Third pane corner.
+- `d`: Fourth pane corner.
+- `hit`: Hit point.
+- `vec`: Hit direction.
+- `colour`: Tint colour.
+- `normal`: Pane normal.
+- `speed`: Shard speed.
+
+Returns: The new group.
 
 ### particleTrailTick
 
@@ -312,7 +489,11 @@ No docblock yet.
 void particleTrailTick(TrailGroup *g);
 ```
 
-No docblock yet.
+Ticks a trail group and spawns or ages its particles.
+
+Parameters:
+
+- `g`: Trail group.
 
 ### particleManualTick
 
@@ -320,7 +501,11 @@ No docblock yet.
 void particleManualTick(void *group);
 ```
 
-No docblock yet.
+Ticks a manual group by ageing its particles.
+
+Parameters:
+
+- `group`: Manual group.
 
 ### particleBurstTick
 
@@ -328,7 +513,11 @@ No docblock yet.
 void particleBurstTick(BurstGroup *group);
 ```
 
-No docblock yet.
+Ticks a burst group by moving and ageing its particles.
+
+Parameters:
+
+- `group`: Burst group.
 
 ### particleStreamTick
 
@@ -336,7 +525,11 @@ No docblock yet.
 void particleStreamTick(StreamGroup *g);
 ```
 
-No docblock yet.
+Ticks a stream group and spawns new particles at its rate.
+
+Parameters:
+
+- `g`: Stream group.
 
 ### particleGlassTick
 
@@ -344,7 +537,11 @@ No docblock yet.
 void particleGlassTick(GlassGroup *g);
 ```
 
-No docblock yet.
+Ticks a glass group by moving shards under gravity.
+
+Parameters:
+
+- `g`: Glass group.
 
 ### particleTick
 
@@ -352,7 +549,7 @@ No docblock yet.
 void particleTick(void);
 ```
 
-No docblock yet.
+Ticks every particle group each frame and frees groups that finished.
 
 ### particleSparkGroupGfx
 
@@ -360,7 +557,15 @@ No docblock yet.
 void particleSparkGroupGfx(void *group, int colour, float offset, float width, float *m);
 ```
 
-No docblock yet.
+Draws a spark group as streaks.
+
+Parameters:
+
+- `group`: Spark group.
+- `colour`: Packed colour.
+- `offset`: Streak offset.
+- `width`: Streak width.
+- `m`: View matrix.
 
 ### particleGunSparkGroupGfx
 
@@ -368,7 +573,15 @@ No docblock yet.
 void particleGunSparkGroupGfx(void *group, int colour, float offset, float width, float *m);
 ```
 
-No docblock yet.
+Draws a gun spark group as streaks.
+
+Parameters:
+
+- `group`: Spark group.
+- `colour`: Packed colour.
+- `offset`: Streak offset.
+- `width`: Streak width.
+- `m`: View matrix.
 
 ### particleSpriteSparkGroupGfx
 
@@ -376,7 +589,13 @@ No docblock yet.
 void particleSpriteSparkGroupGfx(void *group, int colour, float *matrix);
 ```
 
-No docblock yet.
+Draws a sprite spark group as textured quads.
+
+Parameters:
+
+- `group`: Spark group.
+- `colour`: Packed colour.
+- `matrix`: View matrix.
 
 ### particleExplosionTick
 
@@ -384,7 +603,11 @@ No docblock yet.
 void particleExplosionTick(ParticleExp *p);
 ```
 
-No docblock yet.
+Ticks one explosion and advances its age.
+
+Parameters:
+
+- `p`: Explosion to tick.
 
 ### particleExplosionGfx
 
@@ -392,7 +615,13 @@ No docblock yet.
 void particleExplosionGfx(void *group, int colour, float *mat);
 ```
 
-No docblock yet.
+Draws an explosion group.
+
+Parameters:
+
+- `group`: Explosion group.
+- `colour`: Packed colour.
+- `mat`: View matrix.
 
 ### particleSmokeGfx
 
@@ -400,7 +629,13 @@ No docblock yet.
 void particleSmokeGfx(void *group, int colour, float *matrix);
 ```
 
-No docblock yet.
+Draws a smoke group as soft quads.
+
+Parameters:
+
+- `group`: Smoke group.
+- `colour`: Packed colour.
+- `matrix`: View matrix.
 
 ### particleTracerGfx
 
@@ -408,7 +643,13 @@ No docblock yet.
 void particleTracerGfx(void *group, int colour, float *m);
 ```
 
-No docblock yet.
+Draws a tracer group as streaks.
+
+Parameters:
+
+- `group`: Tracer group.
+- `colour`: Packed colour.
+- `m`: View matrix.
 
 ### particlePulseGfx
 
@@ -416,7 +657,12 @@ No docblock yet.
 void particlePulseGfx(void *group, float *m);
 ```
 
-No docblock yet.
+Draws a pulse group.
+
+Parameters:
+
+- `group`: Pulse group.
+- `m`: View matrix.
 
 ### particleRayGfx
 
@@ -424,7 +670,13 @@ No docblock yet.
 void particleRayGfx(void *group, int input, float *matrix);
 ```
 
-No docblock yet.
+Draws a ray group as a beam.
+
+Parameters:
+
+- `group`: Ray group.
+- `input`: Packed colour input.
+- `matrix`: View matrix.
 
 ### particleTrailGfx
 
@@ -432,7 +684,12 @@ No docblock yet.
 void particleTrailGfx(void *group, float *m);
 ```
 
-No docblock yet.
+Draws a trail group as a ribbon.
+
+Parameters:
+
+- `group`: Trail group.
+- `m`: View matrix.
 
 ### particleBurstGfx
 
@@ -440,7 +697,12 @@ No docblock yet.
 void particleBurstGfx(BurstGroup *g, float *m);
 ```
 
-No docblock yet.
+Draws a burst group.
+
+Parameters:
+
+- `g`: Burst group.
+- `m`: View matrix.
 
 ### particleStreamGfx
 
@@ -448,7 +710,12 @@ No docblock yet.
 void particleStreamGfx(StreamGroup *g, float *m);
 ```
 
-No docblock yet.
+Draws a stream group.
+
+Parameters:
+
+- `g`: Stream group.
+- `m`: View matrix.
 
 ### particleManualGfx
 
@@ -456,7 +723,12 @@ No docblock yet.
 void particleManualGfx(void *group, float *matrix);
 ```
 
-No docblock yet.
+Draws a manual group.
+
+Parameters:
+
+- `group`: Manual group.
+- `matrix`: View matrix.
 
 ### particleRender
 
@@ -464,7 +736,17 @@ No docblock yet.
 void particleRender(int w, int h, unsigned int colour, float *a, float *b, float *c, float *d);
 ```
 
-No docblock yet.
+Emits one textured particle quad.
+
+Parameters:
+
+- `w`: Texture width.
+- `h`: Texture height.
+- `colour`: Packed colour.
+- `a`: First corner.
+- `b`: Second corner.
+- `c`: Third corner.
+- `d`: Fourth corner.
 
 ### glassRef
 
@@ -472,7 +754,12 @@ No docblock yet.
 static __inline__ void glassRef(void *addr, int count);
 ```
 
-No docblock yet.
+Keeps a block of memory referenced so the compiler does not drop or reorder it.
+
+Parameters:
+
+- `addr`: Address of the block.
+- `count`: Number of items.
 
 ### particleGlassGfx
 
@@ -480,7 +767,12 @@ No docblock yet.
 void particleGlassGfx(void *group, float *m);
 ```
 
-No docblock yet.
+Draws a glass shard group.
+
+Parameters:
+
+- `group`: Glass group.
+- `m`: View matrix.
 
 ### particleGroupIsVisible
 
@@ -488,7 +780,14 @@ No docblock yet.
 int particleGroupIsVisible(ParticleList *g, int viewmask);
 ```
 
-No docblock yet.
+Tests whether a group is visible to the current view.
+
+Parameters:
+
+- `g`: List to test.
+- `viewmask`: Current view mask.
+
+Returns: Nonzero when visible.
 
 ### particleGfx
 
@@ -496,7 +795,7 @@ No docblock yet.
 void particleGfx(void);
 ```
 
-No docblock yet.
+Draws all particle groups for the current view.
 
 ### particleGetClosestExplosion
 
@@ -504,7 +803,16 @@ No docblock yet.
 int particleGetClosestExplosion(float *point, float *pos, float *dist, float *rgb);
 ```
 
-No docblock yet.
+Finds the explosion nearest to a point and reports its light.
+
+Parameters:
+
+- `point`: Point to test.
+- `pos`: Receives the explosion centre.
+- `dist`: Receives the distance.
+- `rgb`: Receives the light colour.
+
+Returns: Nonzero when an explosion was found.
 
 ---
 

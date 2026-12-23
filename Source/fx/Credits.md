@@ -80,7 +80,7 @@ No docblock yet.
 void creditsPreload(void);
 ```
 
-No docblock yet.
+Preloads the tunnel textures used by the credits background.
 
 ### creditsReset
 
@@ -88,7 +88,7 @@ No docblock yet.
 void creditsReset(void);
 ```
 
-No docblock yet.
+Allocates and clears the tunnel slice data, resets the background and text, and zeroes the credits clock.
 
 ### creditsEnd
 
@@ -96,7 +96,7 @@ No docblock yet.
 void creditsEnd(void);
 ```
 
-No docblock yet.
+Drops the pointer to the tunnel slice data.
 
 ### creditsTick
 
@@ -104,7 +104,9 @@ No docblock yet.
 void creditsTick(void);
 ```
 
-No docblock yet.
+Advances the credits clock by one frame and ticks the background and the text.
+
+Note: Quirk: the EU build divides by 50 per second and the other builds by 60.
 
 ### creditsGfx
 
@@ -112,7 +114,9 @@ No docblock yet.
 void creditsGfx(void);
 ```
 
-No docblock yet.
+Draws the credits. Sets the clip to the window, then draws the tunnel background and the scrolling text.
+
+Note: Quirk: the 1.1 build references a renamed blur symbol while the others use a local static.
 
 ### creditsRestartTunnel
 
@@ -120,7 +124,7 @@ No docblock yet.
 void creditsRestartTunnel(void);
 ```
 
-No docblock yet.
+Rebuilds the linked list of tunnel slices so every slice points at the next one and the head returns to the first slice.
 
 ### creditsBgReset
 
@@ -128,7 +132,7 @@ No docblock yet.
 void creditsBgReset(void);
 ```
 
-No docblock yet.
+Resets the tunnel background state and builds the first tunnel slices.
 
 ### creditsBgTick
 
@@ -136,7 +140,7 @@ No docblock yet.
 void creditsBgTick(void);
 ```
 
-No docblock yet.
+Advances the tunnel by one frame. Recycles slices that passed the camera and generates new ones ahead.
 
 ### getCreditTunnelPos
 
@@ -144,7 +148,13 @@ No docblock yet.
 void getCreditTunnelPos(float dist, float *x, float *y);
 ```
 
-No docblock yet.
+Gets the tunnel centre line position at a distance along the tunnel.
+
+Parameters:
+
+- `dist`: Distance along the tunnel.
+- `x`: Receives the horizontal offset.
+- `y`: Receives the vertical offset.
 
 ### getCreditTunnelSection
 
@@ -152,7 +162,12 @@ No docblock yet.
 void getCreditTunnelSection(TunnelPoint *out, int dist);
 ```
 
-No docblock yet.
+Gets the tunnel section point for a distance along the tunnel.
+
+Parameters:
+
+- `out`: Receives the section point.
+- `dist`: Distance along the tunnel in whole units.
 
 ### creditsSetQuad
 
@@ -160,7 +175,14 @@ No docblock yet.
 void creditsSetQuad(TunnelData *td, int sliceA, int sliceB, int quad);
 ```
 
-No docblock yet.
+Fills the vertices of one tunnel quad between two slices.
+
+Parameters:
+
+- `td`: Tunnel slice data to write.
+- `sliceA`: First slice index.
+- `sliceB`: Second slice index.
+- `quad`: Quad index around the ring.
 
 ### creditsSetST
 
@@ -168,7 +190,13 @@ No docblock yet.
 void creditsSetST(TunnelData *td, int a, int b);
 ```
 
-No docblock yet.
+Sets the texture coordinates of a tunnel slice pair.
+
+Parameters:
+
+- `td`: Tunnel slice data to write.
+- `a`: First slice index.
+- `b`: Second slice index.
 
 ### creditRef
 
@@ -176,7 +204,12 @@ No docblock yet.
 static __inline__ void creditRef(void *addr, int count);
 ```
 
-No docblock yet.
+Keeps a block of memory referenced so the compiler does not drop or reorder it.
+
+Parameters:
+
+- `addr`: Address of the block.
+- `count`: Number of items.
 
 ### creditsBgGfx
 
@@ -184,7 +217,7 @@ No docblock yet.
 void creditsBgGfx(void);
 ```
 
-No docblock yet.
+Draws the tunnel background by walking the live slices and emitting their quads.
 
 ### creditsTextReset
 
@@ -192,7 +225,7 @@ No docblock yet.
 void creditsTextReset(void);
 ```
 
-No docblock yet.
+Resets the credits text scroll state.
 
 ### creditsTextTick
 
@@ -200,7 +233,7 @@ No docblock yet.
 void creditsTextTick(void);
 ```
 
-No docblock yet.
+Advances the credits text scroll by one frame.
 
 ### creditsCalcTextWave
 
@@ -208,7 +241,13 @@ No docblock yet.
 int creditsCalcTextWave(int y);
 ```
 
-No docblock yet.
+Calculates the horizontal wave offset for a text line at a screen height.
+
+Parameters:
+
+- `y`: Screen height of the line.
+
+Returns: The offset to apply to the line.
 
 ### creditsTextGfx
 
@@ -216,7 +255,7 @@ No docblock yet.
 void creditsTextGfx(void);
 ```
 
-No docblock yet.
+Draws the credits text lines with the wave offset and fade applied.
 
 ---
 

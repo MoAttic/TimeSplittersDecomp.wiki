@@ -32,7 +32,7 @@ No docblock yet.
 void mmResetTiles(void);
 ```
 
-No docblock yet.
+Allocates the tile arena and clears it, then rewinds the arena position. Called before tiles are built.
 
 ### mmClearTiles
 
@@ -40,7 +40,7 @@ No docblock yet.
 void mmClearTiles(void);
 ```
 
-No docblock yet.
+Clears the tile pointer table and sets the tile count to zero.
 
 ### mmAllocTile
 
@@ -48,7 +48,15 @@ No docblock yet.
 Tile *mmAllocTile(int w, int h, int d);
 ```
 
-No docblock yet.
+Carves a tile out of the arena and points its level rows at the cell data that follows the header. The size is rounded up to a multiple of four.
+
+Parameters:
+
+- `w`: Width in cells.
+- `h`: Height in cells.
+- `d`: Number of levels.
+
+Returns: The new tile inside the arena.
 
 ### mmMakeTileRotations
 
@@ -56,7 +64,11 @@ No docblock yet.
 void mmMakeTileRotations(Tile *t);
 ```
 
-No docblock yet.
+Builds the three quarter turn rotations of a tile and chains them through the rot field. Cell wall bits, door positions and door directions are rotated to match.
+
+Parameters:
+
+- `t`: Unrotated source tile. Its rot field becomes the first rotation.
 
 ### mmLoadTiles
 
@@ -64,7 +76,7 @@ No docblock yet.
 void mmLoadTiles(void);
 ```
 
-No docblock yet.
+Registers the 21 built in tiles of the tile set, fixes up their level row pointers and builds their rotations.
 
 ---
 

@@ -80,7 +80,19 @@ No docblock yet.
 void sjeStoreImage(void *buf, int base, int stride, int format, int u, int v, int w, int h, int dest);
 ```
 
-No docblock yet.
+Stores an image rectangle from the frame buffer into memory.
+
+Parameters:
+
+- `buf`: Destination buffer.
+- `base`: Frame buffer base.
+- `stride`: Row stride.
+- `format`: Pixel format.
+- `u`: Left edge.
+- `v`: Top edge.
+- `w`: Width.
+- `h`: Height.
+- `dest`: Destination address.
 
 ### zbtestPreload
 
@@ -88,7 +100,7 @@ No docblock yet.
 void zbtestPreload(void);
 ```
 
-No docblock yet.
+Preloads the textures used by flares and torches.
 
 ### zbtestRestart
 
@@ -96,7 +108,7 @@ No docblock yet.
 void zbtestRestart(void);
 ```
 
-No docblock yet.
+Restarts the depth test system.
 
 ### zbtestReset
 
@@ -104,7 +116,7 @@ No docblock yet.
 void zbtestReset(void);
 ```
 
-No docblock yet.
+Resets the depth test system for a new level.
 
 ### zbtestRestartAfter
 
@@ -112,7 +124,7 @@ No docblock yet.
 void zbtestRestartAfter(void);
 ```
 
-No docblock yet.
+Runs the depth test restart work that must follow other restarts.
 
 ### zbtestResetAfter
 
@@ -120,7 +132,7 @@ No docblock yet.
 void zbtestResetAfter(void);
 ```
 
-No docblock yet.
+Runs the depth test reset work that must follow other resets.
 
 ### zbtestEnd
 
@@ -128,7 +140,7 @@ No docblock yet.
 void zbtestEnd(void);
 ```
 
-No docblock yet.
+Ends the depth test system.
 
 ### flareGfx
 
@@ -136,7 +148,11 @@ No docblock yet.
 void flareGfx(FlareFx *f);
 ```
 
-No docblock yet.
+Draws a lens flare.
+
+Parameters:
+
+- `f`: Flare to draw.
 
 ### torchGfx
 
@@ -144,7 +160,13 @@ No docblock yet.
 void torchGfx(Torch *t);
 ```
 
-No docblock yet.
+Draws a torch glow.
+
+Parameters:
+
+- `t`: Torch to draw.
+
+Note: Quirk: two build variants exist and differ in their arguments.
 
 ### torchGfx
 
@@ -152,7 +174,9 @@ No docblock yet.
 void torchGfx(void);
 ```
 
-No docblock yet.
+Draws a torch glow.
+
+Note: Quirk: this variant takes no torch argument and draws nothing.
 
 ### zbtestGfx
 
@@ -160,7 +184,7 @@ No docblock yet.
 void zbtestGfx(void);
 ```
 
-No docblock yet.
+Draws the depth tested glows for the frame.
 
 ### zbtestStartAddGlow
 
@@ -168,7 +192,9 @@ No docblock yet.
 void zbtestStartAddGlow(void);
 ```
 
-No docblock yet.
+Starts adding glow points for the frame.
+
+Note: Quirk: two build variants exist and one returns a value.
 
 ### zbtestEndAddGlow
 
@@ -176,7 +202,9 @@ No docblock yet.
 void zbtestEndAddGlow(void);
 ```
 
-No docblock yet.
+Finishes adding glow points for the frame.
+
+Note: Quirk: two build variants exist and share this name.
 
 ### zbtestStartAddGlow
 
@@ -184,7 +212,11 @@ No docblock yet.
 int zbtestStartAddGlow(void);
 ```
 
-No docblock yet.
+Starts adding glow points for the frame.
+
+Returns: Result of the setup pass.
+
+Note: Quirk: two build variants exist and one returns a value.
 
 ### zbtestAddPoint
 
@@ -192,7 +224,17 @@ No docblock yet.
 void zbtestAddPoint(int a, int b, int c, int x, int y, int depth, int flag);
 ```
 
-No docblock yet.
+Adds one glow test point.
+
+Parameters:
+
+- `a`: First tag.
+- `b`: Second tag.
+- `c`: Third tag.
+- `x`: Screen x.
+- `y`: Screen y.
+- `depth`: Depth to test against.
+- `flag`: Behaviour flag.
 
 ### zbtestDrawGlow
 
@@ -200,7 +242,16 @@ No docblock yet.
 void zbtestDrawGlow(int u0, int u1, float x, float y, int sz, unsigned int col);
 ```
 
-No docblock yet.
+Draws one glow sprite.
+
+Parameters:
+
+- `u0`: First tag.
+- `u1`: Second tag.
+- `x`: Screen x.
+- `y`: Screen y.
+- `sz`: Sprite size.
+- `col`: Packed colour.
 
 ### zbtestDrawFlareFx
 
@@ -208,7 +259,14 @@ No docblock yet.
 void zbtestDrawFlareFx(int u0, int u1, float *pos, int u2);
 ```
 
-No docblock yet.
+Draws a flare effect at a position.
+
+Parameters:
+
+- `u0`: First tag.
+- `u1`: Second tag.
+- `pos`: World position.
+- `u2`: Third tag.
 
 ### zbtestDrawTorch
 
@@ -216,7 +274,14 @@ No docblock yet.
 void zbtestDrawTorch(int u0, int u1, float *p1, float *p2);
 ```
 
-No docblock yet.
+Draws a torch beam between two points.
+
+Parameters:
+
+- `u0`: First tag.
+- `u1`: Second tag.
+- `p1`: Start point.
+- `p2`: End point.
 
 ### zbtestAdvanceAddPtr
 
@@ -224,7 +289,7 @@ No docblock yet.
 void zbtestAdvanceAddPtr(void);
 ```
 
-No docblock yet.
+Moves the add pointer to the next test slot.
 
 ### zbtestAdvanceTestPtr
 
@@ -232,7 +297,7 @@ No docblock yet.
 void zbtestAdvanceTestPtr(void);
 ```
 
-No docblock yet.
+Moves the test pointer to the next test slot.
 
 ### zbtestAdvanceDrawPtr
 
@@ -240,7 +305,7 @@ No docblock yet.
 void zbtestAdvanceDrawPtr(void);
 ```
 
-No docblock yet.
+Moves the draw pointer to the next test slot.
 
 ### zbtestCopyZB
 
@@ -248,7 +313,7 @@ No docblock yet.
 void zbtestCopyZB(void);
 ```
 
-No docblock yet.
+Copies the depth buffer so glow points can be tested against it.
 
 ### zbtestDoTest
 
@@ -256,7 +321,7 @@ No docblock yet.
 void zbtestDoTest(void);
 ```
 
-No docblock yet.
+Runs the depth test over the queued glow points.
 
 ### zbtestGetVisibleBias
 
@@ -264,7 +329,15 @@ No docblock yet.
 int zbtestGetVisibleBias(int id, int second, int c);
 ```
 
-No docblock yet.
+Gets how visible a glow is after the depth test.
+
+Parameters:
+
+- `id`: Glow id.
+- `second`: Nonzero to read the second sample.
+- `c`: Extra argument.
+
+Returns: The visibility bias.
 
 ---
 

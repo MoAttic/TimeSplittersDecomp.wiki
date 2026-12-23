@@ -56,7 +56,7 @@ No docblock yet.
 void decalPreload(void);
 ```
 
-No docblock yet.
+Preloads the textures used by decals.
 
 ### decalRestart
 
@@ -64,7 +64,7 @@ No docblock yet.
 void decalRestart(void);
 ```
 
-No docblock yet.
+Restarts the decal system and clears all decal slots and draw lists.
 
 ### decalReset
 
@@ -72,7 +72,9 @@ No docblock yet.
 void decalReset(void);
 ```
 
-No docblock yet.
+Resets the decal system for a new level.
+
+Note: Quirk: two build variants exist and both share this name.
 
 ### decalEnd
 
@@ -80,7 +82,7 @@ No docblock yet.
 void decalEnd(void);
 ```
 
-No docblock yet.
+Ends the decal system.
 
 ### decalClipToPoly
 
@@ -88,7 +90,20 @@ No docblock yet.
 int decalClipToPoly(Decal *d, float *normal, int u, int v, Point *vertices, u8 *indices, int count, Edge *edges);
 ```
 
-No docblock yet.
+Clips a decal to a surface polygon and stores the clipped shape.
+
+Parameters:
+
+- `d`: Decal being built.
+- `normal`: Surface normal.
+- `u`: First projection axis.
+- `v`: Second projection axis.
+- `vertices`: Polygon vertices.
+- `indices`: Vertex indices of the polygon.
+- `count`: Number of indices.
+- `edges`: Polygon edge data.
+
+Returns: Nonzero when the decal has visible area left.
 
 ### decalGetRoomFromProp
 
@@ -96,7 +111,13 @@ No docblock yet.
 int decalGetRoomFromProp(PropRoom *p);
 ```
 
-No docblock yet.
+Gets the room a prop sits in for decal purposes.
+
+Parameters:
+
+- `p`: Prop room data.
+
+Returns: The room index.
 
 ### decalAddToDrawList
 
@@ -104,7 +125,12 @@ No docblock yet.
 void decalAddToDrawList(Decal *d, int room);
 ```
 
-No docblock yet.
+Links a decal into the draw list of a room.
+
+Parameters:
+
+- `d`: Decal to add.
+- `room`: Room index.
 
 ### decalRemoveFromDrawList
 
@@ -112,7 +138,13 @@ No docblock yet.
 int decalRemoveFromDrawList(Decal *d);
 ```
 
-No docblock yet.
+Unlinks a decal from its room draw list.
+
+Parameters:
+
+- `d`: Decal to remove.
+
+Returns: Nonzero when the decal was found and removed.
 
 ### decalAddNewDecal
 
@@ -120,7 +152,26 @@ No docblock yet.
 int decalAddNewDecal(int tex, int u, int v, float scale, int colour, DecalProp *prop, int part, int room, float *pos, float *normal, Point *vertices, u8 *indices, int count, Edge *edges);
 ```
 
-No docblock yet.
+Allocates a decal slot and fills it from the clipped polygon. Reuses the oldest slot when none is free.
+
+Parameters:
+
+- `tex`: Texture index.
+- `u`: First projection axis.
+- `v`: Second projection axis.
+- `scale`: Decal size scale.
+- `colour`: Packed colour.
+- `prop`: Prop the decal sticks to, or null.
+- `part`: Prop part index.
+- `room`: Room index.
+- `pos`: Impact position.
+- `normal`: Surface normal.
+- `vertices`: Surface polygon vertices.
+- `indices`: Vertex indices.
+- `count`: Number of indices.
+- `edges`: Polygon edge data.
+
+Returns: The decal index.
 
 ### decalNewDecalMain
 
@@ -128,7 +179,14 @@ No docblock yet.
 void decalNewDecalMain(int kind, DecalProp *prop, float *pos, float *normal);
 ```
 
-No docblock yet.
+Creates a decal of a kind at a hit point by finding the surface polygon under it.
+
+Parameters:
+
+- `kind`: Decal kind.
+- `prop`: Prop that was hit, or null for world.
+- `pos`: Impact position.
+- `normal`: Surface normal.
 
 ### decalNewDecal
 
@@ -136,7 +194,15 @@ No docblock yet.
 void decalNewDecal(int kind, int room, DecalProp *prop, float *pos, float *normal);
 ```
 
-No docblock yet.
+Creates a decal of a kind in a room.
+
+Parameters:
+
+- `kind`: Decal kind.
+- `room`: Room index.
+- `prop`: Prop that was hit, or null.
+- `pos`: Impact position.
+- `normal`: Surface normal.
 
 ### decalGetBulletTexScaleCol
 
@@ -144,7 +210,14 @@ No docblock yet.
 void decalGetBulletTexScaleCol(int type, int *tex, float *scale, int *col);
 ```
 
-No docblock yet.
+Looks up texture, scale and colour for a bullet hole type.
+
+Parameters:
+
+- `type`: Bullet decal type.
+- `tex`: Receives the texture index.
+- `scale`: Receives the scale.
+- `col`: Receives the packed colour.
 
 ### decalNewGlassDecal
 
@@ -152,7 +225,18 @@ No docblock yet.
 int decalNewGlassDecal(int type, int room, float *pos, float *normal, Point *vertices, int count);
 ```
 
-No docblock yet.
+Creates a glass crack decal.
+
+Parameters:
+
+- `type`: Glass decal type.
+- `room`: Room index.
+- `pos`: Impact position.
+- `normal`: Surface normal.
+- `vertices`: Pane vertices.
+- `count`: Number of vertices.
+
+Returns: The decal index.
 
 ### decalRemoveDecal
 
@@ -160,7 +244,13 @@ No docblock yet.
 void decalRemoveDecal(int idx);
 ```
 
-No docblock yet.
+Removes one decal by index and frees its slot.
+
+Parameters:
+
+- `idx`: Decal index.
+
+Note: Quirk: two build variants exist and one returns a value.
 
 ### decalRemoveDecal
 
@@ -168,7 +258,15 @@ No docblock yet.
 int decalRemoveDecal(int idx);
 ```
 
-No docblock yet.
+Removes one decal by index and frees its slot.
+
+Parameters:
+
+- `idx`: Decal index.
+
+Returns: Result of removing the decal from the draw list.
+
+Note: Quirk: two build variants exist and one returns a value.
 
 ### decalRemoveDecalsFromProp
 
@@ -176,7 +274,11 @@ No docblock yet.
 void decalRemoveDecalsFromProp(void *p);
 ```
 
-No docblock yet.
+Removes every decal attached to a prop.
+
+Parameters:
+
+- `p`: Prop whose decals go.
 
 ### decalSetAlphaScale
 
@@ -184,7 +286,12 @@ No docblock yet.
 void decalSetAlphaScale(int idx, float alpha);
 ```
 
-No docblock yet.
+Sets how opaque a decal draws.
+
+Parameters:
+
+- `idx`: Decal index.
+- `alpha`: Alpha scale.
 
 ### decalTick
 
@@ -192,7 +299,7 @@ No docblock yet.
 void decalTick(void);
 ```
 
-No docblock yet.
+Ticks all decals each frame. Fades timed decals and frees expired ones.
 
 ### decalRef
 
@@ -200,7 +307,12 @@ No docblock yet.
 static __inline__ void decalRef(void *addr, int count);
 ```
 
-No docblock yet.
+Keeps a block of memory referenced so the compiler does not drop or reorder it.
+
+Parameters:
+
+- `addr`: Address of the block.
+- `count`: Number of items.
 
 ### decalDraw
 
@@ -208,7 +320,12 @@ No docblock yet.
 void decalDraw(Decal *d, float alpha);
 ```
 
-No docblock yet.
+Draws one decal as a textured polygon.
+
+Parameters:
+
+- `d`: Decal to draw.
+- `alpha`: Alpha scale for the draw.
 
 ### decalGfx
 
@@ -216,7 +333,13 @@ No docblock yet.
 void decalGfx(int room);
 ```
 
-No docblock yet.
+Draws all decals of a room.
+
+Parameters:
+
+- `room`: Room index.
+
+Note: Quirk: two build variants exist and share this name.
 
 ### decalGfxMoving
 
@@ -224,7 +347,9 @@ No docblock yet.
 void decalGfxMoving(void);
 ```
 
-No docblock yet.
+Draws decals attached to moving props.
+
+Note: Quirk: two build variants exist and share this name.
 
 ---
 

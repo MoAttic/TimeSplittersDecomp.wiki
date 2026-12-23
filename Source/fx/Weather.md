@@ -24,7 +24,7 @@ No docblock yet.
 void weatherPreload(void);
 ```
 
-No docblock yet.
+Preloads the textures used by weather.
 
 ### weatherRestart
 
@@ -32,7 +32,7 @@ No docblock yet.
 void weatherRestart(void);
 ```
 
-No docblock yet.
+Restarts the weather system.
 
 ### weatherReset
 
@@ -40,7 +40,7 @@ No docblock yet.
 void weatherReset(void);
 ```
 
-No docblock yet.
+Resets the weather system for a new level.
 
 ### weatherSet
 
@@ -48,7 +48,9 @@ No docblock yet.
 void weatherSet(void);
 ```
 
-No docblock yet.
+Sets the weather for the level.
+
+Note: Quirk: two build variants exist and share this name.
 
 ### weatherGetWindAtPosition
 
@@ -56,7 +58,15 @@ No docblock yet.
 void weatherGetWindAtPosition(float *pos, int unused, float *out);
 ```
 
-No docblock yet.
+Gets the wind vector at a position.
+
+Parameters:
+
+- `pos`: Position to sample.
+- `unused`: Unused argument.
+- `out`: Receives the wind vector.
+
+Note: Quirk: two build variants exist and share this name.
 
 ### weatherCalcWindStrengthInDir
 
@@ -64,7 +74,17 @@ No docblock yet.
 float weatherCalcWindStrengthInDir(float *pos, int unused, float *dir);
 ```
 
-No docblock yet.
+Gets how strongly the wind blows along a direction.
+
+Parameters:
+
+- `pos`: Position to sample.
+- `unused`: Unused argument.
+- `dir`: Direction to measure along.
+
+Returns: The wind strength along dir.
+
+Note: Quirk: two build variants exist and share this name.
 
 ### weatherTick
 
@@ -72,7 +92,9 @@ No docblock yet.
 void weatherTick(void);
 ```
 
-No docblock yet.
+Ticks the weather each frame.
+
+Note: Quirk: two build variants exist and share this name.
 
 ### weatherCalcPositionalTime
 
@@ -80,7 +102,13 @@ No docblock yet.
 float weatherCalcPositionalTime(float *pos);
 ```
 
-No docblock yet.
+Gets the wind clock offset for a position so gusts reach places at different times.
+
+Parameters:
+
+- `pos`: Position to sample.
+
+Returns: The time offset.
 
 ### weatherCalcWindAtTime
 
@@ -88,7 +116,12 @@ No docblock yet.
 void weatherCalcWindAtTime(float *out, float time);
 ```
 
-No docblock yet.
+Calculates the wind vector for a time.
+
+Parameters:
+
+- `out`: Receives the wind vector.
+- `time`: Time to sample.
 
 ### weatherGfx
 
@@ -96,7 +129,7 @@ No docblock yet.
 void weatherGfx(void);
 ```
 
-No docblock yet.
+Draws the weather effect.
 
 ---
 

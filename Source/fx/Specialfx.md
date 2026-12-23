@@ -40,7 +40,7 @@ No docblock yet.
 void specialfxPreload(void);
 ```
 
-No docblock yet.
+Preloads the textures used by special effects.
 
 ### specialfxRestart
 
@@ -48,7 +48,7 @@ No docblock yet.
 void specialfxRestart(void);
 ```
 
-No docblock yet.
+Restarts the special effect system and clears every slot.
 
 ### specialfxReset
 
@@ -56,7 +56,7 @@ No docblock yet.
 void specialfxReset(void);
 ```
 
-No docblock yet.
+Resets the special effect system for a new level.
 
 ### specialfxEnd
 
@@ -64,7 +64,7 @@ No docblock yet.
 void specialfxEnd(void);
 ```
 
-No docblock yet.
+Ends the special effect system.
 
 ### specialfxCreate
 
@@ -72,7 +72,20 @@ No docblock yet.
 void *specialfxCreate(int type, const float *pos, const float *dir, const float *vel, int room, int owner, void *arg, int group);
 ```
 
-No docblock yet.
+Creates a special effect of a type.
+
+Parameters:
+
+- `type`: Effect type.
+- `pos`: Start position.
+- `dir`: Facing direction.
+- `vel`: Start velocity.
+- `room`: Room index.
+- `owner`: Owner of the effect.
+- `arg`: Type specific argument.
+- `group`: Group index.
+
+Returns: The new effect, or null when none is free.
 
 ---
 

@@ -64,7 +64,7 @@ No docblock yet.
 void cartridgesRestart(void);
 ```
 
-No docblock yet.
+Clears the cartridge group.
 
 ### cartridgesReset
 
@@ -72,7 +72,7 @@ No docblock yet.
 void cartridgesReset(void);
 ```
 
-No docblock yet.
+Resets the cartridge module, the same as a restart.
 
 ### cartridgesEnd
 
@@ -80,7 +80,7 @@ No docblock yet.
 void cartridgesEnd(void);
 ```
 
-No docblock yet.
+Deletes the prop of every live cartridge.
 
 ### addCartridge
 
@@ -88,7 +88,19 @@ No docblock yet.
 void addCartridge(int player, int remote, int type, CaseHand *hand, CaseView *view, CaseGun *gun, CaseChr *chr);
 ```
 
-No docblock yet.
+Spawns an ejected shell casing for a shot. It uses the first person view data for the local player and the hand data for a remote one. When the ring of 10 is full the oldest casing is dropped. The velocity comes from the barrel direction, a random scatter and the motion of the shooter.
+
+Parameters:
+
+- `player`: Player index. Selects the viewport draw flags.
+- `remote`: Nonzero for a character seen by other players.
+- `type`: Casing model type. Unknown types spawn nothing.
+- `hand`: Hand data with the barrel points.
+- `view`: First person view data.
+- `gun`: Gun data with spread and scale.
+- `chr`: Character data that holds the owner prop.
+
+Note: Quirk: register pins keep the original codegen. The type table is also read through a linked offset.
 
 ### cartridgesTick
 
@@ -96,7 +108,9 @@ No docblock yet.
 void cartridgesTick(void);
 ```
 
-No docblock yet.
+Moves every live casing each frame. It applies gravity, bounces off the floor height, damps the sideways speed, spins the model and removes casings older than 100 frames.
+
+Note: Quirk: the EU build uses stronger gravity and a faster spin, and an asm macro loads the rest threshold from the type table.
 
 ---
 

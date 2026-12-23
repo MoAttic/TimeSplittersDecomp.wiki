@@ -48,7 +48,7 @@ No docblock yet.
 void starfieldPreload(void);
 ```
 
-No docblock yet.
+Preloads the textures used by the star field.
 
 ### setStar
 
@@ -56,7 +56,11 @@ No docblock yet.
 void setStar(int i);
 ```
 
-No docblock yet.
+Places a star at random in the field.
+
+Parameters:
+
+- `i`: Star index.
 
 ### starfieldRestart
 
@@ -64,7 +68,7 @@ No docblock yet.
 void starfieldRestart(void);
 ```
 
-No docblock yet.
+Restarts the star field and places every star.
 
 ### starfieldReset
 
@@ -72,7 +76,7 @@ No docblock yet.
 void starfieldReset(void);
 ```
 
-No docblock yet.
+Resets the star field for a new level.
 
 ### starfieldTick
 
@@ -80,7 +84,7 @@ No docblock yet.
 void starfieldTick(void);
 ```
 
-No docblock yet.
+Moves the stars each frame.
 
 ### drawParticle
 
@@ -88,7 +92,18 @@ No docblock yet.
 static inline void drawParticle(int w, int h, unsigned int *col, int i, float *a, float *b, float *c, float *d);
 ```
 
-No docblock yet.
+Emits one star quad.
+
+Parameters:
+
+- `w`: Texture width.
+- `h`: Texture height.
+- `col`: Colour list.
+- `i`: Star index.
+- `a`: First corner.
+- `b`: Second corner.
+- `c`: Third corner.
+- `d`: Fourth corner.
 
 ### specialParticlesGfx
 
@@ -96,7 +111,15 @@ No docblock yet.
 void specialParticlesGfx(float pos[][3], unsigned int *col, int count, int w, int h);
 ```
 
-No docblock yet.
+Draws a list of special particles as quads.
+
+Parameters:
+
+- `pos`: Particle positions.
+- `col`: Particle colours.
+- `count`: Number of particles.
+- `w`: Texture width.
+- `h`: Texture height.
 
 ### starfieldGfx
 
@@ -104,7 +127,7 @@ No docblock yet.
 void starfieldGfx(void);
 ```
 
-No docblock yet.
+Draws the star field.
 
 ---
 

@@ -18,7 +18,7 @@ None.
 void bulletRestart(void);
 ```
 
-No docblock yet.
+Clears all 50 bullet slots and rebuilds the two linked lists. Slots 0 to 19 form group 0 for shots and slots 20 to 49 form group 1 for mines.
 
 ### bulletReset
 
@@ -26,7 +26,7 @@ No docblock yet.
 void bulletReset(void);
 ```
 
-No docblock yet.
+Allocates the bullet array and restarts it.
 
 ### disconnect
 
@@ -34,7 +34,12 @@ No docblock yet.
 void disconnect(int idx, int group);
 ```
 
-No docblock yet.
+Releases everything a bullet slot owns and unlinks it from its group list. This drops the slot from its owner's attached list and deletes its props and particles.
+
+Parameters:
+
+- `idx`: Bullet slot index.
+- `group`: List group, 0 for shots or 1 for mines.
 
 ### bulletGetGroupType
 
@@ -42,7 +47,13 @@ No docblock yet.
 int bulletGetGroupType(int type);
 ```
 
-No docblock yet.
+Maps a bullet type to its list group.
+
+Parameters:
+
+- `type`: Bullet type.
+
+Returns: 1 for types 14 to 16 (mines), otherwise 0.
 
 ### bulletTypeExplosive
 
@@ -50,7 +61,13 @@ No docblock yet.
 int bulletTypeExplosive(int type);
 ```
 
-No docblock yet.
+Tests whether a bullet type explodes.
+
+Parameters:
+
+- `type`: Bullet type.
+
+Returns: 1 for types 8 to 18, otherwise 0.
 
 ### addhead
 
@@ -58,7 +75,12 @@ No docblock yet.
 void addhead(int idx, int group);
 ```
 
-No docblock yet.
+Links a slot in at the head of a group list.
+
+Parameters:
+
+- `idx`: Bullet slot index.
+- `group`: List group.
 
 ### addtail
 
@@ -66,7 +88,12 @@ No docblock yet.
 void addtail(int idx, int group);
 ```
 
-No docblock yet.
+Links a slot in at the tail of a group list.
+
+Parameters:
+
+- `idx`: Bullet slot index.
+- `group`: List group.
 
 ### bulletNew
 
@@ -74,7 +101,13 @@ No docblock yet.
 Bullet *bulletNew(int type);
 ```
 
-No docblock yet.
+Takes the oldest slot of the right group, frees what it held and moves it to the head of the list.
+
+Parameters:
+
+- `type`: Bullet type that picks the group.
+
+Returns: The recycled bullet slot.
 
 ### bulletFree
 
@@ -82,7 +115,11 @@ No docblock yet.
 void bulletFree(Bullet *b);
 ```
 
-No docblock yet.
+Clears a bullet, releases its resources and moves the slot to the tail of its list so it is reused last.
+
+Parameters:
+
+- `b`: Bullet to free.
 
 ### updateProximityProps
 
@@ -90,7 +127,12 @@ No docblock yet.
 void updateProximityProps(Bullet *b, void *owner);
 ```
 
-No docblock yet.
+Advances the three props of a proximity mine. The mine body follows its base. The arming light follows the base until it pops off and falls. A thrown bomb prop flies on until it hits something and then explodes. The state value steps through the sequence.
+
+Parameters:
+
+- `b`: Mine bullet.
+- `owner`: Prop that owns the mine, used for blame on the explosion.
 
 ### bulletInitialiseStraightLineTest
 
@@ -98,7 +140,13 @@ No docblock yet.
 void bulletInitialiseStraightLineTest(Bullet *b);
 ```
 
-No docblock yet.
+Tests the bullet path against the instance of the prop of its room and stores the hit point, normal and hit data on the bullet.
+
+Parameters:
+
+- `b`: Bullet to test.
+
+Note: Quirk: the last hit instance state is saved and restored around the test.
 
 ### bulletStraightLineTest
 
@@ -106,7 +154,19 @@ No docblock yet.
 void *bulletStraightLineTest(Bullet *b, float *dir, float *point, float *normal, void **glass);
 ```
 
-No docblock yet.
+Traces a straight shot. On the first call it also traces from the shooter to the bullet to catch walls in between. It compares the world hit with the room prop hit and returns the nearer one.
+
+Parameters:
+
+- `b`: Bullet being traced.
+- `dir`: Movement vector of this step.
+- `point`: Receives the hit point.
+- `normal`: Receives the hit normal.
+- `glass`: Receives a glass hit if one is found.
+
+Returns: The hit result or prop, or 0 for no hit.
+
+Note: Quirk: register pins and empty asm statements keep the original codegen.
 
 ### bulletNonStraightLineTest
 
@@ -114,7 +174,17 @@ No docblock yet.
 int bulletNonStraightLineTest(Bullet *b, float *dir, float *point, float *normal, void **glass);
 ```
 
-No docblock yet.
+Traces a bullet that does not fly straight such as a grenade or mine. It does the same first call trace from the shooter as the straight test. Type 19 is lowered a little to start below the center.
+
+Parameters:
+
+- `b`: Bullet being traced.
+- `dir`: Movement vector of this step.
+- `point`: Receives the hit point.
+- `normal`: Receives the hit normal.
+- `glass`: Receives a glass hit if one is found.
+
+Returns: The hit result, or 0 for no hit.
 
 ### bulletExplodeMines
 
@@ -122,7 +192,12 @@ No docblock yet.
 void bulletExplodeMines(float *pos, float radius);
 ```
 
-No docblock yet.
+Blows up the mines in range that have a clear line to the blast. Remote mines of type 16 only get armed to explode. Other mines explode at once.
+
+Parameters:
+
+- `pos`: Center of the blast.
+- `radius`: Blast radius.
 
 ### bulletGetMinesAttachedToProp
 
@@ -130,7 +205,14 @@ No docblock yet.
 void bulletGetMinesAttachedToProp(void *prop, int *a, int *b, int *c);
 ```
 
-No docblock yet.
+Counts the mines that are stuck to a prop for each mine type.
+
+Parameters:
+
+- `prop`: Prop to look at.
+- `a`: Receives the count of type 16.
+- `b`: Receives the count of type 14.
+- `c`: Receives the count of type 15.
 
 ### bulletExplodeRemoteMine
 
@@ -138,7 +220,11 @@ No docblock yet.
 void bulletExplodeRemoteMine(Bullet *b);
 ```
 
-No docblock yet.
+Explodes one mine with sound, particles and a decal, and frees it.
+
+Parameters:
+
+- `b`: Mine to explode.
 
 ### ricochetsfx
 
@@ -146,7 +232,12 @@ No docblock yet.
 void ricochetsfx(int type, float *pos);
 ```
 
-No docblock yet.
+Plays a random ricochet sound for a surface type.
+
+Parameters:
+
+- `type`: Surface type that picks the sound list.
+- `pos`: Sound position.
 
 ### bulletGfx
 
@@ -154,7 +245,7 @@ No docblock yet.
 void bulletGfx(void);
 ```
 
-No docblock yet.
+Draw hook for bullets. It draws nothing.
 
 ### bulletEnd
 
@@ -162,7 +253,7 @@ No docblock yet.
 void bulletEnd(void);
 ```
 
-No docblock yet.
+End hook for bullets. It does nothing.
 
 ### bulletGetBulletColour
 
@@ -170,7 +261,12 @@ No docblock yet.
 void bulletGetBulletColour(int type, float *rgb);
 ```
 
-No docblock yet.
+Gets the tracer color for a bullet type.
+
+Parameters:
+
+- `type`: Bullet type.
+- `rgb`: Receives red, green and blue as floats. Unknown types give black.
 
 ### bulletGetClosest
 
@@ -178,7 +274,16 @@ No docblock yet.
 Bullet *bulletGetClosest(float *pos, float *distance);
 ```
 
-No docblock yet.
+Finds the closest live bullet of the shot types to a point.
+
+Parameters:
+
+- `pos`: Point to measure from.
+- `distance`: Receives the distance to that bullet.
+
+Returns: The closest bullet, or 0 if none is in range.
+
+Note: Quirk: the start range and the write of the distance differ by version.
 
 ### bulletProcessGlasshits
 
@@ -186,7 +291,12 @@ No docblock yet.
 void bulletProcessGlasshits(Bullet *b, void *param1);
 ```
 
-No docblock yet.
+Sends a glass hit to the background code for a bullet. Strong types always use full damage. The shooter gets a glass hit stat when it is a player.
+
+Parameters:
+
+- `b`: Bullet that hit glass.
+- `param1`: Glass hit data.
 
 ### bulletMakeAttachedMinesInvisible
 
@@ -194,7 +304,11 @@ No docblock yet.
 void bulletMakeAttachedMinesInvisible(void *prop);
 ```
 
-No docblock yet.
+Hides the mines attached to a prop and shows every other mine.
+
+Parameters:
+
+- `prop`: Prop whose mines are hidden.
 
 ---
 

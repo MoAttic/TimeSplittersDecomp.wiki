@@ -64,7 +64,14 @@ No docblock yet.
 void v3Normalize(float *dst, const float *src);
 ```
 
-No docblock yet.
+Normalizes a 3D vector by dividing by its length.
+
+Parameters:
+
+- `dst`: Output vector.
+- `src`: Input vector.
+
+Note: Quirk: a zero vector gives NaN values because there is no length check. The sqrt.s macro emits the R5900 encoding.
 
 ### v3NormalizeFaster
 
@@ -72,7 +79,12 @@ No docblock yet.
 void v3NormalizeFaster(float *dst, const float *src);
 ```
 
-No docblock yet.
+Normalizes a 3D vector using one reciprocal and three multiplies.
+
+Parameters:
+
+- `dst`: Output vector.
+- `src`: Input vector.
 
 ### bglightRestart
 
@@ -80,7 +92,7 @@ No docblock yet.
 void bglightRestart(void);
 ```
 
-No docblock yet.
+Restarts the background light list. It does nothing.
 
 ### bglightReset
 
@@ -88,7 +100,7 @@ No docblock yet.
 void bglightReset(void);
 ```
 
-No docblock yet.
+Clears the background light list and restarts it.
 
 ### bglightAdd
 
@@ -96,7 +108,11 @@ No docblock yet.
 void bglightAdd(ObModel **ob);
 ```
 
-No docblock yet.
+Adds every light of every part of a model to the background light list. The list holds at most 300 lights and further lights are dropped.
+
+Parameters:
+
+- `ob`: Pointer to the model pointer.
 
 ### bglightGet
 
@@ -104,7 +120,14 @@ No docblock yet.
 void bglightGet(LitInst *inst, float *pos, LightTest **first, LightTest **second);
 ```
 
-No docblock yet.
+Finds the two nearest background lights for an instance. It reuses the cached pair for seven of every eight frames per instance and refreshes when a cached light is 20 units away or more. Directional lights facing away are ignored.
+
+Parameters:
+
+- `inst`: Lit instance that stores the cached light indices.
+- `pos`: World position of the point to light.
+- `first`: Receives the nearest light test.
+- `second`: Receives the second nearest light test.
 
 ### bgBulletGetClosest
 
@@ -112,7 +135,17 @@ No docblock yet.
 ObBullet *bgBulletGetClosest(ObInst *inst, float *pos, float *strength);
 ```
 
-No docblock yet.
+Finds the bullet or explosion that lights an instance most strongly. Player instances 201 to 204 first use their gun muzzle flash. Otherwise it takes the closest bullet or explosion and writes the strength.
+
+Parameters:
+
+- `inst`: Lit instance.
+- `pos`: World position of the point to light.
+- `strength`: Receives the light strength.
+
+Returns: The closest bullet, or null when only an explosion lights the point.
+
+Note: Quirk: US 1.1 and later versions differ. Later versions refresh the explosion search once per four frames per instance.
 
 ---
 

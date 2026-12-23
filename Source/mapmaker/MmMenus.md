@@ -136,7 +136,11 @@ No docblock yet.
 void mmExitMenu(PageInfo *page);
 ```
 
-No docblock yet.
+Closes the top menu page and remembers its cursor. When the last page closes it clears the menu flag and restores the map cursor.
+
+Parameters:
+
+- `page`: Page being closed.
 
 ### drawmenuitemtext
 
@@ -144,7 +148,11 @@ No docblock yet.
 void drawmenuitemtext(TextBox *box);
 ```
 
-No docblock yet.
+Draws the label of a menu item with colours for disabled, highlighted and normal states. The back item also gets an arrow.
+
+Parameters:
+
+- `box`: Text box that holds the item and its label.
 
 ### draw_mi
 
@@ -152,7 +160,13 @@ No docblock yet.
 void draw_mi(void *ptr);
 ```
 
-No docblock yet.
+Draws a menu item. After its label it draws a slider, or a value text with left and right arrows for items that hold a value.
+
+Parameters:
+
+- `ptr`: Text box that holds the item.
+
+Note: The code pins many values to fixed registers to match the original.
 
 ### menuitemmake
 
@@ -160,7 +174,13 @@ No docblock yet.
 void menuitemmake(IBx *b, IPt *p, IIt *it);
 ```
 
-No docblock yet.
+Fills a draw box for one menu item from its text size. Value items get a fixed width. The label is a language table index below 1246 or a literal string.
+
+Parameters:
+
+- `b`: Box to fill.
+- `p`: Position of the item.
+- `it`: Item definition.
 
 ### menulistmake
 
@@ -168,7 +188,14 @@ No docblock yet.
 int menulistmake(IBx *boxes, MenuList *m);
 ```
 
-No docblock yet.
+Builds boxes for the visible window of a scrolling list, ten pixels apart.
+
+Parameters:
+
+- `boxes`: Output box array.
+- `m`: List definition.
+
+Returns: Number of boxes made.
 
 ### menumake
 
@@ -176,7 +203,14 @@ No docblock yet.
 int menumake(void *boxes, void *m);
 ```
 
-No docblock yet.
+Builds the boxes of a whole menu, expanding list entries and placing each item from its offsets.
+
+Parameters:
+
+- `boxes`: Output box array.
+- `m`: Menu layout.
+
+Returns: Number of boxes made.
 
 ### menutick
 
@@ -184,7 +218,12 @@ No docblock yet.
 static void menutick(PageInfo *page, void *m);
 ```
 
-No docblock yet.
+Handles menu input. It moves the cursor, scrolls lists, changes values with left and right, and runs confirm and back actions.
+
+Parameters:
+
+- `page`: Page that owns the cursor.
+- `m`: Menu layout.
 
 ### pagebackgroundGfx
 
@@ -192,7 +231,11 @@ No docblock yet.
 static void pagebackgroundGfx(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the framed background and the highlight bar of a menu page. Only the top page gets the highlight and the pointer.
+
+Parameters:
+
+- `page`: Page to draw.
 
 ### mmGetTuneNum
 
@@ -200,7 +243,9 @@ No docblock yet.
 int mmGetTuneNum(void);
 ```
 
-No docblock yet.
+Gets the music tune number selected in the settings.
+
+Returns: Tune number.
 
 ### mmSetTuneNum
 
@@ -208,7 +253,11 @@ No docblock yet.
 void mmSetTuneNum(int tune);
 ```
 
-No docblock yet.
+Selects the settings entry that holds a given tune number.
+
+Parameters:
+
+- `tune`: Tune number to select.
 
 ### messageGetState
 
@@ -216,7 +265,9 @@ No docblock yet.
 int messageGetState(void);
 ```
 
-No docblock yet.
+Gets the result of the last message box.
+
+Returns: 0 while open, 1 for accept, 2 for cancel.
 
 ### message_pageDraw
 
@@ -224,7 +275,7 @@ No docblock yet.
 void message_pageDraw(void);
 ```
 
-No docblock yet.
+Draws the message box frame and its text once the box has finished opening.
 
 ### defaultmessagetick
 
@@ -232,7 +283,9 @@ No docblock yet.
 int defaultmessagetick(void);
 ```
 
-No docblock yet.
+Default message box input. Any of the confirm or cancel buttons accepts.
+
+Returns: 1 when a button was pressed, otherwise 0.
 
 ### message_pageTick
 
@@ -240,7 +293,7 @@ No docblock yet.
 void message_pageTick(void);
 ```
 
-No docblock yet.
+Keeps the mouse inside the message box and runs its check function. When it returns a result the page closes, a sound plays and the saved flags are restored.
 
 ### mmStartMessage
 
@@ -248,7 +301,13 @@ No docblock yet.
 void mmStartMessage(unsigned char *msg, int colour, int (*func)(void));
 ```
 
-No docblock yet.
+Opens a message box centred in the window with a copy of the text, a colour and an optional check function.
+
+Parameters:
+
+- `msg`: Text, at most 1023 bytes are copied.
+- `colour`: Box colour.
+- `func`: Check function that returns 0, 1 or 2, or null for the default.
 
 ### settings_pageTick
 
@@ -256,7 +315,11 @@ No docblock yet.
 void settings_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the settings page. A cancel button closes it.
+
+Parameters:
+
+- `page`: Settings page.
 
 ### mmenterdesc_pageDraw
 
@@ -264,7 +327,11 @@ No docblock yet.
 void mmenterdesc_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the description entry page and its text editor.
+
+Parameters:
+
+- `page`: Page to draw.
 
 ### mmenterdesc_pageTick
 
@@ -272,7 +339,11 @@ No docblock yet.
 void mmenterdesc_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Runs the description text entry. It starts the editor on the first tick, then copies the text to the map description on accept and fills in a default map name if it is empty.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### mapsettings_pageTick
 
@@ -280,7 +351,11 @@ No docblock yet.
 void mapsettings_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the map settings page. Choosing item 3 restarts the description entry state.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### testmap_pageDraw
 
@@ -288,7 +363,11 @@ No docblock yet.
 void testmap_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the test map page with an icon showing which game modes can run, and a help note for a disabled mode.
+
+Parameters:
+
+- `page`: Page to draw.
 
 ### testmap_pageTick
 
@@ -296,7 +375,11 @@ No docblock yet.
 void testmap_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Updates the game mode names and which modes can run. Choosing a mode saves the map and starts a game reset with it, with four players for modes 2 and 5.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### mapnameedit_pageDraw
 
@@ -304,7 +387,11 @@ No docblock yet.
 void mapnameedit_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the map name entry page.
+
+Parameters:
+
+- `page`: Page to draw.
 
 ### mapnameedit_pageTick
 
@@ -312,7 +399,11 @@ No docblock yet.
 void mapnameedit_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Runs the map name editor and closes the page when it is accepted or cancelled.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### confirmyesno
 
@@ -320,7 +411,9 @@ No docblock yet.
 int confirmyesno(void);
 ```
 
-No docblock yet.
+Message box check function that accepts on the confirm button and cancels on the back button.
+
+Returns: 1 for accept, 2 for cancel, 0 for neither.
 
 ### CircleYesTriangleNo
 
@@ -328,7 +421,9 @@ No docblock yet.
 int CircleYesTriangleNo(void);
 ```
 
-No docblock yet.
+Message box check function that accepts on the circle button and cancels on the triangle button.
+
+Returns: 1 for accept, 2 for cancel, 0 for neither.
 
 ### updateDir
 
@@ -336,7 +431,11 @@ No docblock yet.
 void updateDir(int a);
 ```
 
-No docblock yet.
+Bumps the directory revision, refreshes its checksum and starts a memory card save of the directory.
+
+Parameters:
+
+- `a`: Non zero when the save follows a delete, which picks the deleting text and sets a flag.
 
 ### mapfile_pageDraw
 
@@ -344,7 +443,13 @@ No docblock yet.
 void mapfile_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the load and save file list with its frame, scroll arrows and the time stamp of each file.
+
+Parameters:
+
+- `page`: Page to draw.
+
+Note: The frame is taller in the EU build.
 
 ### mapfile_pageTick
 
@@ -352,7 +457,11 @@ No docblock yet.
 void mapfile_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Runs the file page state machine. It reads the directory from the card, then handles the list, new file, load, save and delete steps.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ### mmStartMainMenu
 
@@ -360,7 +469,7 @@ No docblock yet.
 void mmStartMainMenu(void);
 ```
 
-No docblock yet.
+Opens the main menu page and plays the open sound.
 
 ### exitmapmaker
 
@@ -368,7 +477,7 @@ No docblock yet.
 void exitmapmaker(void);
 ```
 
-No docblock yet.
+Backs up the map and starts a game reset back to the front end level.
 
 ### quitconfirmfunc
 
@@ -376,7 +485,9 @@ No docblock yet.
 int quitconfirmfunc(void);
 ```
 
-No docblock yet.
+Message box check function for quit. Accepting sets the quit flag.
+
+Returns: 1 for accept, 2 for cancel, 0 for neither.
 
 ### clearmapconfirmfunc
 
@@ -384,7 +495,9 @@ No docblock yet.
 int clearmapconfirmfunc(void);
 ```
 
-No docblock yet.
+Message box check function for clear map. Accepting backs up the map, clears it and resets the view.
+
+Returns: 1 for accept, 2 for cancel, 0 for neither.
 
 ### menu_pageDrawAfter
 
@@ -392,7 +505,11 @@ No docblock yet.
 void menu_pageDrawAfter(PageInfo *page);
 ```
 
-No docblock yet.
+Dims a menu page that is not on top.
+
+Parameters:
+
+- `page`: Page to draw.
 
 ### mmmain_pageTick
 
@@ -400,7 +517,11 @@ No docblock yet.
 void mmmain_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the main menu. It enables items by map state and runs undo, centre, clear, info, load, save and quit.
+
+Parameters:
+
+- `page`: Main menu page.
 
 ### rollmenumake
 
@@ -408,7 +529,16 @@ No docblock yet.
 int rollmenumake(IBx *b, MenuLayout *menu, u16 id, int single);
 ```
 
-No docblock yet.
+Builds boxes for a rolling menu that shows the current item with its neighbours and animates the scroll. All other items are disabled.
+
+Parameters:
+
+- `b`: Output box array.
+- `menu`: Menu layout.
+- `id`: Id of the current item.
+- `single`: Non zero to show only the current item.
+
+Returns: Number of boxes made, or 0 when the id is not found.
 
 ### padact_pageDraw
 
@@ -416,7 +546,11 @@ No docblock yet.
 void padact_pageDraw(PageInfo *page);
 ```
 
-No docblock yet.
+Draws the highlight bar, the item highlight and the pointer for the pad action page, shifted by the roll offset.
+
+Parameters:
+
+- `page`: Page to draw.
 
 ### padact_pageTick
 
@@ -424,7 +558,11 @@ No docblock yet.
 void padact_pageTick(PageInfo *page);
 ```
 
-No docblock yet.
+Ticks the pad action page. It can load the current pad item into the menu, remove it, or set it, and it refuses an item whose group limit would be passed.
+
+Parameters:
+
+- `page`: Page being ticked.
 
 ---
 
