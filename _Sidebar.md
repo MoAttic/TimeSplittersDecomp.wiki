@@ -121,7 +121,6 @@
     - [bg](src/bg/bg.md)
   - boss
     - [boss](src/boss/boss.md)
-    - [marker](src/boss/marker.md)
   - cam
     - [cam](src/cam/cam.md)
   - chr
@@ -222,7 +221,6 @@
   - timer
     - [timers](src/timer/timers.md)
   - util
-    - [assert](src/util/assert.md)
     - [crc](src/util/crc.md)
     - [matrix](src/util/matrix.md)
     - [misc](src/util/misc.md)
