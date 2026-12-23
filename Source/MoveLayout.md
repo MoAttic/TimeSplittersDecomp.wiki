@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](MmObjsLayout) | [Up](Home) | [Next](Mprec)
+[Prev](MmfileLayout) | [Up](Home) | [Next](Mprec)
 
 # MoveLayout
 
@@ -36,6 +36,22 @@ No docblock yet.
 
 ```c
 struct MoveTag
+```
+
+No docblock yet.
+
+### struct FloorVert
+
+```c
+struct FloorVert
+```
+
+No docblock yet.
+
+### struct Floor
+
+```c
+struct Floor
 ```
 
 No docblock yet.

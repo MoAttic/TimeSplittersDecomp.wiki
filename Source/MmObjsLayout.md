@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](MmMenusLayout) | [Up](Home) | [Next](MoveLayout)
+[Prev](MmMenusLayout) | [Up](Home) | [Next](MmTilesLayout)
 
 # MmObjsLayout
 
@@ -20,6 +20,22 @@ No docblock yet.
 
 ```c
 struct ItemDef
+```
+
+No docblock yet.
+
+### struct MMItem
+
+```c
+struct MMItem
+```
+
+No docblock yet.
+
+### struct MMObj
+
+```c
+struct MMObj
 ```
 
 No docblock yet.

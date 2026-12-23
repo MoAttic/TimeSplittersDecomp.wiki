@@ -8,13 +8,7 @@ Source: `src/fx/weather.c`
 
 ## Data
 
-### struct Weather
-
-```c
-struct Weather
-```
-
-No docblock yet.
+None.
 
 ## Functions
 
@@ -135,6 +129,6 @@ Draws the weather effect.
 
 ## Related
 
-- Uses: none
+- Uses: [WeatherLayout](WeatherLayout)
 - Used By: none
 - Related Blobs: none

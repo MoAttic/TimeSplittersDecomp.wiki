@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](MenuLayout) | [Up](Home) | [Next](MmDialogsLayout)
+[Prev](MenuLayout) | [Up](Home) | [Next](MiscLayout)
 
 # MenusLayout
 
@@ -44,6 +44,30 @@ No docblock yet.
 
 ```c
 struct MenusWindow
+```
+
+No docblock yet.
+
+### struct MenusBox
+
+```c
+struct MenusBox
+```
+
+No docblock yet.
+
+### struct MenusPage
+
+```c
+struct MenusPage
+```
+
+No docblock yet.
+
+### struct MenusFrontDef
+
+```c
+struct MenusFrontDef
 ```
 
 No docblock yet.

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](DemoLayout) | [Up](Home) | [Next](DtoaLayout)
+[Prev](DemoLayout) | [Up](Home) | [Next](DpBitLayout)
 
 # DlLayout
 
@@ -20,6 +20,38 @@ No docblock yet.
 
 ```c
 struct TexBufEntry
+```
+
+No docblock yet.
+
+### struct TexBuf
+
+```c
+struct TexBuf
+```
+
+No docblock yet.
+
+### struct ClipTagVif
+
+```c
+struct ClipTagVif
+```
+
+No docblock yet.
+
+### struct BlendVif
+
+```c
+struct BlendVif
+```
+
+No docblock yet.
+
+### struct DlGsFrame
+
+```c
+struct DlGsFrame
 ```
 
 No docblock yet.

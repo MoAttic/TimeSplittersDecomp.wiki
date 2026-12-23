@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](BgLayout) | [Up](Home) | [Next](BulletLayout)
+[Prev](BlastringLayout) | [Up](Home) | [Next](BulletLayout)
 
 # BossLayout
 

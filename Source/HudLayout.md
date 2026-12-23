@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](GunLayout) | [Up](Home) | [Next](ImageprocLayout)
+[Prev](GunLayout) | [Up](Home) | [Next](ImageLayout)
 
 # HudLayout
 

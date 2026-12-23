@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](HudLayout) | [Up](Home) | [Next](ImpureLayout)
+[Prev](ImageLayout) | [Up](Home) | [Next](ImpureLayout)
 
 # ImageprocLayout
 
@@ -12,6 +12,14 @@ Source: `include/imageproc_layout.h`
 
 ```c
 struct DmaTag
+```
+
+No docblock yet.
+
+### struct Window
+
+```c
+struct Window
 ```
 
 No docblock yet.
