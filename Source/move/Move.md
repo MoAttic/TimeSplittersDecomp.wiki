@@ -8,22 +8,6 @@ Source: `src/move/move.c`
 
 ## Data
 
-### struct RoomDef
-
-```c
-struct RoomDef
-```
-
-No docblock yet.
-
-### struct BgRoom
-
-```c
-struct BgRoom
-```
-
-No docblock yet.
-
 ### struct FloorVert
 
 ```c
@@ -36,22 +20,6 @@ No docblock yet.
 
 ```c
 struct Floor
-```
-
-No docblock yet.
-
-### struct SlideChr
-
-```c
-struct SlideChr
-```
-
-No docblock yet.
-
-### struct MoveTag
-
-```c
-struct MoveTag
 ```
 
 No docblock yet.
@@ -261,6 +229,6 @@ Parameters:
 
 ## Related
 
-- Uses: none
+- Uses: [MoveLayout](MoveLayout)
 - Used By: none
 - Related Blobs: none

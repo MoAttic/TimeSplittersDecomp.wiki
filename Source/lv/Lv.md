@@ -16,22 +16,6 @@ struct LvInfo
 
 No docblock yet.
 
-### struct MmFileInfo
-
-```c
-struct MmFileInfo
-```
-
-No docblock yet.
-
-### struct Player
-
-```c
-struct Player
-```
-
-No docblock yet.
-
 ## Functions
 
 ### lvGetNumFromName
@@ -88,6 +72,6 @@ Returns: Sky prop id, or a fallback value when the level is not listed.
 
 ## Related
 
-- Uses: none
+- Uses: [LvLayout](LvLayout)
 - Used By: none
 - Related Blobs: none

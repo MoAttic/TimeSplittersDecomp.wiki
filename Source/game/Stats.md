@@ -16,22 +16,6 @@ struct PlayerStats
 
 No docblock yet.
 
-### struct StatsGameParms
-
-```c
-struct StatsGameParms
-```
-
-No docblock yet.
-
-### struct LifeStats
-
-```c
-struct LifeStats
-```
-
-No docblock yet.
-
 ## Functions
 
 ### StatsReset
@@ -310,7 +294,7 @@ Note: Ignored when an id is out of range.
 ### StatsLifeReset
 
 ```c
-void StatsLifeReset(LifeStats *stats);
+void StatsLifeReset(StatsLifeStats *stats);
 ```
 
 Clears a lifetime stats record.
@@ -322,7 +306,7 @@ Parameters:
 ### StatsAddToLife
 
 ```c
-void StatsAddToLife(LifeStats *life, int player);
+void StatsAddToLife(StatsLifeStats *life, int player);
 ```
 
 Adds the match stats of a player into a lifetime record.
@@ -335,7 +319,7 @@ Parameters:
 ### StatsGetOverallLifestats
 
 ```c
-void StatsGetOverallLifestats(LifeStats *out, LifeStats *lifeA, LifeStats *lifeB, LifeStats *lifeC);
+void StatsGetOverallLifestats(StatsLifeStats *out, StatsLifeStats *lifeA, StatsLifeStats *lifeB, StatsLifeStats *lifeC);
 ```
 
 Sums three lifetime records into one overall record.
@@ -380,6 +364,6 @@ Returns: Number of awards, up to 3.
 
 ## Related
 
-- Uses: none
+- Uses: [StatsLayout](StatsLayout)
 - Used By: none
 - Related Blobs: none

@@ -8,37 +8,7 @@ Source: `src/propsetup/propsetup.c`
 
 ## Data
 
-### struct Prop
-
-```c
-struct Prop
-```
-
-No docblock yet.
-
-### struct PropData
-
-```c
-struct PropData
-```
-
-No docblock yet.
-
-### struct PropType
-
-```c
-struct PropType
-```
-
-No docblock yet.
-
-### struct Player
-
-```c
-struct Player
-```
-
-No docblock yet.
+None.
 
 ## Functions
 
@@ -72,33 +42,33 @@ Tells whether a prop number may be placed by the editor. Only prop types 1 and 8
 
 Parameters:
 
-- `n`: Prop table index.
+- `n`: PropsetupProp table index.
 
 Returns: Nonzero when valid.
 
 ### propEditDelete
 
 ```c
-static void propEditDelete(Prop *prop);
+static void propEditDelete(PropsetupProp *prop);
 ```
 
 Deletes a prop from the world.
 
 Parameters:
 
-- `prop`: Prop to delete.
+- `prop`: PropsetupProp to delete.
 
 ### propEditCreate
 
 ```c
-static Prop *propEditCreate(int num, int extref);
+static PropsetupProp *propEditCreate(int num, int extref);
 ```
 
 Creates a prop at the aim point of the current player.
 
 Parameters:
 
-- `num`: Prop table index.
+- `num`: PropsetupProp table index.
 - `extref`: External reference value for the new prop.
 
 Returns: The new prop.
@@ -106,26 +76,26 @@ Returns: The new prop.
 ### propEditMove
 
 ```c
-void propEditMove(Prop *prop);
+void propEditMove(PropsetupProp *prop);
 ```
 
 Moves the held prop to the aim position of the current player.
 
 Parameters:
 
-- `prop`: Prop being moved.
+- `prop`: PropsetupProp being moved.
 
 ### propEditChange
 
 ```c
-void propEditChange(Prop *prop, int dir);
+void propEditChange(PropsetupProp *prop, int dir);
 ```
 
 Steps a prop to the next valid prop number in a direction. Wraps at both ends of the table, whose last index is 713.
 
 Parameters:
 
-- `prop`: Prop being changed.
+- `prop`: PropsetupProp being changed.
 - `dir`: Step of 1 or -1.
 
 ### propEditGfx
@@ -140,6 +110,6 @@ Draws the prop editor display. Does nothing.
 
 ## Related
 
-- Uses: none
+- Uses: [PropsetupLayout](PropsetupLayout)
 - Used By: none
 - Related Blobs: none

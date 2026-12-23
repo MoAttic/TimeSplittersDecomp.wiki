@@ -8,37 +8,7 @@ Source: `src/menu/menu.c`
 
 ## Data
 
-### struct MenuItem
-
-```c
-struct MenuItem
-```
-
-No docblock yet.
-
-### struct Menu
-
-```c
-struct Menu
-```
-
-No docblock yet.
-
-### struct Player
-
-```c
-struct Player
-```
-
-No docblock yet.
-
-### struct Window
-
-```c
-struct Window
-```
-
-No docblock yet.
+None.
 
 ## Functions
 
@@ -85,7 +55,7 @@ Note: Menu item labels can be either a string or a function that returns one, an
 ### gettextfromfunction
 
 ```c
-void *gettextfromfunction(void *(*fn)(MenuItem *), MenuItem *it);
+void *gettextfromfunction(void *(*fn)(MenuMenuItem *), MenuMenuItem *it);
 ```
 
 Calls a label function of a menu item.
@@ -100,7 +70,7 @@ Returns: The text the function returns.
 ### menuitemCalcSize
 
 ```c
-void menuitemCalcSize(MenuItem *it, int *sz);
+void menuitemCalcSize(MenuMenuItem *it, int *sz);
 ```
 
 Measures the size of a menu item from its text.
@@ -131,7 +101,7 @@ Returns: Position along this axis.
 ### menuitemInit
 
 ```c
-void menuitemInit(MenuItem *it);
+void menuitemInit(MenuMenuItem *it);
 ```
 
 Measures an item and places it relative to its reference item.
@@ -171,7 +141,7 @@ Reads the controller each frame and moves the focus or runs the focused item.
 ### menuitemGfx
 
 ```c
-void menuitemGfx(MenuItem *it);
+void menuitemGfx(MenuMenuItem *it);
 ```
 
 Draws one menu item, highlighted when focused.
@@ -231,6 +201,6 @@ Draws the message box text on a centered panel.
 
 ## Related
 
-- Uses: none
+- Uses: [MenuLayout](MenuLayout)
 - Used By: none
 - Related Blobs: none

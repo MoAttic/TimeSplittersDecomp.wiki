@@ -24,30 +24,6 @@ struct LvItemDef
 
 No docblock yet.
 
-### struct LvTsParms
-
-```c
-struct LvTsParms
-```
-
-No docblock yet.
-
-### struct LvTileSetSetup
-
-```c
-struct LvTileSetSetup
-```
-
-No docblock yet.
-
-### struct TilePads
-
-```c
-struct TilePads
-```
-
-No docblock yet.
-
 ### struct TileRef
 
 ```c
@@ -72,154 +48,10 @@ struct LvGunCombo
 
 No docblock yet.
 
-### struct LvGun
-
-```c
-struct LvGun
-```
-
-No docblock yet.
-
-### struct LastStandSpawn
-
-```c
-struct LastStandSpawn
-```
-
-No docblock yet.
-
-### struct LastStandLevel
-
-```c
-struct LastStandLevel
-```
-
-No docblock yet.
-
-### struct LastStandCharacter
-
-```c
-struct LastStandCharacter
-```
-
-No docblock yet.
-
-### struct SpawnPad
-
-```c
-struct SpawnPad
-```
-
-No docblock yet.
-
-### struct SpawnLevel
-
-```c
-struct SpawnLevel
-```
-
-No docblock yet.
-
 ### struct LvPad
 
 ```c
 struct LvPad
-```
-
-No docblock yet.
-
-### struct LvPlayer
-
-```c
-struct LvPlayer
-```
-
-No docblock yet.
-
-### struct LvSetupProp
-
-```c
-struct LvSetupProp
-```
-
-No docblock yet.
-
-### struct LvSetupExtref
-
-```c
-struct LvSetupExtref
-```
-
-No docblock yet.
-
-### struct LvSetup
-
-```c
-struct LvSetup
-```
-
-No docblock yet.
-
-### struct LvEffect
-
-```c
-struct LvEffect
-```
-
-No docblock yet.
-
-### struct LvPreA
-
-```c
-struct LvPreA
-```
-
-No docblock yet.
-
-### struct LvPreB
-
-```c
-struct LvPreB
-```
-
-No docblock yet.
-
-### struct LvPreC
-
-```c
-struct LvPreC
-```
-
-No docblock yet.
-
-### struct LvPreD
-
-```c
-struct LvPreD
-```
-
-No docblock yet.
-
-### struct LvPreE
-
-```c
-struct LvPreE
-```
-
-No docblock yet.
-
-### struct LvPreSetup
-
-```c
-struct LvPreSetup
-```
-
-No docblock yet.
-
-### struct LvPreParms
-
-```c
-struct LvPreParms
 ```
 
 No docblock yet.
@@ -490,7 +322,7 @@ Fills the pad number of each setup prop from its external reference.
 ### setupProp
 
 ```c
-void setupProp(LvSetupProp *p);
+void setupProp(LvsetupLvSetupProp *p);
 ```
 
 Creates a prop from a setup entry, with special handling for special and water props.
@@ -579,6 +411,6 @@ Sets the starting doors, links and story flags of the current story level.
 
 ## Related
 
-- Uses: none
+- Uses: [LvsetupLayout](LvsetupLayout)
 - Used By: none
 - Related Blobs: none

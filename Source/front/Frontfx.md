@@ -8,26 +8,10 @@ Source: `src/front/frontfx.c`
 
 ## Data
 
-### struct FrontTexInfo
-
-```c
-struct FrontTexInfo
-```
-
-No docblock yet.
-
 ### struct FrontTexBuf
 
 ```c
 struct FrontTexBuf
-```
-
-No docblock yet.
-
-### struct FrontTexture
-
-```c
-struct FrontTexture
 ```
 
 No docblock yet.
@@ -253,6 +237,6 @@ Draws the unlock announcement effect.
 
 ## Related
 
-- Uses: none
+- Uses: [FrontfxLayout](FrontfxLayout)
 - Used By: none
 - Related Blobs: none

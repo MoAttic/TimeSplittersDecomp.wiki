@@ -24,26 +24,10 @@ struct UnlockSet
 
 No docblock yet.
 
-### struct ChallengeStat
-
-```c
-struct ChallengeStat
-```
-
-No docblock yet.
-
 ### struct UnlockStoryEntry
 
 ```c
 struct UnlockStoryEntry
-```
-
-No docblock yet.
-
-### struct SaveData
-
-```c
-struct SaveData
 ```
 
 No docblock yet.
@@ -184,6 +168,6 @@ Note: A cheat flag makes every definition count as met.
 
 ## Related
 
-- Uses: none
+- Uses: [UnlockLayout](UnlockLayout)
 - Used By: none
 - Related Blobs: none

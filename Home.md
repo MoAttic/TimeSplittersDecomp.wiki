@@ -10,45 +10,96 @@
 
 ### Source
 
+- [AnimLayout](AnimLayout): 30 types, 0 functions
 - [BgLayout](BgLayout): 22 types, 0 functions
+- [BossLayout](BossLayout): 3 types, 0 functions
 - [BulletLayout](BulletLayout): 7 types, 0 functions
+- [CamLayout](CamLayout): 4 types, 0 functions
 - [CarLayout](CarLayout): 10 types, 0 functions
 - [CartridgeLayout](CartridgeLayout): 3 types, 0 functions
+- [ChallengeLayout](ChallengeLayout): 4 types, 0 functions
+- [CheatsLayout](CheatsLayout): 1 type, 0 functions
+- [ChrLayout](ChrLayout): 32 types, 0 functions
 - [CreditsLayout](CreditsLayout): 2 types, 0 functions
+- [DebugmenuLayout](DebugmenuLayout): 2 types, 0 functions
 - [DecalLayout](DecalLayout): 11 types, 0 functions
+- [DemoLayout](DemoLayout): 1 type, 0 functions
 - [DlLayout](DlLayout): 2 types, 0 functions
+- [DtoaLayout](DtoaLayout): 2 types, 0 functions
 - [EmLayout](EmLayout): 1 type, 0 functions
 - [EnemyLayout](EnemyLayout): 13 types, 0 functions
+- [FflushLayout](FflushLayout): 2 types, 0 functions
+- [FindfpLayout](FindfpLayout): 3 types, 0 functions
+- [FrontMpgLayout](FrontMpgLayout): 22 types, 0 functions
+- [FrontfxLayout](FrontfxLayout): 2 types, 0 functions
+- [FvwriteLayout](FvwriteLayout): 1 type, 0 functions
+- [FwalkLayout](FwalkLayout): 3 types, 0 functions
+- [GameLayout](GameLayout): 23 types, 0 functions
+- [GlueLayout](GlueLayout): 1 type, 0 functions
 - [GunLayout](GunLayout): 19 types, 0 functions
+- [HudLayout](HudLayout): 16 types, 0 functions
 - [ImageprocLayout](ImageprocLayout): 1 type, 0 functions
+- [ImpureLayout](ImpureLayout): 2 types, 0 functions
+- [IngameLayout](IngameLayout): 22 types, 0 functions
+- [JoyLayout](JoyLayout): 1 type, 0 functions
+- [LibdmaLayout](LibdmaLayout): 1 type, 0 functions
+- [LoadingLayout](LoadingLayout): 5 types, 0 functions
+- [LvLayout](LvLayout): 8 types, 0 functions
+- [LvsetupLayout](LvsetupLayout): 21 types, 0 functions
+- [MakebufLayout](MakebufLayout): 2 types, 0 functions
+- [McseqLayout](McseqLayout): 1 type, 0 functions
+- [MenuLayout](MenuLayout): 4 types, 0 functions
+- [MenusLayout](MenusLayout): 5 types, 0 functions
 - [MmDialogsLayout](MmDialogsLayout): 4 types, 0 functions
 - [MmDrawLayout](MmDrawLayout): 6 types, 0 functions
 - [MmFiles](MmFiles): 3 types, 0 functions
 - [MmMainLayout](MmMainLayout): 5 types, 0 functions
 - [MmMenusLayout](MmMenusLayout): 9 types, 0 functions
 - [MmObjsLayout](MmObjsLayout): 2 types, 0 functions
+- [MoveLayout](MoveLayout): 4 types, 0 functions
 - [Mprec](Mprec): 2 types, 0 functions
+- [MprecLayout](MprecLayout): 2 types, 0 functions
+- [MusicLayout](MusicLayout): 1 type, 0 functions
 - [ObLayout](ObLayout): 15 types, 0 functions
+- [PadLayout](PadLayout): 3 types, 0 functions
 - [ParticleLayout](ParticleLayout): 20 types, 0 functions
 - [PlayerLayout](PlayerLayout): 48 types, 0 functions
+- [PrintfLayout](PrintfLayout): 1 type, 0 functions
 - [PropLayout](PropLayout): 65 types, 0 functions
+- [PropsetupLayout](PropsetupLayout): 4 types, 0 functions
 - [Ps2Regs](Ps2Regs): 1 type, 0 functions
+- [RefillLayout](RefillLayout): 1 type, 0 functions
 - [RoomlightLayout](RoomlightLayout): 3 types, 0 functions
+- [SignonLayout](SignonLayout): 3 types, 0 functions
+- [SoundLayout](SoundLayout): 4 types, 0 functions
+- [SoundtoolLayout](SoundtoolLayout): 1 type, 0 functions
 - [SpecialLayout](SpecialLayout): 12 types, 0 functions
 - [SpecialfxLayout](SpecialfxLayout): 3 types, 0 functions
+- [SprintfLayout](SprintfLayout): 1 type, 0 functions
+- [SscanfLayout](SscanfLayout): 1 type, 0 functions
 - [StarfieldLayout](StarfieldLayout): 3 types, 0 functions
+- [StatsLayout](StatsLayout): 3 types, 0 functions
+- [TextLayout](TextLayout): 2 types, 0 functions
+- [TextboxLayout](TextboxLayout): 2 types, 0 functions
+- [TimersLayout](TimersLayout): 1 type, 0 functions
+- [UngetcLayout](UngetcLayout): 1 type, 0 functions
+- [UnlockLayout](UnlockLayout): 2 types, 0 functions
+- [VfprintfLayout](VfprintfLayout): 2 types, 0 functions
+- [VsprintfLayout](VsprintfLayout): 1 type, 0 functions
+- [WsetupLayout](WsetupLayout): 1 type, 0 functions
 - [ZbtestLayout](ZbtestLayout): 1 type, 0 functions
+- [ZoomboxLayout](ZoomboxLayout): 1 type, 0 functions
 - anim
-  - [Anim](Anim): 37 types, 33 functions
+  - [Anim](Anim): 7 types, 33 functions
 - bg
   - [Bg](Bg): 25 types, 74 functions
 - boss
-  - [Boss](Boss): 8 types, 18 functions
+  - [Boss](Boss): 5 types, 18 functions
   - [Marker](Marker): 0 types, 1 function
 - cam
-  - [Cam](Cam): 3 types, 6 functions
+  - [Cam](Cam): 0 types, 6 functions
 - chr
-  - [Chr](Chr): 40 types, 27 functions
+  - [Chr](Chr): 8 types, 27 functions
 - em
   - [Dl](Dl): 4 types, 21 functions
   - [Em](Em): 4 types, 13 functions
@@ -61,15 +112,15 @@
   - [Preload](Preload): 3 types, 14 functions
 - front
   - [Front](Front): 6 types, 16 functions
-  - [FrontMpg](FrontMpg): 46 types, 149 functions
-  - [Frontfx](Frontfx): 7 types, 16 functions
+  - [FrontMpg](FrontMpg): 25 types, 149 functions
+  - [Frontfx](Frontfx): 5 types, 16 functions
   - [Frontred](Frontred): 2 types, 4 functions
   - [Gui](Gui): 4 types, 15 functions
-  - [Loading](Loading): 5 types, 4 functions
-  - [Mcseq](Mcseq): 4 types, 5 functions
-  - [Menus](Menus): 10 types, 14 functions
+  - [Loading](Loading): 0 types, 4 functions
+  - [Mcseq](Mcseq): 3 types, 5 functions
+  - [Menus](Menus): 5 types, 14 functions
   - [Textbox](Textbox): 2 types, 4 functions
-  - [Zoombox](Zoombox): 3 types, 7 functions
+  - [Zoombox](Zoombox): 2 types, 7 functions
 - fx
   - [Blastring](Blastring): 2 types, 4 functions
   - [Credits](Credits): 8 types, 18 functions
@@ -82,13 +133,13 @@
   - [Weather](Weather): 1 type, 10 functions
   - [Zbtest](Zbtest): 8 types, 24 functions
 - game
-  - [Challenge](Challenge): 7 types, 13 functions
-  - [Cheats](Cheats): 3 types, 6 functions
-  - [Demo](Demo): 1 type, 6 functions
-  - [Game](Game): 29 types, 32 functions
-  - [Signon](Signon): 12 types, 25 functions
-  - [Stats](Stats): 3 types, 25 functions
-  - [Unlock](Unlock): 5 types, 9 functions
+  - [Challenge](Challenge): 3 types, 13 functions
+  - [Cheats](Cheats): 2 types, 6 functions
+  - [Demo](Demo): 0 types, 6 functions
+  - [Game](Game): 6 types, 32 functions
+  - [Signon](Signon): 9 types, 25 functions
+  - [Stats](Stats): 1 type, 25 functions
+  - [Unlock](Unlock): 3 types, 9 functions
 - gun
   - [Bullet](Bullet): 0 types, 23 functions
   - [Cartridge](Cartridge): 6 types, 5 functions
@@ -96,14 +147,14 @@
 - hittest
   - [Hittest](Hittest): 0 types, 15 functions
 - hud
-  - [Hud](Hud): 23 types, 27 functions
+  - [Hud](Hud): 8 types, 27 functions
 - ilink
   - [Ilink](Ilink): 0 types, 9 functions
 - joy
-  - [Joy](Joy): 3 types, 44 functions
+  - [Joy](Joy): 2 types, 44 functions
 - lv
-  - [Lv](Lv): 3 types, 4 functions
-  - [Lvsetup](Lvsetup): 27 types, 27 functions
+  - [Lv](Lv): 1 type, 4 functions
+  - [Lvsetup](Lvsetup): 6 types, 27 functions
 - mapmaker
   - [MmDialogs](MmDialogs): 22 types, 39 functions
   - [MmDraw](MmDraw): 4 types, 22 functions
@@ -118,15 +169,15 @@
   - [Mem](Mem): 0 types, 13 functions
   - [Memdb](Memdb): 0 types, 5 functions
 - menu
-  - [Debugmenu](Debugmenu): 4 types, 55 functions
-  - [Ingame](Ingame): 18 types, 8 functions
-  - [Menu](Menu): 4 types, 17 functions
+  - [Debugmenu](Debugmenu): 2 types, 55 functions
+  - [Ingame](Ingame): 6 types, 8 functions
+  - [Menu](Menu): 0 types, 17 functions
 - move
-  - [Move](Move): 6 types, 11 functions
+  - [Move](Move): 2 types, 11 functions
 - ob
   - [Ob](Ob): 6 types, 7 functions
 - pad
-  - [Pad](Pad): 11 types, 61 functions
+  - [Pad](Pad): 8 types, 61 functions
 - player
   - [Player](Player): 6 types, 19 functions
 - prop
@@ -134,16 +185,16 @@
   - [Prop](Prop): 12 types, 86 functions
   - [Special](Special): 3 types, 58 functions
 - propsetup
-  - [Propsetup](Propsetup): 4 types, 8 functions
+  - [Propsetup](Propsetup): 0 types, 8 functions
 - sound
-  - [Music](Music): 1 type, 15 functions
-  - [Sound](Sound): 9 types, 28 functions
-  - [Soundtool](Soundtool): 13 types, 17 functions
+  - [Music](Music): 0 types, 15 functions
+  - [Sound](Sound): 5 types, 28 functions
+  - [Soundtool](Soundtool): 12 types, 17 functions
   - [Streamrpc](Streamrpc): 1 type, 2 functions
 - text
-  - [Text](Text): 7 types, 11 functions
+  - [Text](Text): 5 types, 11 functions
 - timer
-  - [Timers](Timers): 2 types, 6 functions
+  - [Timers](Timers): 1 type, 6 functions
 - util
   - [Assert](Assert): 0 types, 1 function
   - [Crc](Crc): 0 types, 2 functions

@@ -8,13 +8,7 @@ Source: `src/sound/music.c`
 
 ## Data
 
-### struct GameVar
-
-```c
-struct GameVar
-```
-
-No docblock yet.
+None.
 
 ## Functions
 
@@ -159,6 +153,6 @@ Fades the music volume toward its target each frame.
 
 ## Related
 
-- Uses: none
+- Uses: [MusicLayout](MusicLayout)
 - Used By: none
 - Related Blobs: none

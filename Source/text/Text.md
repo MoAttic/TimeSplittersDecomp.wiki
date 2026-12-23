@@ -16,26 +16,10 @@ struct Font
 
 No docblock yet.
 
-### struct TexInfo
-
-```c
-struct TexInfo
-```
-
-No docblock yet.
-
 ### struct FontChar
 
 ```c
 struct FontChar
-```
-
-No docblock yet.
-
-### struct TextTexBufEntry
-
-```c
-struct TextTexBufEntry
 ```
 
 No docblock yet.
@@ -209,6 +193,6 @@ Parameters:
 
 ## Related
 
-- Uses: none
+- Uses: [TextLayout](TextLayout)
 - Used By: none
 - Related Blobs: none

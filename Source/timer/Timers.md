@@ -16,14 +16,6 @@ struct Timer
 
 No docblock yet.
 
-### struct TimerBytes
-
-```c
-struct TimerBytes
-```
-
-No docblock yet.
-
 ## Functions
 
 ### timerRestart
@@ -91,6 +83,6 @@ Parameters:
 
 ## Related
 
-- Uses: none
+- Uses: [TimersLayout](TimersLayout)
 - Used By: none
 - Related Blobs: none

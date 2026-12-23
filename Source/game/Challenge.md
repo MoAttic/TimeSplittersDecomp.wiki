@@ -32,38 +32,6 @@ struct ChallengeDef
 
 No docblock yet.
 
-### struct GameParms
-
-```c
-struct GameParms
-```
-
-No docblock yet.
-
-### struct ChallengeRecord
-
-```c
-struct ChallengeRecord
-```
-
-No docblock yet.
-
-### struct ChallengePlayerScores
-
-```c
-struct ChallengePlayerScores
-```
-
-No docblock yet.
-
-### struct ChallengeProp
-
-```c
-struct ChallengeProp
-```
-
-No docblock yet.
-
 ## Functions
 
 ### challengeGetSetupNum
@@ -218,6 +186,6 @@ Checks the conditions of the current challenge each frame and completes or fails
 
 ## Related
 
-- Uses: none
+- Uses: [ChallengeLayout](ChallengeLayout)
 - Used By: none
 - Related Blobs: none

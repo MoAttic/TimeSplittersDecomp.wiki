@@ -24,14 +24,6 @@ struct GameVar
 
 No docblock yet.
 
-### struct GameParms
-
-```c
-struct GameParms
-```
-
-No docblock yet.
-
 ### struct PlayerPrefs
 
 ```c
@@ -84,22 +76,6 @@ No docblock yet.
 
 ```c
 struct StatsData
-```
-
-No docblock yet.
-
-### struct StatsRow
-
-```c
-struct StatsRow
-```
-
-No docblock yet.
-
-### struct NewStats
-
-```c
-struct NewStats
 ```
 
 No docblock yet.
@@ -401,6 +377,6 @@ Debug hook that lists the profiles once a second.
 
 ## Related
 
-- Uses: none
+- Uses: [SignonLayout](SignonLayout)
 - Used By: none
 - Related Blobs: none

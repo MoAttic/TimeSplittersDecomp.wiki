@@ -32,14 +32,6 @@ struct PageDef
 
 No docblock yet.
 
-### struct MenuItem
-
-```c
-struct MenuItem
-```
-
-No docblock yet.
-
 ## Functions
 
 ### mcseqSlotMakeName
@@ -103,6 +95,6 @@ Returns: Result of the current step, or the user choice while a prompt is up.
 
 ## Related
 
-- Uses: none
+- Uses: [McseqLayout](McseqLayout)
 - Used By: none
 - Related Blobs: none

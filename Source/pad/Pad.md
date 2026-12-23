@@ -32,26 +32,10 @@ struct Route
 
 No docblock yet.
 
-### struct GameParms
-
-```c
-struct GameParms
-```
-
-No docblock yet.
-
 ### struct Hall
 
 ```c
 struct Hall
-```
-
-No docblock yet.
-
-### struct PadPlayer
-
-```c
-struct PadPlayer
 ```
 
 No docblock yet.
@@ -84,14 +68,6 @@ No docblock yet.
 
 ```c
 struct TileLink
-```
-
-No docblock yet.
-
-### struct PadPreload
-
-```c
-struct PadPreload
 ```
 
 No docblock yet.
@@ -830,6 +806,6 @@ Returns: The pad index.
 
 ## Related
 
-- Uses: none
+- Uses: [PadLayout](PadLayout)
 - Used By: none
 - Related Blobs: none

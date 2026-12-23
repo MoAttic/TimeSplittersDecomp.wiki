@@ -40,42 +40,10 @@ struct DelaySound
 
 No docblock yet.
 
-### struct SoundPreloadFile
-
-```c
-struct SoundPreloadFile
-```
-
-No docblock yet.
-
-### struct SoundEntry
-
-```c
-struct SoundEntry
-```
-
-No docblock yet.
-
 ### struct SoundEffectAttr
 
 ```c
 struct SoundEffectAttr
-```
-
-No docblock yet.
-
-### struct SoundPlayer
-
-```c
-struct SoundPlayer
-```
-
-No docblock yet.
-
-### struct SoundSlot
-
-```c
-struct SoundSlot
 ```
 
 No docblock yet.
@@ -420,6 +388,6 @@ Parameters:
 
 ## Related
 
-- Uses: none
+- Uses: [SoundLayout](SoundLayout)
 - Used By: none
 - Related Blobs: none

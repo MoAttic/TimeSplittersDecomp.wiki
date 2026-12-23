@@ -8,13 +8,7 @@ Source: `src/game/demo.c`
 
 ## Data
 
-### struct DemoStart
-
-```c
-struct DemoStart
-```
-
-No docblock yet.
+None.
 
 ## Functions
 
@@ -90,6 +84,6 @@ Ends demo playback by switching the game state to leaving the level.
 
 ## Related
 
-- Uses: none
+- Uses: [DemoLayout](DemoLayout)
 - Used By: none
 - Related Blobs: none

@@ -8,29 +8,7 @@ Source: `src/cam/cam.c`
 
 ## Data
 
-### struct CamVec
-
-```c
-struct CamVec
-```
-
-No docblock yet.
-
-### struct CamProp
-
-```c
-struct CamProp
-```
-
-No docblock yet.
-
-### struct CamPlayer
-
-```c
-struct CamPlayer
-```
-
-No docblock yet.
+None.
 
 ## Functions
 
@@ -92,6 +70,6 @@ Updates the camera of the current player each frame. Builds the look target from
 
 ## Related
 
-- Uses: none
+- Uses: [CamLayout](CamLayout)
 - Used By: none
 - Related Blobs: none

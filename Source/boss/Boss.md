@@ -8,14 +8,6 @@ Source: `src/boss/boss.c`
 
 ## Data
 
-### struct DmaChan
-
-```c
-struct DmaChan
-```
-
-No docblock yet.
-
 ### struct BossSemaParam
 
 ```c
@@ -36,22 +28,6 @@ No docblock yet.
 
 ```c
 struct BossTag
-```
-
-No docblock yet.
-
-### struct BossProp
-
-```c
-struct BossProp
-```
-
-No docblock yet.
-
-### struct BossPlayer
-
-```c
-struct BossPlayer
 ```
 
 No docblock yet.
@@ -283,6 +259,6 @@ Returns: Handler status value for the interrupt dispatcher.
 
 ## Related
 
-- Uses: [Ps2Regs](Ps2Regs)
+- Uses: [BossLayout](BossLayout), [Ps2Regs](Ps2Regs)
 - Used By: none
 - Related Blobs: none

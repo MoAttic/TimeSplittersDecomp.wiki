@@ -6,6 +6,41 @@
 
 Every header of the code and the symbols it declares.
 
+## include/anim_layout.h
+
+Page: [AnimLayout](AnimLayout)
+
+- [AnimLayout struct AnimCurUnk58](AnimLayout#struct-animcurunk58): No docblock yet.
+- [AnimLayout struct CurAnim](AnimLayout#struct-curanim): No docblock yet.
+- [AnimLayout struct AnimChrSub](AnimLayout#struct-animchrsub): No docblock yet.
+- [AnimLayout struct AnimChr](AnimLayout#struct-animchr): No docblock yet.
+- [AnimLayout struct AnimUpdateChr](AnimLayout#struct-animupdatechr): No docblock yet.
+- [AnimLayout struct AnimUpdateProp](AnimLayout#struct-animupdateprop): No docblock yet.
+- [AnimLayout struct AnimUpdateModel](AnimLayout#struct-animupdatemodel): No docblock yet.
+- [AnimLayout struct AnimUpdateOb](AnimLayout#struct-animupdateob): No docblock yet.
+- [AnimLayout struct CalModel](AnimLayout#struct-calmodel): No docblock yet.
+- [AnimLayout struct PropState](AnimLayout#struct-propstate): No docblock yet.
+- [AnimLayout struct PropOb](AnimLayout#struct-propob): No docblock yet.
+- [AnimLayout struct EadTrack](AnimLayout#struct-eadtrack): No docblock yet.
+- [AnimLayout struct CalPart](AnimLayout#struct-calpart): No docblock yet.
+- [AnimLayout struct CalDoubleAlt](AnimLayout#struct-caldoublealt): No docblock yet.
+- [AnimLayout struct CalDoubleOb](AnimLayout#struct-caldoubleob): No docblock yet.
+- [AnimLayout struct AnimSlot](AnimLayout#struct-animslot): No docblock yet.
+- [AnimLayout struct AnimObject](AnimLayout#struct-animobject): No docblock yet.
+- [AnimLayout struct AnimActor](AnimLayout#struct-animactor): No docblock yet.
+- [AnimLayout struct AnimProp](AnimLayout#struct-animprop): No docblock yet.
+- [AnimLayout struct EadSkel](AnimLayout#struct-eadskel): No docblock yet.
+- [AnimLayout struct EadModel](AnimLayout#struct-eadmodel): No docblock yet.
+- [AnimLayout struct EarTrack](AnimLayout#struct-eartrack): No docblock yet.
+- [AnimLayout struct EarSkel](AnimLayout#struct-earskel): No docblock yet.
+- [AnimLayout struct EarModel](AnimLayout#struct-earmodel): No docblock yet.
+- [AnimLayout struct EarChr](AnimLayout#struct-earchr): No docblock yet.
+- [AnimLayout struct EarOb](AnimLayout#struct-earob): No docblock yet.
+- [AnimLayout struct AnimHitReact](AnimLayout#struct-animhitreact): No docblock yet.
+- [AnimLayout struct AhuSub](AnimLayout#struct-ahusub): No docblock yet.
+- [AnimLayout struct AhuCur](AnimLayout#struct-ahucur): No docblock yet.
+- [AnimLayout struct AhuOb](AnimLayout#struct-ahuob): No docblock yet.
+
 ## include/bg_layout.h
 
 Page: [BgLayout](BgLayout)
@@ -33,6 +68,14 @@ Page: [BgLayout](BgLayout)
 - [BgLayout struct GlassPaneD](BgLayout#struct-glasspaned): No docblock yet.
 - [BgLayout struct BgGameParms](BgLayout#struct-bggameparms): No docblock yet.
 
+## include/boss_layout.h
+
+Page: [BossLayout](BossLayout)
+
+- [BossLayout struct DmaChan](BossLayout#struct-dmachan): No docblock yet.
+- [BossLayout struct BossProp](BossLayout#struct-bossprop): No docblock yet.
+- [BossLayout struct BossPlayer](BossLayout#struct-bossplayer): No docblock yet.
+
 ## include/bullet_layout.h
 
 Page: [BulletLayout](BulletLayout)
@@ -44,6 +87,15 @@ Page: [BulletLayout](BulletLayout)
 - [BulletLayout struct Bullet](BulletLayout#struct-bullet): No docblock yet.
 - [BulletLayout struct BulletPlayer](BulletLayout#struct-bulletplayer): No docblock yet.
 - [BulletLayout struct BulletChr](BulletLayout#struct-bulletchr): No docblock yet.
+
+## include/cam_layout.h
+
+Page: [CamLayout](CamLayout)
+
+- [CamLayout struct CamVec](CamLayout#struct-camvec): No docblock yet.
+- [CamLayout struct CamProp](CamLayout#struct-camprop): No docblock yet.
+- [CamLayout struct CamPlayer](CamLayout#struct-camplayer): No docblock yet.
+- [CamLayout struct CamWindow](CamLayout#struct-camwindow): No docblock yet.
 
 ## include/car_layout.h
 
@@ -68,12 +120,71 @@ Page: [CartridgeLayout](CartridgeLayout)
 - [CartridgeLayout struct Cartridge](CartridgeLayout#struct-cartridge): No docblock yet.
 - [CartridgeLayout struct CartridgeGroup](CartridgeLayout#struct-cartridgegroup): No docblock yet.
 
+## include/challenge_layout.h
+
+Page: [ChallengeLayout](ChallengeLayout)
+
+- [ChallengeLayout struct GameParms](ChallengeLayout#struct-gameparms): No docblock yet.
+- [ChallengeLayout struct ChallengeRecord](ChallengeLayout#struct-challengerecord): No docblock yet.
+- [ChallengeLayout struct ChallengePlayerScores](ChallengeLayout#struct-challengeplayerscores): No docblock yet.
+- [ChallengeLayout struct ChallengeProp](ChallengeLayout#struct-challengeprop): No docblock yet.
+
+## include/cheats_layout.h
+
+Page: [CheatsLayout](CheatsLayout)
+
+- [CheatsLayout struct CheatsGameParms](CheatsLayout#struct-cheatsgameparms): No docblock yet.
+
+## include/chr_layout.h
+
+Page: [ChrLayout](ChrLayout)
+
+- [ChrLayout struct ChrDef](ChrLayout#struct-chrdef): No docblock yet.
+- [ChrLayout struct ChrLossEntry](ChrLayout#struct-chrlossentry): No docblock yet.
+- [ChrLayout struct ChrFlag](ChrLayout#struct-chrflag): No docblock yet.
+- [ChrLayout struct ChrTeamProp](ChrLayout#struct-chrteamprop): No docblock yet.
+- [ChrLayout struct ChrFlagProp](ChrLayout#struct-chrflagprop): No docblock yet.
+- [ChrLayout struct ChrMine](ChrLayout#struct-chrmine): No docblock yet.
+- [ChrLayout struct ChrGunClear](ChrLayout#struct-chrgunclear): No docblock yet.
+- [ChrLayout struct FloorMotion](ChrLayout#struct-floormotion): No docblock yet.
+- [ChrLayout struct MovingFloor](ChrLayout#struct-movingfloor): No docblock yet.
+- [ChrLayout struct FloorChr](ChrLayout#struct-floorchr): No docblock yet.
+- [ChrLayout struct BbSub](ChrLayout#struct-bbsub): No docblock yet.
+- [ChrLayout struct BbPart](ChrLayout#struct-bbpart): No docblock yet.
+- [ChrLayout struct FpSub](ChrLayout#struct-fpsub): No docblock yet.
+- [ChrLayout struct FpPart](ChrLayout#struct-fppart): No docblock yet.
+- [ChrLayout struct FpModel](ChrLayout#struct-fpmodel): No docblock yet.
+- [ChrLayout struct FpOb](ChrLayout#struct-fpob): No docblock yet.
+- [ChrLayout struct ChrHitShape](ChrLayout#struct-chrhitshape): No docblock yet.
+- [ChrLayout struct ChrBounds](ChrLayout#struct-chrbounds): No docblock yet.
+- [ChrLayout struct ChrHitOb](ChrLayout#struct-chrhitob): No docblock yet.
+- [ChrLayout struct ChrHitProp](ChrLayout#struct-chrhitprop): No docblock yet.
+- [ChrLayout struct CnObj](ChrLayout#struct-cnobj): No docblock yet.
+- [ChrLayout struct CnPad](ChrLayout#struct-cnpad): No docblock yet.
+- [ChrLayout struct CnProp](ChrLayout#struct-cnprop): No docblock yet.
+- [ChrLayout struct CnChr](ChrLayout#struct-cnchr): No docblock yet.
+- [ChrLayout struct RespawnProp](ChrLayout#struct-respawnprop): No docblock yet.
+- [ChrLayout struct ChrSelect](ChrLayout#struct-chrselect): No docblock yet.
+- [ChrLayout struct SdPad](ChrLayout#struct-sdpad): No docblock yet.
+- [ChrLayout struct SdSkel](ChrLayout#struct-sdskel): No docblock yet.
+- [ChrLayout struct SdModel](ChrLayout#struct-sdmodel): No docblock yet.
+- [ChrLayout struct SdChr](ChrLayout#struct-sdchr): No docblock yet.
+- [ChrLayout struct SdProp](ChrLayout#struct-sdprop): No docblock yet.
+- [ChrLayout struct ChrScoreEntry](ChrLayout#struct-chrscoreentry): No docblock yet.
+
 ## include/credits_layout.h
 
 Page: [CreditsLayout](CreditsLayout)
 
 - [CreditsLayout struct CreditST](CreditsLayout#struct-creditst): No docblock yet.
 - [CreditsLayout struct TunnelData](CreditsLayout#struct-tunneldata): No docblock yet.
+
+## include/debugmenu_layout.h
+
+Page: [DebugmenuLayout](DebugmenuLayout)
+
+- [DebugmenuLayout struct DeferedResetArg](DebugmenuLayout#struct-deferedresetarg): No docblock yet.
+- [DebugmenuLayout struct Player](DebugmenuLayout#struct-player): No docblock yet.
 
 ## include/decal_layout.h
 
@@ -91,12 +202,25 @@ Page: [DecalLayout](DecalLayout)
 - [DecalLayout struct DecalTexName](DecalLayout#struct-decaltexname): No docblock yet.
 - [DecalLayout struct DecalProp](DecalLayout#struct-decalprop): No docblock yet.
 
+## include/demo_layout.h
+
+Page: [DemoLayout](DemoLayout)
+
+- [DemoLayout struct DemoStart](DemoLayout#struct-demostart): No docblock yet.
+
 ## include/dl_layout.h
 
 Page: [DlLayout](DlLayout)
 
 - [DlLayout struct DmaTag](DlLayout#struct-dmatag): No docblock yet.
 - [DlLayout struct TexBufEntry](DlLayout#struct-texbufentry): No docblock yet.
+
+## include/dtoa_layout.h
+
+Page: [DtoaLayout](DtoaLayout)
+
+- [DtoaLayout struct DtoaBigint](DtoaLayout#struct-dtoabigint): No docblock yet.
+- [DtoaLayout struct DtoaReent](DtoaLayout#struct-dtoareent): No docblock yet.
 
 ## include/em_layout.h
 
@@ -122,6 +246,103 @@ Page: [EnemyLayout](EnemyLayout)
 - [EnemyLayout struct PatrolPath](EnemyLayout#struct-patrolpath): No docblock yet.
 - [EnemyLayout struct SpawnSetup](EnemyLayout#struct-spawnsetup): No docblock yet.
 
+## include/fflush_layout.h
+
+Page: [FflushLayout](FflushLayout)
+
+- [FflushLayout struct FILE](FflushLayout#struct-file): No docblock yet.
+- [FflushLayout struct FflushReent](FflushLayout#struct-fflushreent): No docblock yet.
+
+## include/findfp_layout.h
+
+Page: [FindfpLayout](FindfpLayout)
+
+- [FindfpLayout struct FindfpFILE](FindfpLayout#struct-findfpfile): No docblock yet.
+- [FindfpLayout struct glue](FindfpLayout#struct-glue): No docblock yet.
+- [FindfpLayout struct FindfpReent](FindfpLayout#struct-findfpreent): No docblock yet.
+
+## include/front_mpg_layout.h
+
+Page: [FrontMpgLayout](FrontMpgLayout)
+
+- [FrontMpgLayout struct PageDef40](FrontMpgLayout#struct-pagedef40): No docblock yet.
+- [FrontMpgLayout struct PageInfo](FrontMpgLayout#struct-pageinfo): No docblock yet.
+- [FrontMpgLayout struct FrontState](FrontMpgLayout#struct-frontstate): No docblock yet.
+- [FrontMpgLayout struct MsgBox](FrontMpgLayout#struct-msgbox): No docblock yet.
+- [FrontMpgLayout struct MpgState](FrontMpgLayout#struct-mpgstate): No docblock yet.
+- [FrontMpgLayout struct CharData](FrontMpgLayout#struct-chardata): No docblock yet.
+- [FrontMpgLayout struct FrontAnimState](FrontMpgLayout#struct-frontanimstate): No docblock yet.
+- [FrontMpgLayout struct FrontAnimOb](FrontMpgLayout#struct-frontanimob): No docblock yet.
+- [FrontMpgLayout struct CharProp](FrontMpgLayout#struct-charprop): No docblock yet.
+- [FrontMpgLayout struct WindowInfo](FrontMpgLayout#struct-windowinfo): No docblock yet.
+- [FrontMpgLayout struct FontInfo](FrontMpgLayout#struct-fontinfo): No docblock yet.
+- [FrontMpgLayout struct ChallengeSetup](FrontMpgLayout#struct-challengesetup): No docblock yet.
+- [FrontMpgLayout struct FrontMpgChrDef](FrontMpgLayout#struct-frontmpgchrdef): No docblock yet.
+- [FrontMpgLayout struct FrontGameVar](FrontMpgLayout#struct-frontgamevar): No docblock yet.
+- [FrontMpgLayout struct GameParams](FrontMpgLayout#struct-gameparams): No docblock yet.
+- [FrontMpgLayout struct MpgSignon](FrontMpgLayout#struct-mpgsignon): No docblock yet.
+- [FrontMpgLayout struct FrontStageCamera](FrontMpgLayout#struct-frontstagecamera): No docblock yet.
+- [FrontMpgLayout struct SignonFile](FrontMpgLayout#struct-signonfile): No docblock yet.
+- [FrontMpgLayout struct FrontStage](FrontMpgLayout#struct-frontstage): No docblock yet.
+- [FrontMpgLayout struct LifeStats](FrontMpgLayout#struct-lifestats): No docblock yet.
+- [FrontMpgLayout struct StatsOption](FrontMpgLayout#struct-statsoption): No docblock yet.
+- [FrontMpgLayout struct GunCombo](FrontMpgLayout#struct-guncombo): No docblock yet.
+
+## include/frontfx_layout.h
+
+Page: [FrontfxLayout](FrontfxLayout)
+
+- [FrontfxLayout struct FrontTexInfo](FrontfxLayout#struct-fronttexinfo): No docblock yet.
+- [FrontfxLayout struct FrontTexture](FrontfxLayout#struct-fronttexture): No docblock yet.
+
+## include/fvwrite_layout.h
+
+Page: [FvwriteLayout](FvwriteLayout)
+
+- [FvwriteLayout struct FvwriteFILE](FvwriteLayout#struct-fvwritefile): No docblock yet.
+
+## include/fwalk_layout.h
+
+Page: [FwalkLayout](FwalkLayout)
+
+- [FwalkLayout struct FwalkFILE](FwalkLayout#struct-fwalkfile): No docblock yet.
+- [FwalkLayout struct FwalkGlue](FwalkLayout#struct-fwalkglue): No docblock yet.
+- [FwalkLayout struct FwalkReent](FwalkLayout#struct-fwalkreent): No docblock yet.
+
+## include/game_layout.h
+
+Page: [GameLayout](GameLayout)
+
+- [GameLayout struct GameGameParms](GameLayout#struct-gamegameparms): No docblock yet.
+- [GameLayout struct RankEntry](GameLayout#struct-rankentry): No docblock yet.
+- [GameLayout struct LastStandInfo](GameLayout#struct-laststandinfo): No docblock yet.
+- [GameLayout struct ChrInfo](GameLayout#struct-chrinfo): No docblock yet.
+- [GameLayout struct EscortData](GameLayout#struct-escortdata): No docblock yet.
+- [GameLayout struct Prop](GameLayout#struct-prop): No docblock yet.
+- [GameLayout struct LvSetupProp](GameLayout#struct-lvsetupprop): No docblock yet.
+- [GameLayout struct LvSetup](GameLayout#struct-lvsetup): No docblock yet.
+- [GameLayout struct RankChallengeChr](GameLayout#struct-rankchallengechr): No docblock yet.
+- [GameLayout struct RankChallenge](GameLayout#struct-rankchallenge): No docblock yet.
+- [GameLayout struct LevelStats](GameLayout#struct-levelstats): No docblock yet.
+- [GameLayout struct ChallengeStats](GameLayout#struct-challengestats): No docblock yet.
+- [GameLayout struct StatusStats](GameLayout#struct-statusstats): No docblock yet.
+- [GameLayout struct StatusChar](GameLayout#struct-statuschar): No docblock yet.
+- [GameLayout struct StatusProp](GameLayout#struct-statusprop): No docblock yet.
+- [GameLayout struct StatusPlayer](GameLayout#struct-statusplayer): No docblock yet.
+- [GameLayout struct BagPad](GameLayout#struct-bagpad): No docblock yet.
+- [GameLayout struct BagData](GameLayout#struct-bagdata): No docblock yet.
+- [GameLayout struct BagProp](GameLayout#struct-bagprop): No docblock yet.
+- [GameLayout struct LsData](GameLayout#struct-lsdata): No docblock yet.
+- [GameLayout struct LsProp](GameLayout#struct-lsprop): No docblock yet.
+- [GameLayout struct LsPlayer](GameLayout#struct-lsplayer): No docblock yet.
+- [GameLayout struct GameTickFront](GameLayout#struct-gametickfront): No docblock yet.
+
+## include/glue_layout.h
+
+Page: [GlueLayout](GlueLayout)
+
+- [GlueLayout struct stat](GlueLayout#struct-stat): No docblock yet.
+
 ## include/gun_layout.h
 
 Page: [GunLayout](GunLayout)
@@ -146,11 +367,159 @@ Page: [GunLayout](GunLayout)
 - [GunLayout struct GunMode](GunLayout#struct-gunmode): No docblock yet.
 - [GunLayout struct GunInfo](GunLayout#struct-guninfo): No docblock yet.
 
+## include/hud_layout.h
+
+Page: [HudLayout](HudLayout)
+
+- [HudLayout struct HudParms](HudLayout#struct-hudparms): No docblock yet.
+- [HudLayout struct HudPlayer](HudLayout#struct-hudplayer): No docblock yet.
+- [HudLayout struct HudFont](HudLayout#struct-hudfont): No docblock yet.
+- [HudLayout struct HudTexInfo](HudLayout#struct-hudtexinfo): No docblock yet.
+- [HudLayout struct HudProp](HudLayout#struct-hudprop): No docblock yet.
+- [HudLayout struct HudBagData](HudLayout#struct-hudbagdata): No docblock yet.
+- [HudLayout struct HudPlayerData](HudLayout#struct-hudplayerdata): No docblock yet.
+- [HudLayout struct HudPlayerFull](HudLayout#struct-hudplayerfull): No docblock yet.
+- [HudLayout struct HudTexName](HudLayout#struct-hudtexname): No docblock yet.
+- [HudLayout struct HudGun](HudLayout#struct-hudgun): No docblock yet.
+- [HudLayout struct HudItem](HudLayout#struct-huditem): No docblock yet.
+- [HudLayout struct HudSetup](HudLayout#struct-hudsetup): No docblock yet.
+- [HudLayout struct HudLSData](HudLayout#struct-hudlsdata): No docblock yet.
+- [HudLayout struct RadarProp](HudLayout#struct-radarprop): No docblock yet.
+- [HudLayout struct RadarChr](HudLayout#struct-radarchr): No docblock yet.
+- [HudLayout struct HudEscort](HudLayout#struct-hudescort): No docblock yet.
+
 ## include/imageproc_layout.h
 
 Page: [ImageprocLayout](ImageprocLayout)
 
 - [ImageprocLayout struct DmaTag](ImageprocLayout#struct-dmatag): No docblock yet.
+
+## include/impure_layout.h
+
+Page: [ImpureLayout](ImpureLayout)
+
+- [ImpureLayout struct ImpureGlue](ImpureLayout#struct-impureglue): No docblock yet.
+- [ImpureLayout struct reent](ImpureLayout#struct-reent): No docblock yet.
+
+## include/ingame_layout.h
+
+Page: [IngameLayout](IngameLayout)
+
+- [IngameLayout struct MenuPage](IngameLayout#struct-menupage): No docblock yet.
+- [IngameLayout struct IgmItem](IngameLayout#struct-igmitem): No docblock yet.
+- [IngameLayout struct IgmPlayer](IngameLayout#struct-igmplayer): No docblock yet.
+- [IngameLayout struct IngameGameParms](IngameLayout#struct-ingamegameparms): No docblock yet.
+- [IngameLayout struct GameVar](IngameLayout#struct-gamevar): No docblock yet.
+- [IngameLayout struct IgmWindow](IngameLayout#struct-igmwindow): No docblock yet.
+- [IngameLayout struct IgmFront](IngameLayout#struct-igmfront): No docblock yet.
+- [IngameLayout struct IgmFont](IngameLayout#struct-igmfont): No docblock yet.
+- [IngameLayout struct ControlItem](IngameLayout#struct-controlitem): No docblock yet.
+- [IngameLayout struct ControlList](IngameLayout#struct-controllist): No docblock yet.
+- [IngameLayout struct RankChr](IngameLayout#struct-rankchr): No docblock yet.
+- [IngameLayout struct RankProp](IngameLayout#struct-rankprop): No docblock yet.
+- [IngameLayout struct SetupMenu](IngameLayout#struct-setupmenu): No docblock yet.
+- [IngameLayout struct IgmChallenge](IngameLayout#struct-igmchallenge): No docblock yet.
+- [IngameLayout struct IgmStats](IngameLayout#struct-igmstats): No docblock yet.
+- [IngameLayout struct DscLevel](IngameLayout#struct-dsclevel): No docblock yet.
+- [IngameLayout struct DscStats](IngameLayout#struct-dscstats): No docblock yet.
+- [IngameLayout struct EscortState](IngameLayout#struct-escortstate): No docblock yet.
+- [IngameLayout struct EscortInfo](IngameLayout#struct-escortinfo): No docblock yet.
+- [IngameLayout struct DlsChr](IngameLayout#struct-dlschr): No docblock yet.
+- [IngameLayout struct DlsProp](IngameLayout#struct-dlsprop): No docblock yet.
+- [IngameLayout struct DlsPlayer](IngameLayout#struct-dlsplayer): No docblock yet.
+
+## include/joy_layout.h
+
+Page: [JoyLayout](JoyLayout)
+
+- [JoyLayout struct Controller](JoyLayout#struct-controller): No docblock yet.
+
+## include/libdma_layout.h
+
+Page: [LibdmaLayout](LibdmaLayout)
+
+- [LibdmaLayout struct channel](LibdmaLayout#struct-channel): No docblock yet.
+
+## include/loading_layout.h
+
+Page: [LoadingLayout](LoadingLayout)
+
+- [LoadingLayout struct LoadingDemoStart](LoadingLayout#struct-loadingdemostart): No docblock yet.
+- [LoadingLayout struct PlayerView](LoadingLayout#struct-playerview): No docblock yet.
+- [LoadingLayout struct Window](LoadingLayout#struct-window): No docblock yet.
+- [LoadingLayout struct TexName](LoadingLayout#struct-texname): No docblock yet.
+- [LoadingLayout struct MenuFont](LoadingLayout#struct-menufont): No docblock yet.
+
+## include/lv_layout.h
+
+Page: [LvLayout](LvLayout)
+
+- [LvLayout struct MmFileInfo](LvLayout#struct-mmfileinfo): No docblock yet.
+- [LvLayout struct LvPlayer](LvLayout#struct-lvplayer): No docblock yet.
+- [LvLayout struct LvAttachment](LvLayout#struct-lvattachment): No docblock yet.
+- [LvLayout struct LvCharacter](LvLayout#struct-lvcharacter): No docblock yet.
+- [LvLayout struct LvProp](LvLayout#struct-lvprop): No docblock yet.
+- [LvLayout struct LvTag](LvLayout#struct-lvtag): No docblock yet.
+- [LvLayout struct LvTexture](LvLayout#struct-lvtexture): No docblock yet.
+- [LvLayout struct LvWindow](LvLayout#struct-lvwindow): No docblock yet.
+
+## include/lvsetup_layout.h
+
+Page: [LvsetupLayout](LvsetupLayout)
+
+- [LvsetupLayout struct LvTsParms](LvsetupLayout#struct-lvtsparms): No docblock yet.
+- [LvsetupLayout struct LvTileSetSetup](LvsetupLayout#struct-lvtilesetsetup): No docblock yet.
+- [LvsetupLayout struct TilePads](LvsetupLayout#struct-tilepads): No docblock yet.
+- [LvsetupLayout struct LvGun](LvsetupLayout#struct-lvgun): No docblock yet.
+- [LvsetupLayout struct LastStandSpawn](LvsetupLayout#struct-laststandspawn): No docblock yet.
+- [LvsetupLayout struct LastStandLevel](LvsetupLayout#struct-laststandlevel): No docblock yet.
+- [LvsetupLayout struct LastStandCharacter](LvsetupLayout#struct-laststandcharacter): No docblock yet.
+- [LvsetupLayout struct SpawnPad](LvsetupLayout#struct-spawnpad): No docblock yet.
+- [LvsetupLayout struct SpawnLevel](LvsetupLayout#struct-spawnlevel): No docblock yet.
+- [LvsetupLayout struct LvsetupPlayer](LvsetupLayout#struct-lvsetupplayer): No docblock yet.
+- [LvsetupLayout struct LvsetupLvSetupProp](LvsetupLayout#struct-lvsetuplvsetupprop): No docblock yet.
+- [LvsetupLayout struct LvSetupExtref](LvsetupLayout#struct-lvsetupextref): No docblock yet.
+- [LvsetupLayout struct LvsetupLvSetup](LvsetupLayout#struct-lvsetuplvsetup): No docblock yet.
+- [LvsetupLayout struct LvEffect](LvsetupLayout#struct-lveffect): No docblock yet.
+- [LvsetupLayout struct LvPreA](LvsetupLayout#struct-lvprea): No docblock yet.
+- [LvsetupLayout struct LvPreB](LvsetupLayout#struct-lvpreb): No docblock yet.
+- [LvsetupLayout struct LvPreC](LvsetupLayout#struct-lvprec): No docblock yet.
+- [LvsetupLayout struct LvPreD](LvsetupLayout#struct-lvpred): No docblock yet.
+- [LvsetupLayout struct LvPreE](LvsetupLayout#struct-lvpree): No docblock yet.
+- [LvsetupLayout struct LvPreSetup](LvsetupLayout#struct-lvpresetup): No docblock yet.
+- [LvsetupLayout struct LvPreParms](LvsetupLayout#struct-lvpreparms): No docblock yet.
+
+## include/makebuf_layout.h
+
+Page: [MakebufLayout](MakebufLayout)
+
+- [MakebufLayout struct MakebufReent](MakebufLayout#struct-makebufreent): No docblock yet.
+- [MakebufLayout struct MakebufStat](MakebufLayout#struct-makebufstat): No docblock yet.
+
+## include/mcseq_layout.h
+
+Page: [McseqLayout](McseqLayout)
+
+- [McseqLayout struct MenuItem](McseqLayout#struct-menuitem): No docblock yet.
+
+## include/menu_layout.h
+
+Page: [MenuLayout](MenuLayout)
+
+- [MenuLayout struct MenuMenuItem](MenuLayout#struct-menumenuitem): No docblock yet.
+- [MenuLayout struct Menu](MenuLayout#struct-menu): No docblock yet.
+- [MenuLayout struct MenuPlayer](MenuLayout#struct-menuplayer): No docblock yet.
+- [MenuLayout struct MenuWindow](MenuLayout#struct-menuwindow): No docblock yet.
+
+## include/menus_layout.h
+
+Page: [MenusLayout](MenusLayout)
+
+- [MenusLayout struct MenusMenuItem](MenusLayout#struct-menusmenuitem): No docblock yet.
+- [MenusLayout struct MenuList](MenusLayout#struct-menulist): No docblock yet.
+- [MenusLayout struct MenusMenu](MenusLayout#struct-menusmenu): No docblock yet.
+- [MenusLayout struct MenusMenuFont](MenusLayout#struct-menusmenufont): No docblock yet.
+- [MenusLayout struct MenusWindow](MenusLayout#struct-menuswindow): No docblock yet.
 
 ## include/mm_dialogs_layout.h
 
@@ -211,12 +580,34 @@ Page: [MmObjsLayout](MmObjsLayout)
 - [MmObjsLayout struct TileDef](MmObjsLayout#struct-tiledef): No docblock yet.
 - [MmObjsLayout struct ItemDef](MmObjsLayout#struct-itemdef): No docblock yet.
 
+## include/move_layout.h
+
+Page: [MoveLayout](MoveLayout)
+
+- [MoveLayout struct RoomDef](MoveLayout#struct-roomdef): No docblock yet.
+- [MoveLayout struct BgRoom](MoveLayout#struct-bgroom): No docblock yet.
+- [MoveLayout struct SlideChr](MoveLayout#struct-slidechr): No docblock yet.
+- [MoveLayout struct MoveTag](MoveLayout#struct-movetag): No docblock yet.
+
 ## include/mprec.h
 
 Page: [Mprec](Mprec)
 
 - [Mprec struct bigint](Mprec#struct-bigint): No docblock yet.
 - [Mprec struct _reent](Mprec#struct-_reent): No docblock yet.
+
+## include/mprec_layout.h
+
+Page: [MprecLayout](MprecLayout)
+
+- [MprecLayout struct MprecBigint](MprecLayout#struct-mprecbigint): No docblock yet.
+- [MprecLayout struct MprecReent](MprecLayout#struct-mprecreent): No docblock yet.
+
+## include/music_layout.h
+
+Page: [MusicLayout](MusicLayout)
+
+- [MusicLayout struct MusicGameVar](MusicLayout#struct-musicgamevar): No docblock yet.
 
 ## include/ob_layout.h
 
@@ -237,6 +628,14 @@ Page: [ObLayout](ObLayout)
 - [ObLayout struct ObHand](ObLayout#struct-obhand): No docblock yet.
 - [ObLayout struct ObPlayer](ObLayout#struct-obplayer): No docblock yet.
 - [ObLayout struct ObBullet](ObLayout#struct-obbullet): No docblock yet.
+
+## include/pad_layout.h
+
+Page: [PadLayout](PadLayout)
+
+- [PadLayout struct PadGameParms](PadLayout#struct-padgameparms): No docblock yet.
+- [PadLayout struct PadPlayer](PadLayout#struct-padplayer): No docblock yet.
+- [PadLayout struct PadPreload](PadLayout#struct-padpreload): No docblock yet.
 
 ## include/particle_layout.h
 
@@ -316,6 +715,12 @@ Page: [PlayerLayout](PlayerLayout)
 - [PlayerLayout struct DbgChr](PlayerLayout#struct-dbgchr): No docblock yet.
 - [PlayerLayout struct DbgPlayer](PlayerLayout#struct-dbgplayer): No docblock yet.
 
+## include/printf_layout.h
+
+Page: [PrintfLayout](PrintfLayout)
+
+- [PrintfLayout struct PrintfFILE](PrintfLayout#struct-printffile): No docblock yet.
+
 ## include/prop_layout.h
 
 Page: [PropLayout](PropLayout)
@@ -386,11 +791,26 @@ Page: [PropLayout](PropLayout)
 - [PropLayout struct PdChrDef](PropLayout#struct-pdchrdef): No docblock yet.
 - [PropLayout struct PdHud](PropLayout#struct-pdhud): No docblock yet.
 
+## include/propsetup_layout.h
+
+Page: [PropsetupLayout](PropsetupLayout)
+
+- [PropsetupLayout struct PropsetupProp](PropsetupLayout#struct-propsetupprop): No docblock yet.
+- [PropsetupLayout struct PropData](PropsetupLayout#struct-propdata): No docblock yet.
+- [PropsetupLayout struct PropType](PropsetupLayout#struct-proptype): No docblock yet.
+- [PropsetupLayout struct PropsetupPlayer](PropsetupLayout#struct-propsetupplayer): No docblock yet.
+
 ## include/ps2regs.h
 
 Page: [Ps2Regs](Ps2Regs)
 
 - [Ps2Regs enum Ps2Address](Ps2Regs#enum-ps2address): No docblock yet.
+
+## include/refill_layout.h
+
+Page: [RefillLayout](RefillLayout)
+
+- [RefillLayout struct RefillReent](RefillLayout#struct-refillreent): No docblock yet.
 
 ## include/roomlight_layout.h
 
@@ -399,6 +819,29 @@ Page: [RoomlightLayout](RoomlightLayout)
 - [RoomlightLayout struct RoomProp](RoomlightLayout#struct-roomprop): No docblock yet.
 - [RoomlightLayout struct LightBuffer](RoomlightLayout#struct-lightbuffer): No docblock yet.
 - [RoomlightLayout struct LightInstance](RoomlightLayout#struct-lightinstance): No docblock yet.
+
+## include/signon_layout.h
+
+Page: [SignonLayout](SignonLayout)
+
+- [SignonLayout struct SignonGameParms](SignonLayout#struct-signongameparms): No docblock yet.
+- [SignonLayout struct StatsRow](SignonLayout#struct-statsrow): No docblock yet.
+- [SignonLayout struct NewStats](SignonLayout#struct-newstats): No docblock yet.
+
+## include/sound_layout.h
+
+Page: [SoundLayout](SoundLayout)
+
+- [SoundLayout struct SoundPreloadFile](SoundLayout#struct-soundpreloadfile): No docblock yet.
+- [SoundLayout struct SoundEntry](SoundLayout#struct-soundentry): No docblock yet.
+- [SoundLayout struct SoundPlayer](SoundLayout#struct-soundplayer): No docblock yet.
+- [SoundLayout struct SoundSlot](SoundLayout#struct-soundslot): No docblock yet.
+
+## include/soundtool_layout.h
+
+Page: [SoundtoolLayout](SoundtoolLayout)
+
+- [SoundtoolLayout struct SoundtoolFrontState](SoundtoolLayout#struct-soundtoolfrontstate): No docblock yet.
 
 ## include/special_layout.h
 
@@ -425,6 +868,18 @@ Page: [SpecialfxLayout](SpecialfxLayout)
 - [SpecialfxLayout struct SpecialFxTexture](SpecialfxLayout#struct-specialfxtexture): No docblock yet.
 - [SpecialfxLayout struct FxManual](SpecialfxLayout#struct-fxmanual): No docblock yet.
 
+## include/sprintf_layout.h
+
+Page: [SprintfLayout](SprintfLayout)
+
+- [SprintfLayout struct SprintfFILE](SprintfLayout#struct-sprintffile): No docblock yet.
+
+## include/sscanf_layout.h
+
+Page: [SscanfLayout](SscanfLayout)
+
+- [SscanfLayout struct SscanfFILE](SscanfLayout#struct-sscanffile): No docblock yet.
+
 ## include/starfield_layout.h
 
 Page: [StarfieldLayout](StarfieldLayout)
@@ -433,8 +888,74 @@ Page: [StarfieldLayout](StarfieldLayout)
 - [StarfieldLayout struct Fire](StarfieldLayout#struct-fire): No docblock yet.
 - [StarfieldLayout struct StarPlayer](StarfieldLayout#struct-starplayer): No docblock yet.
 
+## include/stats_layout.h
+
+Page: [StatsLayout](StatsLayout)
+
+- [StatsLayout struct StatsGameParms](StatsLayout#struct-statsgameparms): No docblock yet.
+- [StatsLayout struct StatsLifeStats](StatsLayout#struct-statslifestats): No docblock yet.
+- [StatsLayout struct StatsChrInfo](StatsLayout#struct-statschrinfo): No docblock yet.
+
+## include/text_layout.h
+
+Page: [TextLayout](TextLayout)
+
+- [TextLayout struct TexInfo](TextLayout#struct-texinfo): No docblock yet.
+- [TextLayout struct TextTexBufEntry](TextLayout#struct-texttexbufentry): No docblock yet.
+
+## include/textbox_layout.h
+
+Page: [TextboxLayout](TextboxLayout)
+
+- [TextboxLayout struct TextboxFrontState](TextboxLayout#struct-textboxfrontstate): No docblock yet.
+- [TextboxLayout struct EditFont](TextboxLayout#struct-editfont): No docblock yet.
+
+## include/timers_layout.h
+
+Page: [TimersLayout](TimersLayout)
+
+- [TimersLayout struct TimerBytes](TimersLayout#struct-timerbytes): No docblock yet.
+
+## include/ungetc_layout.h
+
+Page: [UngetcLayout](UngetcLayout)
+
+- [UngetcLayout struct UngetcReent](UngetcLayout#struct-ungetcreent): No docblock yet.
+
+## include/unlock_layout.h
+
+Page: [UnlockLayout](UnlockLayout)
+
+- [UnlockLayout struct ChallengeStat](UnlockLayout#struct-challengestat): No docblock yet.
+- [UnlockLayout struct SaveData](UnlockLayout#struct-savedata): No docblock yet.
+
+## include/vfprintf_layout.h
+
+Page: [VfprintfLayout](VfprintfLayout)
+
+- [VfprintfLayout struct VfprintfFILE](VfprintfLayout#struct-vfprintffile): No docblock yet.
+- [VfprintfLayout struct VfprintfReent](VfprintfLayout#struct-vfprintfreent): No docblock yet.
+
+## include/vsprintf_layout.h
+
+Page: [VsprintfLayout](VsprintfLayout)
+
+- [VsprintfLayout struct VsprintfFILE](VsprintfLayout#struct-vsprintffile): No docblock yet.
+
+## include/wsetup_layout.h
+
+Page: [WsetupLayout](WsetupLayout)
+
+- [WsetupLayout struct WsetupReent](WsetupLayout#struct-wsetupreent): No docblock yet.
+
 ## include/zbtest_layout.h
 
 Page: [ZbtestLayout](ZbtestLayout)
 
 - [ZbtestLayout struct TorchProp](ZbtestLayout#struct-torchprop): No docblock yet.
+
+## include/zoombox_layout.h
+
+Page: [ZoomboxLayout](ZoomboxLayout)
+
+- [ZoomboxLayout struct ZoomboxTexName](ZoomboxLayout#struct-zoomboxtexname): No docblock yet.

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](CarLayout) | [Up](Home) | [Next](CreditsLayout)
+[Prev](CarLayout) | [Up](Home) | [Next](ChallengeLayout)
 
 # CartridgeLayout
 

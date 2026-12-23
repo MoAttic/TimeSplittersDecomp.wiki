@@ -8,14 +8,6 @@ Source: `src/front/front_mpg.c`
 
 ## Data
 
-### struct PageDef40
-
-```c
-struct PageDef40
-```
-
-No docblock yet.
-
 ### struct Box
 
 ```c
@@ -48,30 +40,6 @@ struct MenuDef
 
 No docblock yet.
 
-### struct PageInfo
-
-```c
-struct PageInfo
-```
-
-No docblock yet.
-
-### struct FrontState
-
-```c
-struct FrontState
-```
-
-No docblock yet.
-
-### struct MsgBox
-
-```c
-struct MsgBox
-```
-
-No docblock yet.
-
 ### struct GvVal
 
 ```c
@@ -84,14 +52,6 @@ No docblock yet.
 
 ```c
 struct MTreeEntry
-```
-
-No docblock yet.
-
-### struct MpgState
-
-```c
-struct MpgState
 ```
 
 No docblock yet.
@@ -128,82 +88,10 @@ struct SplitMsg
 
 No docblock yet.
 
-### struct CharData
-
-```c
-struct CharData
-```
-
-No docblock yet.
-
-### struct FrontAnimState
-
-```c
-struct FrontAnimState
-```
-
-No docblock yet.
-
-### struct FrontAnimOb
-
-```c
-struct FrontAnimOb
-```
-
-No docblock yet.
-
-### struct CharProp
-
-```c
-struct CharProp
-```
-
-No docblock yet.
-
-### struct WindowInfo
-
-```c
-struct WindowInfo
-```
-
-No docblock yet.
-
-### struct FontInfo
-
-```c
-struct FontInfo
-```
-
-No docblock yet.
-
-### struct ChallengeSetup
-
-```c
-struct ChallengeSetup
-```
-
-No docblock yet.
-
-### struct ChrDef
-
-```c
-struct ChrDef
-```
-
-No docblock yet.
-
 ### struct StoryEntry
 
 ```c
 struct StoryEntry
-```
-
-No docblock yet.
-
-### struct FrontGameVar
-
-```c
-struct FrontGameVar
 ```
 
 No docblock yet.
@@ -224,14 +112,6 @@ struct GmOptions
 
 No docblock yet.
 
-### struct GameParams
-
-```c
-struct GameParams
-```
-
-No docblock yet.
-
 ### struct MpgSignonInfo
 
 ```c
@@ -248,34 +128,10 @@ struct WeaponSetUnlock
 
 No docblock yet.
 
-### struct MpgSignon
-
-```c
-struct MpgSignon
-```
-
-No docblock yet.
-
-### struct FrontStageCamera
-
-```c
-struct FrontStageCamera
-```
-
-No docblock yet.
-
 ### struct FrontGfxTag
 
 ```c
 struct FrontGfxTag
-```
-
-No docblock yet.
-
-### struct SignonFile
-
-```c
-struct SignonFile
 ```
 
 No docblock yet.
@@ -292,14 +148,6 @@ No docblock yet.
 
 ```c
 struct GameModeData
-```
-
-No docblock yet.
-
-### struct FrontStage
-
-```c
-struct FrontStage
 ```
 
 No docblock yet.
@@ -344,14 +192,6 @@ struct ChallengeScore
 
 No docblock yet.
 
-### struct LifeStats
-
-```c
-struct LifeStats
-```
-
-No docblock yet.
-
 ### struct FrontStats
 
 ```c
@@ -364,14 +204,6 @@ No docblock yet.
 
 ```c
 struct StatsDisplay
-```
-
-No docblock yet.
-
-### struct StatsOption
-
-```c
-struct StatsOption
 ```
 
 No docblock yet.
@@ -2106,6 +1938,6 @@ Parameters:
 
 ## Related
 
-- Uses: none
+- Uses: [FrontMpgLayout](FrontMpgLayout)
 - Used By: none
 - Related Blobs: none

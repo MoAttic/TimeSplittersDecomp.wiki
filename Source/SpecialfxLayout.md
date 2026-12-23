@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](SpecialLayout) | [Up](Home) | [Next](StarfieldLayout)
+[Prev](SpecialLayout) | [Up](Home) | [Next](SprintfLayout)
 
 # SpecialfxLayout
 

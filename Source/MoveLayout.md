@@ -1,0 +1,53 @@
+<!-- cakeunbake:generated, do not edit by hand -->
+
+[Prev](MmObjsLayout) | [Up](Home) | [Next](Mprec)
+
+# MoveLayout
+
+Source: `include/move_layout.h`
+
+## Data
+
+### struct RoomDef
+
+```c
+struct RoomDef
+```
+
+No docblock yet.
+
+### struct BgRoom
+
+```c
+struct BgRoom
+```
+
+No docblock yet.
+
+### struct SlideChr
+
+```c
+struct SlideChr
+```
+
+No docblock yet.
+
+### struct MoveTag
+
+```c
+struct MoveTag
+```
+
+No docblock yet.
+
+## Functions
+
+None.
+
+---
+
+## Related
+
+- Uses: none
+- Used By: [Move](Move)
+- Related Blobs: none

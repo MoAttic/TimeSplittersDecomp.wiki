@@ -24,14 +24,6 @@ struct ZoomBox
 
 No docblock yet.
 
-### struct TexName
-
-```c
-struct TexName
-```
-
-No docblock yet.
-
 ## Functions
 
 ### zoomboxPreload
@@ -125,6 +117,6 @@ Parameters:
 
 ## Related
 
-- Uses: none
+- Uses: [ZoomboxLayout](ZoomboxLayout)
 - Used By: none
 - Related Blobs: none

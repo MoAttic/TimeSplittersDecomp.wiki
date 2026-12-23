@@ -8,34 +8,10 @@ Source: `src/menu/ingame.c`
 
 ## Data
 
-### struct MenuPage
-
-```c
-struct MenuPage
-```
-
-No docblock yet.
-
-### struct IgmItem
-
-```c
-struct IgmItem
-```
-
-No docblock yet.
-
 ### struct IgmParms
 
 ```c
 struct IgmParms
-```
-
-No docblock yet.
-
-### struct IgmPlayer
-
-```c
-struct IgmPlayer
 ```
 
 No docblock yet.
@@ -56,82 +32,10 @@ struct IgmControlConfig
 
 No docblock yet.
 
-### struct GameParms
-
-```c
-struct GameParms
-```
-
-No docblock yet.
-
 ### struct PageDef
 
 ```c
 struct PageDef
-```
-
-No docblock yet.
-
-### struct GameVar
-
-```c
-struct GameVar
-```
-
-No docblock yet.
-
-### struct IgmWindow
-
-```c
-struct IgmWindow
-```
-
-No docblock yet.
-
-### struct IgmFront
-
-```c
-struct IgmFront
-```
-
-No docblock yet.
-
-### struct IgmFont
-
-```c
-struct IgmFont
-```
-
-No docblock yet.
-
-### struct ControlItem
-
-```c
-struct ControlItem
-```
-
-No docblock yet.
-
-### struct ControlList
-
-```c
-struct ControlList
-```
-
-No docblock yet.
-
-### struct RankChr
-
-```c
-struct RankChr
-```
-
-No docblock yet.
-
-### struct RankProp
-
-```c
-struct RankProp
 ```
 
 No docblock yet.
@@ -253,6 +157,6 @@ Builds the items of the controls menu page.
 
 ## Related
 
-- Uses: none
+- Uses: [IngameLayout](IngameLayout)
 - Used By: none
 - Related Blobs: none

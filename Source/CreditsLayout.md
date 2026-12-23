@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](CartridgeLayout) | [Up](Home) | [Next](DecalLayout)
+[Prev](ChrLayout) | [Up](Home) | [Next](DebugmenuLayout)
 
 # CreditsLayout
 

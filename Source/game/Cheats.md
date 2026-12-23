@@ -24,14 +24,6 @@ struct CheatDef
 
 No docblock yet.
 
-### struct GameParms
-
-```c
-struct GameParms
-```
-
-No docblock yet.
-
 ## Functions
 
 ### cheatsUpdate
@@ -94,6 +86,6 @@ Note: Cheats are off for the game flags 0x2020.
 
 ## Related
 
-- Uses: none
+- Uses: [CheatsLayout](CheatsLayout)
 - Used By: none
 - Related Blobs: none

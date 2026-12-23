@@ -8,34 +8,10 @@ Source: `src/hud/hud.c`
 
 ## Data
 
-### struct HudParms
-
-```c
-struct HudParms
-```
-
-No docblock yet.
-
-### struct HudPlayer
-
-```c
-struct HudPlayer
-```
-
-No docblock yet.
-
 ### struct HudWindow
 
 ```c
 struct HudWindow
-```
-
-No docblock yet.
-
-### struct HudFont
-
-```c
-struct HudFont
 ```
 
 No docblock yet.
@@ -48,66 +24,10 @@ struct HudTeamData
 
 No docblock yet.
 
-### struct HudTexInfo
-
-```c
-struct HudTexInfo
-```
-
-No docblock yet.
-
 ### struct HudTexBuf
 
 ```c
 struct HudTexBuf
-```
-
-No docblock yet.
-
-### struct HudProp
-
-```c
-struct HudProp
-```
-
-No docblock yet.
-
-### struct HudBagData
-
-```c
-struct HudBagData
-```
-
-No docblock yet.
-
-### struct HudPlayerData
-
-```c
-struct HudPlayerData
-```
-
-No docblock yet.
-
-### struct HudPlayerFull
-
-```c
-struct HudPlayerFull
-```
-
-No docblock yet.
-
-### struct HudTexName
-
-```c
-struct HudTexName
-```
-
-No docblock yet.
-
-### struct HudGun
-
-```c
-struct HudGun
 ```
 
 No docblock yet.
@@ -128,50 +48,10 @@ struct HudAmmo
 
 No docblock yet.
 
-### struct HudItem
-
-```c
-struct HudItem
-```
-
-No docblock yet.
-
-### struct HudSetup
-
-```c
-struct HudSetup
-```
-
-No docblock yet.
-
-### struct HudLSData
-
-```c
-struct HudLSData
-```
-
-No docblock yet.
-
 ### struct HudVertex
 
 ```c
 struct HudVertex
-```
-
-No docblock yet.
-
-### struct RadarProp
-
-```c
-struct RadarProp
-```
-
-No docblock yet.
-
-### struct RadarChr
-
-```c
-struct RadarChr
 ```
 
 No docblock yet.
@@ -551,6 +431,6 @@ Empty hook called when the level ends.
 
 ## Related
 
-- Uses: none
+- Uses: [HudLayout](HudLayout)
 - Used By: none
 - Related Blobs: none

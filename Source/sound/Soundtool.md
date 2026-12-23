@@ -80,14 +80,6 @@ struct GvVal
 
 No docblock yet.
 
-### struct FrontState
-
-```c
-struct FrontState
-```
-
-No docblock yet.
-
 ### struct ZoomBox
 
 ```c
@@ -306,6 +298,6 @@ Opens the sound tool and shows its main page.
 
 ## Related
 
-- Uses: none
+- Uses: [SoundtoolLayout](SoundtoolLayout)
 - Used By: none
 - Related Blobs: none

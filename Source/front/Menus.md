@@ -32,46 +32,6 @@ struct FrontDef
 
 No docblock yet.
 
-### struct MenuItem
-
-```c
-struct MenuItem
-```
-
-No docblock yet.
-
-### struct MenuList
-
-```c
-struct MenuList
-```
-
-No docblock yet.
-
-### struct Menu
-
-```c
-struct Menu
-```
-
-No docblock yet.
-
-### struct MenuFont
-
-```c
-struct MenuFont
-```
-
-No docblock yet.
-
-### struct MenuWindow
-
-```c
-struct MenuWindow
-```
-
-No docblock yet.
-
 ### struct MenuChoice
 
 ```c
@@ -152,7 +112,7 @@ Parameters:
 ### std_menugetmargins
 
 ```c
-void std_menugetmargins(MenuItem *it, int n, short x, short *margins);
+void std_menugetmargins(MenusMenuItem *it, int n, short x, short *margins);
 ```
 
 Finds the left and right extent of a run of menu items.
@@ -167,7 +127,7 @@ Parameters:
 ### std_menuitemmake
 
 ```c
-void std_menuitemmake(Box *b, short *p, MenuItem *it);
+void std_menuitemmake(Box *b, short *p, MenusMenuItem *it);
 ```
 
 Creates the box of one menu item and advances the layout cursor.
@@ -196,7 +156,7 @@ Returns: Number of boxes used.
 ### std_menumake
 
 ```c
-int std_menumake(Box *b, Menu *m);
+int std_menumake(Box *b, MenusMenu *m);
 ```
 
 Creates the boxes of a whole menu.
@@ -204,21 +164,21 @@ Creates the boxes of a whole menu.
 Parameters:
 
 - `b`: First box to use.
-- `m`: Menu to lay out.
+- `m`: MenusMenu to lay out.
 
 Returns: Number of boxes used.
 
 ### menuitem
 
 ```c
-MenuItem *menuitem(Menu *m, unsigned short id);
+MenusMenuItem *menuitem(MenusMenu *m, unsigned short id);
 ```
 
 Finds a menu item by id, searching inside lists too.
 
 Parameters:
 
-- `m`: Menu to search.
+- `m`: MenusMenu to search.
 - `id`: Item id.
 
 Returns: The item, or null when none matches.
@@ -226,28 +186,28 @@ Returns: The item, or null when none matches.
 ### menuitemGetSelect
 
 ```c
-MenuItem *menuitemGetSelect(Menu *m);
+MenusMenuItem *menuitemGetSelect(MenusMenu *m);
 ```
 
 Finds the item of a menu that is marked as selected.
 
 Parameters:
 
-- `m`: Menu to search.
+- `m`: MenusMenu to search.
 
 Returns: The selected item, or null.
 
 ### menuitemSelect
 
 ```c
-void menuitemSelect(Menu *m, unsigned short id);
+void menuitemSelect(MenusMenu *m, unsigned short id);
 ```
 
 Marks one item as selected and clears the mark on others.
 
 Parameters:
 
-- `m`: Menu to change.
+- `m`: MenusMenu to change.
 - `id`: Id of the item to select.
 
 ### menuitemHighlight
@@ -265,14 +225,14 @@ Parameters:
 ### isinlist
 
 ```c
-MenuList *isinlist(Menu *m, unsigned short id);
+MenuList *isinlist(MenusMenu *m, unsigned short id);
 ```
 
 Finds the list of a menu that holds an item.
 
 Parameters:
 
-- `m`: Menu to search.
+- `m`: MenusMenu to search.
 - `id`: Item id.
 
 Returns: The list, or null when the item is not in a list.
@@ -280,7 +240,7 @@ Returns: The list, or null when the item is not in a list.
 ### std_menutick
 
 ```c
-void std_menutick(Page *p, Menu *m);
+void std_menutick(Page *p, MenusMenu *m);
 ```
 
 Standard tick of a menu page, which moves the focus and edits the focused item.
@@ -288,12 +248,12 @@ Standard tick of a menu page, which moves the focus and edits the focused item.
 Parameters:
 
 - `p`: Page being ticked.
-- `m`: Menu of the page.
+- `m`: MenusMenu of the page.
 
 ---
 
 ## Related
 
-- Uses: none
+- Uses: [MenusLayout](MenusLayout)
 - Used By: none
 - Related Blobs: none

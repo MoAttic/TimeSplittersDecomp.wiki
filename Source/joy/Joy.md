@@ -8,14 +8,6 @@ Source: `src/joy/joy.c`
 
 ## Data
 
-### struct Controller
-
-```c
-struct Controller
-```
-
-No docblock yet.
-
 ### struct CheatDef
 
 ```c
@@ -594,6 +586,6 @@ Note: Players beyond the local count are shifted down.
 
 ## Related
 
-- Uses: none
+- Uses: [JoyLayout](JoyLayout)
 - Used By: none
 - Related Blobs: none

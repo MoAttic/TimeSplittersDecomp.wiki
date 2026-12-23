@@ -24,22 +24,6 @@ struct Menu
 
 No docblock yet.
 
-### struct DeferedResetArg
-
-```c
-struct DeferedResetArg
-```
-
-No docblock yet.
-
-### struct Player
-
-```c
-struct Player
-```
-
-No docblock yet.
-
 ## Functions
 
 ### startmoveview
@@ -540,6 +524,6 @@ Leaves the debug menu and picks the joy mode to match the current camera view.
 
 ## Related
 
-- Uses: none
+- Uses: [DebugmenuLayout](DebugmenuLayout)
 - Used By: none
 - Related Blobs: none
