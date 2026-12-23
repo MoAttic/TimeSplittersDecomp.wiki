@@ -133,7 +133,7 @@ No docblock yet.
 ### preloadPass2AddTexNum
 
 ```c
-void preloadPass2AddTexNum(int texnum, int arg1, int arg2);
+void preloadPass2AddTexNum(int texnum, int param1, int param2);
 ```
 
 No docblock yet.

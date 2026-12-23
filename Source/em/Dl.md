@@ -197,7 +197,7 @@ No docblock yet.
 ### dlTextureRectangle
 
 ```c
-void dlTextureRectangle(int x1, int y1, int x2, int y2, int u1, int v1, int u2, int v2, int col);
+void dlTextureRectangle(int x1, int y1, int x2, int y2, int texU1, int texV1, int texU2, int texV2, int col);
 ```
 
 No docblock yet.
@@ -205,7 +205,7 @@ No docblock yet.
 ### dlTextureRectangleFloat
 
 ```c
-void dlTextureRectangleFloat(float x1, float y1, float x2, float y2, int u1, int v1, int u2, int v2, int col);
+void dlTextureRectangleFloat(float x1, float y1, float x2, float y2, int texU1, int texV1, int texU2, int texV2, int col);
 ```
 
 No docblock yet.

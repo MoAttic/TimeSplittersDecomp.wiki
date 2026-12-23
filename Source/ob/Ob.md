@@ -222,6 +222,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: none
+- Uses: [Ps2Regs](Ps2Regs)
 - Used By: none
 - Related Blobs: none

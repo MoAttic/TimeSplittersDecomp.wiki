@@ -133,7 +133,7 @@ No docblock yet.
 ### carPropNew
 
 ```c
-Prop *carPropNew(int a0, int a1, float *a2, int a3, int a4, int a5, int a6);
+Prop *carPropNew(int param0, int param1, float *param2, int param3, int param4, int param5, int param6);
 ```
 
 No docblock yet.

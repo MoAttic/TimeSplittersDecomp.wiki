@@ -269,7 +269,7 @@ No docblock yet.
 ### lvGetGunComboNums
 
 ```c
-int lvGetGunComboNums(int a0);
+int lvGetGunComboNums(int param0);
 ```
 
 No docblock yet.
@@ -277,7 +277,7 @@ No docblock yet.
 ### lvIsValidGunCombo
 
 ```c
-int lvIsValidGunCombo(int combo, int a1);
+int lvIsValidGunCombo(int combo, int param1);
 ```
 
 No docblock yet.
@@ -333,7 +333,7 @@ No docblock yet.
 ### lvGetRandomPlayerSpawn
 
 ```c
-int lvGetRandomPlayerSpawn(int a0);
+int lvGetRandomPlayerSpawn(int param0);
 ```
 
 No docblock yet.
@@ -341,7 +341,7 @@ No docblock yet.
 ### lvGetRandomAiSpawn
 
 ```c
-int lvGetRandomAiSpawn(int a0);
+int lvGetRandomAiSpawn(int param0);
 ```
 
 No docblock yet.

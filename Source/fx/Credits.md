@@ -173,7 +173,7 @@ No docblock yet.
 ### creditsSetQuad
 
 ```c
-void creditsSetQuad(TunnelData *td, int s0, int s1, int quad);
+void creditsSetQuad(TunnelData *td, int sliceA, int sliceB, int quad);
 ```
 
 No docblock yet.

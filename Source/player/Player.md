@@ -485,7 +485,7 @@ No docblock yet.
 ### playerDie
 
 ```c
-void playerDie(PlayerDie *p, PlayerDieProp *killer, int a1, int a2, int a3, int a4, int a5);
+void playerDie(PlayerDie *p, PlayerDieProp *killer, int param1, int param2, int param3, int param4, int param5);
 ```
 
 No docblock yet.
@@ -493,7 +493,7 @@ No docblock yet.
 ### playerOnGroundDie
 
 ```c
-void playerOnGroundDie(PlayerDie *p, int a1, int a2, int a3, int a4, int a5);
+void playerOnGroundDie(PlayerDie *p, int param1, int param2, int param3, int param4, int param5);
 ```
 
 No docblock yet.

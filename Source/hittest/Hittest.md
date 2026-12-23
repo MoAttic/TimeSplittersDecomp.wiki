@@ -55,7 +55,7 @@ No docblock yet.
 ### hittestLineTri
 
 ```c
-int hittestLineTri(float *origin, float *dir, float *v0, float *v1, float *v2, float *hitOut, float *normalOut);
+int hittestLineTri(float *origin, float *dir, float *triA, float *triB, float *triC, float *hitOut, float *normalOut);
 ```
 
 No docblock yet.

@@ -389,7 +389,7 @@ No docblock yet.
 ### hudMeterGfx
 
 ```c
-void hudMeterGfx(int x, int y, int w, int h, u32 col, float f1, float f2, int flash_arg);
+void hudMeterGfx(int x, int y, int w, int h, u32 col, float startFrac, float endFrac, int flash_arg);
 ```
 
 No docblock yet.

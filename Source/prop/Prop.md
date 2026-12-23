@@ -1229,7 +1229,7 @@ No docblock yet.
 ### propSetAttached
 
 ```c
-void propSetAttached(Prop *p, Prop *parent, int a2, int a3);
+void propSetAttached(Prop *p, Prop *parent, int param2, int param3);
 ```
 
 No docblock yet.
@@ -1269,7 +1269,7 @@ No docblock yet.
 ### MoveTestPropWalls
 
 ```c
-float MoveTestPropWalls(int a0, Prop *p, float *box, float *pos, float radius, float height, float *dir, float *normal, float *out);
+float MoveTestPropWalls(int param0, Prop *p, float *box, float *pos, float radius, float height, float *dir, float *normal, float *out);
 ```
 
 No docblock yet.

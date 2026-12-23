@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](MmFiles) | [Up](Home) | [Next](Bg)
+[Prev](Ps2Regs) | [Up](Home) | [Next](Bg)
 
 # Anim
 
@@ -381,7 +381,7 @@ No docblock yet.
 ### getKeyFrames
 
 ```c
-void getKeyFrames(int i, AnimKeyRef *r, float endFrame, int *k0, int *k1);
+void getKeyFrames(int i, AnimKeyRef *r, float endFrame, int *keyLo, int *keyHi);
 ```
 
 No docblock yet.

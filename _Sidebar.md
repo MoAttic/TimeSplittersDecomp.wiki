@@ -3,6 +3,8 @@
 - [Blobs](Blobs)
 - Source
   - [MmFiles](MmFiles)
+  - [Mprec](Mprec)
+  - [Ps2Regs](Ps2Regs)
   - anim
     - [Anim](Anim)
   - bg

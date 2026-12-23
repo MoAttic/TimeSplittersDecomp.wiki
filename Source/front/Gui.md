@@ -117,7 +117,7 @@ No docblock yet.
 ### guiHGradient
 
 ```c
-void guiHGradient(int x1, int y1, int x2, int y2, unsigned int col, int a1, int a2);
+void guiHGradient(int x1, int y1, int x2, int y2, unsigned int col, int alphaA, int alphaB);
 ```
 
 No docblock yet.
@@ -125,7 +125,7 @@ No docblock yet.
 ### guiVGradient
 
 ```c
-void guiVGradient(int x1, int y1, int x2, int y2, unsigned int col, int a1, int a2);
+void guiVGradient(int x1, int y1, int x2, int y2, unsigned int col, int alphaA, int alphaB);
 ```
 
 No docblock yet.
@@ -133,7 +133,7 @@ No docblock yet.
 ### guiTriGradient
 
 ```c
-void guiTriGradient(int x1, int y1, int x2, int y2, unsigned int col, int a1, int a2);
+void guiTriGradient(int x1, int y1, int x2, int y2, unsigned int col, int alphaA, int alphaB);
 ```
 
 No docblock yet.

@@ -237,7 +237,7 @@ No docblock yet.
 ### bulletProcessGlasshits
 
 ```c
-void bulletProcessGlasshits(Bullet *b, void *a1);
+void bulletProcessGlasshits(Bullet *b, void *param1);
 ```
 
 No docblock yet.

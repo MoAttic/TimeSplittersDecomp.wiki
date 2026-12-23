@@ -11,6 +11,8 @@
 ### Source
 
 - [MmFiles](MmFiles): 3 types, 0 functions
+- [Mprec](Mprec): 2 types, 0 functions
+- [Ps2Regs](Ps2Regs): 1 type, 0 functions
 - anim
   - [Anim](Anim): 37 types, 33 functions
 - bg

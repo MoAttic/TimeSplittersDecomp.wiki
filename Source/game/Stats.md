@@ -213,7 +213,7 @@ No docblock yet.
 ### StatsGetOverallLifestats
 
 ```c
-void StatsGetOverallLifestats(LifeStats *out, LifeStats *s1, LifeStats *s2, LifeStats *s3);
+void StatsGetOverallLifestats(LifeStats *out, LifeStats *lifeA, LifeStats *lifeB, LifeStats *lifeC);
 ```
 
 No docblock yet.
