@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](MmObjsLayout) | [Up](Home) | [Next](MmfileLayout)
+[Prev](MmObjsLayout) | [Up](Home) | [Next](MmTypes)
 
 # MmTilesLayout
 
@@ -8,18 +8,18 @@ Source: `include/mm_tiles_layout.h`
 
 ## Data
 
-### struct TileDoor
+### struct DoorSlot
 
 ```c
-struct TileDoor
+struct DoorSlot
 ```
 
 No docblock yet.
 
-### struct Tile
+### struct TileCell
 
 ```c
-struct Tile
+struct TileCell
 ```
 
 No docblock yet.

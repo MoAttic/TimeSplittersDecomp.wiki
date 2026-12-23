@@ -128,14 +128,6 @@ struct DecalHit
 
 No docblock yet.
 
-### struct DmaTag
-
-```c
-struct DmaTag
-```
-
-No docblock yet.
-
 ### struct DecalPlayer
 
 ```c
@@ -152,6 +144,6 @@ None.
 
 ## Related
 
-- Uses: none
+- Uses: [Dmatag](Dmatag)
 - Used By: [Decal](Decal)
 - Related Blobs: none

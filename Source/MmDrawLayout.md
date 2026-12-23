@@ -16,14 +16,6 @@ struct MmDrawFront
 
 No docblock yet.
 
-### struct TileDoor
-
-```c
-struct TileDoor
-```
-
-No docblock yet.
-
 ### struct FbTile
 
 ```c
@@ -64,30 +56,6 @@ struct MmWindow
 
 No docblock yet.
 
-### struct TilePad
-
-```c
-struct TilePad
-```
-
-No docblock yet.
-
-### struct PadBlock
-
-```c
-struct PadBlock
-```
-
-No docblock yet.
-
-### struct LightType
-
-```c
-struct LightType
-```
-
-No docblock yet.
-
 ## Functions
 
 None.
@@ -96,6 +64,6 @@ None.
 
 ## Related
 
-- Uses: none
+- Uses: [MmTypes](MmTypes)
 - Used By: [MmDraw](MmDraw)
 - Related Blobs: none

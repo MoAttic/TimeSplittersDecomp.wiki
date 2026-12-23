@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](StatsLayout) | [Up](Home) | [Next](TextboxLayout)
+[Prev](Texbuf) | [Up](Home) | [Next](TextboxLayout)
 
 # TextLayout
 

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](StarfieldLayout) | [Up](Home) | [Next](TextLayout)
+[Prev](StarfieldLayout) | [Up](Home) | [Next](Texbuf)
 
 # StatsLayout
 

@@ -11,7 +11,7 @@
 ### Source
 
 - [AnimLayout](AnimLayout): 32 types, 0 functions
-- [BgLayout](BgLayout): 47 types, 0 functions
+- [BgLayout](BgLayout): 46 types, 0 functions
 - [BlastringLayout](BlastringLayout): 3 types, 0 functions
 - [BossLayout](BossLayout): 3 types, 0 functions
 - [BulletLayout](BulletLayout): 7 types, 0 functions
@@ -23,9 +23,10 @@
 - [ChrLayout](ChrLayout): 32 types, 0 functions
 - [CreditsLayout](CreditsLayout): 10 types, 0 functions
 - [DebugmenuLayout](DebugmenuLayout): 2 types, 0 functions
-- [DecalLayout](DecalLayout): 17 types, 0 functions
+- [DecalLayout](DecalLayout): 16 types, 0 functions
 - [DemoLayout](DemoLayout): 1 type, 0 functions
-- [DlLayout](DlLayout): 6 types, 0 functions
+- [DlLayout](DlLayout): 3 types, 0 functions
+- [Dmatag](Dmatag): 2 types, 0 functions
 - [DpBitLayout](DpBitLayout): 1 type, 0 functions
 - [DtoaLayout](DtoaLayout): 2 types, 0 functions
 - [EmLayout](EmLayout): 5 types, 0 functions
@@ -42,7 +43,7 @@
 - [GunLayout](GunLayout): 68 types, 0 functions
 - [HudLayout](HudLayout): 16 types, 0 functions
 - [ImageLayout](ImageLayout): 2 types, 0 functions
-- [ImageprocLayout](ImageprocLayout): 2 types, 0 functions
+- [ImageprocLayout](ImageprocLayout): 1 type, 0 functions
 - [ImpureLayout](ImpureLayout): 2 types, 0 functions
 - [IngameLayout](IngameLayout): 22 types, 0 functions
 - [JoyLayout](JoyLayout): 1 type, 0 functions
@@ -55,13 +56,14 @@
 - [MenuLayout](MenuLayout): 4 types, 0 functions
 - [MenusLayout](MenusLayout): 8 types, 0 functions
 - [MiscLayout](MiscLayout): 1 type, 0 functions
-- [MmDialogsLayout](MmDialogsLayout): 26 types, 0 functions
-- [MmDrawLayout](MmDrawLayout): 10 types, 0 functions
+- [MmDialogsLayout](MmDialogsLayout): 25 types, 0 functions
+- [MmDrawLayout](MmDrawLayout): 6 types, 0 functions
 - [MmFiles](MmFiles): 3 types, 0 functions
-- [MmMainLayout](MmMainLayout): 14 types, 0 functions
+- [MmMainLayout](MmMainLayout): 11 types, 0 functions
 - [MmMenusLayout](MmMenusLayout): 25 types, 0 functions
 - [MmObjsLayout](MmObjsLayout): 4 types, 0 functions
 - [MmTilesLayout](MmTilesLayout): 2 types, 0 functions
+- [MmTypes](MmTypes): 4 types, 0 functions
 - [MmfileLayout](MmfileLayout): 9 types, 0 functions
 - [MoveLayout](MoveLayout): 6 types, 0 functions
 - [Mprec](Mprec): 2 types, 0 functions
@@ -69,11 +71,11 @@
 - [MusicLayout](MusicLayout): 1 type, 0 functions
 - [ObLayout](ObLayout): 56 types, 0 functions
 - [PadLayout](PadLayout): 4 types, 0 functions
-- [ParticleLayout](ParticleLayout): 29 types, 0 functions
+- [ParticleLayout](ParticleLayout): 28 types, 0 functions
 - [PlayerLayout](PlayerLayout): 54 types, 0 functions
 - [PreloadLayout](PreloadLayout): 1 type, 0 functions
 - [PrintfLayout](PrintfLayout): 1 type, 0 functions
-- [PropLayout](PropLayout): 89 types, 0 functions
+- [PropLayout](PropLayout): 86 types, 0 functions
 - [PropsetupLayout](PropsetupLayout): 4 types, 0 functions
 - [Ps2Regs](Ps2Regs): 1 type, 0 functions
 - [RefillLayout](RefillLayout): 1 type, 0 functions
@@ -85,8 +87,9 @@
 - [SpecialfxLayout](SpecialfxLayout): 12 types, 0 functions
 - [SprintfLayout](SprintfLayout): 1 type, 0 functions
 - [SscanfLayout](SscanfLayout): 1 type, 0 functions
-- [StarfieldLayout](StarfieldLayout): 7 types, 0 functions
+- [StarfieldLayout](StarfieldLayout): 6 types, 0 functions
 - [StatsLayout](StatsLayout): 3 types, 0 functions
+- [Texbuf](Texbuf): 2 types, 0 functions
 - [TextLayout](TextLayout): 2 types, 0 functions
 - [TextboxLayout](TextboxLayout): 2 types, 0 functions
 - [Thread](Thread): 1 type, 0 functions
