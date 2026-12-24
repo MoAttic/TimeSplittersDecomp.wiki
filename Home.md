@@ -205,7 +205,7 @@
   - [ingame](src/menu/ingame.md): 2 types, 8 functions
   - [menu](src/menu/menu.md): 0 types, 17 functions
 - move
-  - [move](src/move/move.md): 0 types, 11 functions
+  - [move](src/move/move.md): 0 types, 12 functions
 - ob
   - [ob](src/ob/ob.md): 0 types, 53 functions
 - pad
