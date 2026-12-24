@@ -1574,6 +1574,6 @@ Note: Quirk: pins registers with inline asm to match the original code.
 
 ## Related
 
-- Uses: [challenge_layout](../../include/challenge_layout.md), [chr_layout](../../include/chr_layout.md), [include/game](../../include/game.md), [ob_layout](../../include/ob_layout.md), [player_layout](../../include/player_layout.md), [prop_layout](../../include/prop_layout.md)
+- Uses: [challenge_layout](../../include/challenge_layout.md), [chr_layout](../../include/chr_layout.md), [include/game](../../include/game.md), [ob_layout](../../include/ob_layout.md), [player_layout](../../include/player_layout.md), [include/prop](../../include/prop.md), [prop_layout](../../include/prop_layout.md)
 - Used By: none
 - Related Blobs: none

@@ -33,6 +33,7 @@
 - [findfp_layout](include/findfp_layout.md): 3 types, 0 functions
 - [fp_bit](include/fp_bit.md): 1 type, 0 functions
 - [front_layout](include/front_layout.md): 6 types, 0 functions
+- [front_mpg](include/front_mpg.md): 1 type, 0 functions
 - [front_mpg_layout](include/front_mpg_layout.md): 36 types, 0 functions
 - [frontfx_layout](include/frontfx_layout.md): 3 types, 0 functions
 - [frontred](include/frontred.md): 2 types, 0 functions
@@ -69,6 +70,7 @@
 - [mm_draw_layout](include/mm_draw_layout.md): 6 types, 0 functions
 - [mm_files](include/mm_files.md): 3 types, 0 functions
 - [mm_main_layout](include/mm_main_layout.md): 10 types, 0 functions
+- [mm_menus](include/mm_menus.md): 1 type, 0 functions
 - [mm_menus_layout](include/mm_menus_layout.md): 19 types, 0 functions
 - [mm_objs_layout](include/mm_objs_layout.md): 3 types, 0 functions
 - [mm_tiles_layout](include/mm_tiles_layout.md): 2 types, 0 functions
@@ -86,6 +88,7 @@
 - [player_layout](include/player_layout.md): 7 types, 0 functions
 - [preload_layout](include/preload_layout.md): 1 type, 0 functions
 - [printf_layout](include/printf_layout.md): 1 type, 0 functions
+- [prop](include/prop.md): 0 types, 5 functions
 - [prop_layout](include/prop_layout.md): 41 types, 0 functions
 - [propsetup_layout](include/propsetup_layout.md): 2 types, 0 functions
 - [ps2regs](include/ps2regs.md): 1 type, 0 functions
@@ -175,7 +178,7 @@
 - gun
   - [bullet](src/gun/bullet.md): 0 types, 23 functions
   - [cartridge](src/gun/cartridge.md): 0 types, 5 functions
-  - [gun](src/gun/gun.md): 0 types, 50 functions
+  - [gun](src/gun/gun.md): 0 types, 51 functions
 - hittest
   - [hittest](src/hittest/hittest.md): 0 types, 15 functions
 - hud
@@ -189,7 +192,7 @@
   - [lvsetup](src/lv/lvsetup.md): 3 types, 27 functions
 - mapmaker
   - [mm_dialogs](src/mapmaker/mm_dialogs.md): 0 types, 39 functions
-  - [mm_draw](src/mapmaker/mm_draw.md): 0 types, 22 functions
+  - [mm_draw](src/mapmaker/mm_draw.md): 0 types, 21 functions
   - [mm_main](src/mapmaker/mm_main.md): 0 types, 31 functions
   - [mm_menus](src/mapmaker/mm_menus.md): 0 types, 37 functions
   - [mm_objs](src/mapmaker/mm_objs.md): 0 types, 19 functions

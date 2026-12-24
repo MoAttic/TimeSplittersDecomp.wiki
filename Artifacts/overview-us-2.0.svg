@@ -5,8 +5,8 @@
 <rect width="640" height="100%" fill="#ffffff"/>
 <text x="12" y="28" font-family="sans-serif" font-size="18">Overview us-2.0</text>
 <text x="12" y="63" font-family="sans-serif" font-size="13">(root)</text>
-<rect x="140" y="48" width="4" height="20" fill="#3b6ea5"/>
-<text x="152" y="63" font-family="sans-serif" font-size="12">525 types, 0 functions</text>
+<rect x="140" y="48" width="8" height="20" fill="#3b6ea5"/>
+<text x="156" y="63" font-family="sans-serif" font-size="12">527 types, 5 functions</text>
 <text x="12" y="91" font-family="sans-serif" font-size="13">anim</text>
 <rect x="140" y="76" width="54" height="20" fill="#3b6ea5"/>
 <text x="202" y="91" font-family="sans-serif" font-size="12">4 types, 33 functions</text>
@@ -41,8 +41,8 @@
 <rect x="140" y="356" width="188" height="20" fill="#3b6ea5"/>
 <text x="336" y="371" font-family="sans-serif" font-size="12">4 types, 116 functions</text>
 <text x="12" y="399" font-family="sans-serif" font-size="13">gun</text>
-<rect x="140" y="384" width="127" height="20" fill="#3b6ea5"/>
-<text x="275" y="399" font-family="sans-serif" font-size="12">0 types, 78 functions</text>
+<rect x="140" y="384" width="128" height="20" fill="#3b6ea5"/>
+<text x="276" y="399" font-family="sans-serif" font-size="12">0 types, 79 functions</text>
 <text x="12" y="427" font-family="sans-serif" font-size="13">hittest</text>
 <rect x="140" y="412" width="24" height="20" fill="#3b6ea5"/>
 <text x="172" y="427" font-family="sans-serif" font-size="12">0 types, 15 functions</text>
@@ -59,8 +59,8 @@
 <rect x="140" y="524" width="50" height="20" fill="#3b6ea5"/>
 <text x="198" y="539" font-family="sans-serif" font-size="12">4 types, 31 functions</text>
 <text x="12" y="567" font-family="sans-serif" font-size="13">mapmaker</text>
-<rect x="140" y="552" width="271" height="20" fill="#3b6ea5"/>
-<text x="419" y="567" font-family="sans-serif" font-size="12">0 types, 167 functions</text>
+<rect x="140" y="552" width="270" height="20" fill="#3b6ea5"/>
+<text x="418" y="567" font-family="sans-serif" font-size="12">0 types, 166 functions</text>
 <text x="12" y="595" font-family="sans-serif" font-size="13">mcard</text>
 <rect x="140" y="580" width="36" height="20" fill="#3b6ea5"/>
 <text x="184" y="595" font-family="sans-serif" font-size="12">3 types, 22 functions</text>

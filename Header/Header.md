@@ -249,6 +249,12 @@ Page: [front_layout](../include/front_layout.md)
 - [front_layout struct Page](../include/front_layout.md#struct-page): An open page in a player's page stack. Hazard: Boxes of all pages share the player's pool of 128 and nothing checks the total.
 - [front_layout struct FrontDef](../include/front_layout.md#struct-frontdef): The complete front end state of one player: page stack, box pool, input flags and pointer.
 
+## include/front_mpg.h
+
+Page: [include/front_mpg](../include/front_mpg.md)
+
+- [include/front_mpg struct FrontMpgPageDef](../include/front_mpg.md#struct-frontmpgpagedef): Static definition of a multiplayer front end page, the 16 bytes the front end reads as a PageDef.
+
 ## include/front_mpg_layout.h
 
 Page: [front_mpg_layout](../include/front_mpg_layout.md)
@@ -605,6 +611,12 @@ Page: [mm_main_layout](../include/mm_main_layout.md)
 - [mm_main_layout struct MapTile](../include/mm_main_layout.md#struct-maptile): 36-byte saved record of one tile, followed by its item records.
 - [mm_main_layout struct MapItem](../include/mm_main_layout.md#struct-mapitem): Saved record of one item on a tile.
 
+## include/mm_menus.h
+
+Page: [include/mm_menus](../include/mm_menus.md)
+
+- [include/mm_menus struct MenuPageDef](../include/mm_menus.md#struct-menupagedef): The static definition of one editor menu page, passed to frontPageSet.
+
 ## include/mm_menus_layout.h
 
 Page: [mm_menus_layout](../include/mm_menus_layout.md)
@@ -794,6 +806,16 @@ Page: [preload_layout](../include/preload_layout.md)
 Page: [printf_layout](../include/printf_layout.md)
 
 - [printf_layout struct PrintfFILE](../include/printf_layout.md#struct-printffile): The printf front end's view of a stdio stream, exposing only its owning reentrancy pointer.
+
+## include/prop.h
+
+Page: [include/prop](../include/prop.md)
+
+- [include/prop propWallMaxStart](../include/prop.md#propwallmaxstart): Start value of the wall maximum search.
+- [include/prop propOriginalMaxStart](../include/prop.md#proporiginalmaxstart): Start value of the model space maximum search.
+- [include/prop propBoundsMaxStart](../include/prop.md#propboundsmaxstart): Start value of the bounds maximum search.
+- [include/prop propLineFarStart](../include/prop.md#proplinefarstart): Start value of the nearest line hit search.
+- [include/prop propNoFloorHeight](../include/prop.md#propnofloorheight): Floor height reported when no prop floor is found.
 
 ## include/prop_layout.h
 
