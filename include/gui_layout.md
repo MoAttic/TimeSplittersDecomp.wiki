@@ -46,7 +46,7 @@ Behavior:
 
 - gui_globals.h declares the window global with this type; gui.c reads only the horizontal centre through it. Other modules view the same object through their own window structs with the same word layout.
 
-Note: Several member names disagree with those other views: the word called w here is their height, and the word called cy is their half height.
+Note: The horizontal centre is named cx here; the other views of the same window call it xc.
 
 ## Functions
 
@@ -57,5 +57,5 @@ None.
 ## Related
 
 - Uses: none
-- Used By: none
+- Used By: [front_mpg_layout](front_mpg_layout.md), [hud_layout](hud_layout.md), [ingame_layout](ingame_layout.md)
 - Related Blobs: none

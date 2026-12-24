@@ -14,7 +14,15 @@ Source: `src/lv/lv.c`
 struct LvInfo
 ```
 
-No docblock yet.
+One entry of the level table `lvinfo`.
+
+Behavior:
+
+- Pairs a level number with its name and presentation settings.
+
+Invariants:
+
+- The table ends at an entry without a name.
 
 ## Functions
 
@@ -68,7 +76,7 @@ Behavior:
 
 Returns: track number, or 0 for no music.
 
-Note: The `-snd` switch returns 0. A map file's explicit track wins over its tune setting 0 to 4.
+Note: The `-snd` switch returns 0. A map file's explicit track (MapHeader tune) wins over the default of its tileset 0 to 4.
 
 ### lvGetSkyPropNum
 
@@ -88,6 +96,6 @@ Returns: sky prop id, or -1 when the level has none or is not listed.
 
 ## Related
 
-- Uses: [lv_layout](../../include/lv_layout.md), [mm_files](../../include/mm_files.md)
+- Uses: [enemy_layout](../../include/enemy_layout.md), [lv_layout](../../include/lv_layout.md), [mm_files](../../include/mm_files.md), [mm_main_layout](../../include/mm_main_layout.md), [preload_layout](../../include/preload_layout.md), [prop_layout](../../include/prop_layout.md)
 - Used By: none
 - Related Blobs: none

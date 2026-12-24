@@ -14,7 +14,11 @@ Source: `src/pad/pad.c`
 struct Pad
 ```
 
-No docblock yet.
+A navigation point placed in a level.
+
+Behavior:
+
+- One record of the levelpads table, as loaded from a pad file or built from map tiles.
 
 ### struct Link
 
@@ -22,7 +26,15 @@ No docblock yet.
 struct Link
 ```
 
-No docblock yet.
+A connection between two pads.
+
+Behavior:
+
+- One record of the levellinks table, read by both route searches.
+
+Invariants:
+
+- from and to index levelpads.
 
 ### struct Route
 
@@ -30,7 +42,11 @@ No docblock yet.
 struct Route
 ```
 
-No docblock yet.
+One node of the A* route searches.
+
+Behavior:
+
+- Nodes sit on an open, closed or free list; hr_routes and r_routes hold the two pools.
 
 ### struct Hall
 
@@ -38,7 +54,13 @@ No docblock yet.
 struct Hall
 ```
 
-No docblock yet.
+Pointer hazard: indices is declared with one element but holds pads + external + internal entries.
+
+The links belonging to one hall.
+
+Behavior:
+
+- halls[n] points at one variable length record used to expand a route node.
 
 ### struct TileLink
 
@@ -46,7 +68,11 @@ No docblock yet.
 struct TileLink
 ```
 
-No docblock yet.
+A link record as stored in a map tile.
+
+Behavior:
+
+- padAddTilePads reads these after the tile pad records.
 
 ## Functions
 
@@ -245,6 +271,8 @@ Behavior:
 Parameters:
 
 - `p`: pad to overwrite
+
+Note: The position is the three words from the record's sway[1] and the direction the three from sway[4].
 
 ### createpad
 
@@ -844,6 +872,40 @@ Parameters:
 
 Returns: the link index that reaches hr_desthallnum, or -1 when not reached yet
 
+### hrPoproute
+
+```c
+static __inline__ void hrPoproute(int *head, int r);
+```
+
+Takes the head node off a between-hall search list.
+
+Behavior:
+
+- Moves the list head to the node's successor. The node is not freed.
+
+Parameters:
+
+- `head`: pointer to the list head
+- `r`: node index; MUST be the head of that list
+
+### hrPushroute
+
+```c
+static __inline__ void hrPushroute(int *head, int r);
+```
+
+Puts a node at the front of a between-hall search list.
+
+Behavior:
+
+- Links the node to the old head and makes it the head. Cost order is not kept.
+
+Parameters:
+
+- `head`: pointer to the list head
+- `r`: node index; MUST NOT be on a list
+
 ### hallrouteCalc
 
 ```c
@@ -994,6 +1056,40 @@ Parameters:
 
 Returns: the link index that reaches r_destpadnum, or -1 when not reached yet
 
+### rPoproute
+
+```c
+static __inline__ void rPoproute(int *head, int r);
+```
+
+Takes the head node off an in-hall search list.
+
+Behavior:
+
+- Moves the list head to the node's successor. The node is not freed.
+
+Parameters:
+
+- `head`: pointer to the list head
+- `r`: node index; MUST be the head of that list
+
+### rPushroute
+
+```c
+static __inline__ void rPushroute(int *head, int r);
+```
+
+Puts a node at the front of an in-hall search list.
+
+Behavior:
+
+- Links the node to the old head and makes it the head. Cost order is not kept.
+
+Parameters:
+
+- `head`: pointer to the list head
+- `r`: node index; MUST NOT be on a list
+
 ### routeCalc
 
 ```c
@@ -1064,6 +1160,6 @@ Returns: the nearest pad index, or 0 when the list is empty
 
 ## Related
 
-- Uses: [include/pad](../../include/pad.md), [pad_layout](../../include/pad_layout.md)
+- Uses: [include/pad](../../include/pad.md), [pad_layout](../../include/pad_layout.md), [player_layout](../../include/player_layout.md)
 - Used By: none
 - Related Blobs: none

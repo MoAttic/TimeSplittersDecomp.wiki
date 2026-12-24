@@ -14,7 +14,11 @@ Source: `src/boss/boss.c`
 struct BossSemaParam
 ```
 
-No docblock yet.
+Creation parameters of a kernel semaphore.
+
+Behavior:
+
+- Passed to CreateSema by bossMake, which sets only the initial and maximum counts.
 
 ### struct BossChcr
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct BossChcr
 ```
 
-No docblock yet.
+Bit fields of the control register of an EE DMA channel.
+
+Behavior:
+
+- Overlays the register at the start of a channel block; bossMake sets tte on the VIF1 channel.
 
 ## Functions
 

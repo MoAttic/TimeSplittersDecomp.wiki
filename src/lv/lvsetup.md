@@ -14,7 +14,11 @@ Source: `src/lv/lvsetup.c`
 struct LvChunk
 ```
 
-No docblock yet.
+Header of one chunk of a map maker level file in `mmtempbuffer`.
+
+Behavior:
+
+- Names the data that follows and gives its length.
 
 ### struct TileRef
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct TileRef
 ```
 
-No docblock yet.
+Setup record that places a pad reference built from a tile item.
+
+Behavior:
+
+- Written by `lvCreateTileSetSetup` for item types 0 to 4.
 
 ### struct TileProp
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct TileProp
 ```
 
-No docblock yet.
+Setup record that places a prop or pickup built from a tile item.
+
+Behavior:
+
+- Written by `lvCreateTileSetSetup` for item types 5 to 19.
 
 ## Functions
 
@@ -503,6 +515,6 @@ Behavior:
 
 ## Related
 
-- Uses: [lvsetup_layout](../../include/lvsetup_layout.md), [include/pad](../../include/pad.md)
+- Uses: [gun_layout](../../include/gun_layout.md), [lvsetup_layout](../../include/lvsetup_layout.md), [include/pad](../../include/pad.md)
 - Used By: none
 - Related Blobs: none

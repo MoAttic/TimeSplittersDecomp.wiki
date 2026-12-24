@@ -8,47 +8,10 @@ Source: `src/menu/ingame.c`
 
 ## Data
 
-### struct IgmControlConfig
+### struct IgmRankEntry
 
 ```c
-struct IgmControlConfig
-```
-
-The saved control settings of a player, seen through the controls pointer of the player.
-
-Behavior:
-
-- controlOnChange writes a changed binding here as well while the custom layout is chosen.
-
-Invariants:
-
-- `preset` is the control layout number. 0 is the custom layout.
-- `flags` holds option bits: 0x1 inverted look, 0x2 aim mode, 0x4 crouch mode, 0x8 look ahead, 0x10 vibration, 0x20 and 0x40 vibration mode, 0x80 auto aim.
-- `bindings` is indexed by control number. Controls 10 through 17 hold a stick axis, 0 through 3, and the others a button mask.
-
-### struct PageDef
-
-```c
-struct PageDef
-```
-
-The definition of a front end page as the in game menu declares it.
-
-Behavior:
-
-- challenge_page, story_page and main_page are its instances. The front end calls their functions each frame while the page is open.
-
-Invariants:
-
-- `tick` runs each frame to handle input.
-- `draw` runs each frame before the boxes of the page are drawn.
-- `param` sets the box selected when the page opens, in its low 16 bits. It is 0 or 1 here.
-- `unkc` is the slot of a second draw call made after the boxes. It MUST be 0 or a function, and is 0 here.
-
-### struct RankEntry
-
-```c
-struct RankEntry
+struct IgmRankEntry
 ```
 
 One row of the in game scoreboard.

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](cartridge_layout.md) | [Up](../Home.md) | [Next](cheats_layout.md)
+[Prev](cartridge_layout.md) | [Up](../Home.md) | [Next](chr.md)
 
 # challenge_layout
 
@@ -8,55 +8,81 @@ Source: `include/challenge_layout.h`
 
 ## Data
 
-### struct GameParms
+### struct GameGameParms
 
 ```c
-struct GameParms
+struct GameGameParms
 ```
 
-Challenge code's view of the current game setup block: challenge number, game type, result flags and warning state.
+Original bug: New best story times are flagged with 0x40000000 shifted by the player index, so players 2 and 3 (counted from 0) set no bit.
+
+The 112-byte parameters and running counters of a match.
 
 Behavior:
 
-- Declared for the curgameparms global in challenge_globals.h. The block is set up by the menus and game code; challenge.c reads the selection and writes the result and warning bits.
+- Front ends build one and pass it to gameDeferedReset, which copies it to deferedgameparms; gameReset copies that, or a demo header, to curgameparms.
 
-Note: Other modules view the same block through their own structs. The word at challengeflags is the one game.c calls timeWarned and clears on restart.
+Note: gameRestart clears flag bits 20 and above at each run; they record events of the run.
 
-### struct ChallengeRecord
+### struct LevelStats
 
 ```c
-struct ChallengeRecord
+struct LevelStats
 ```
 
-Saved result of one challenge in a player's stats: completion count and best score.
+Saved statistics of one level for a profile.
 
 Behavior:
 
-- Part of the player stats block returned by statsGetPlayer; game.c updates it when a challenge is passed and challengeIsBestScore reads it.
+- Part of StatusStats; updated by gameStatusUpdated when a match ends without cheats.
 
-### struct ChallengePlayerScores
+### struct ChallengeStats
 
 ```c
-struct ChallengePlayerScores
+struct ChallengeStats
 ```
 
-View of a player's stats block that reaches the table of saved challenge records.
+Saved result of one challenge for a profile.
 
 Behavior:
 
-- statsGetPlayer returns a pointer to stats storage owned by the sign on system; this type is only read through it.
+- Part of StatusStats; updated for player 0 after a successful challenge.
 
-### struct ChallengeProp
+### struct GameLifeStats
 
 ```c
-struct ChallengeProp
+struct GameLifeStats
 ```
 
-View of a character prop as challenge failure checks use it: its character data and health.
+Lifetime statistics of one play category as the game module counts into them.
 
 Behavior:
 
-- Borrowed from the escort array and from the second character's entry in chrinfo. The challenge code does not create or free it.
+- The 396 byte record that stats.c declares as StatsLifeStats. gameStatusUpdated counts the match and the completed story levels, then passes it to statsAddToLife.
+
+### struct StatusStats
+
+```c
+struct StatusStats
+```
+
+Statistics block of a player profile as updated at match end.
+
+Behavior:
+
+- Returned by statsGetPlayer for each local player; stored in the profile and saved with it.
+
+### struct ChallengeChr
+
+```c
+struct ChallengeChr
+```
+
+One 16 byte entry of the character list of a challenge.
+
+Behavior:
+
+- chrset lists them up to a negative character number. challenge.c and game.c only read chr; prop code reads the two damage factors.
 
 ### struct ChallengeCondition
 
@@ -82,8 +108,6 @@ Behavior:
 
 - The challengedefs table holds the entries, returned by challengeGetSetup and challengeGetSetupNum. It is read by the challenge, menu, level setup, player and HUD code and never freed.
 
-Note: Several field names do not match use. Other modules read this record through their own views: difficulty is the game mode, unk0c the game flags, bronze to unk2c the weapon setup, unlockFlag the start pad, unlockMask the start weapon and unk3c a description text.
-
 ## Functions
 
 None.
@@ -92,6 +116,6 @@ None.
 
 ## Related
 
-- Uses: none
-- Used By: [challenge](../src/game/challenge.md)
+- Uses: [prop_layout](prop_layout.md)
+- Used By: [game_layout](game_layout.md), [loading_layout](loading_layout.md), [pad_layout](pad_layout.md), [player_layout](player_layout.md), [stats_layout](stats_layout.md), [unlock_layout](unlock_layout.md), [demo](../src/game/demo.md), [src/game/game](../src/game/game.md), [car](../src/prop/car.md), [prop](../src/prop/prop.md), [special](../src/prop/special.md)
 - Related Blobs: none

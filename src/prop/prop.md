@@ -834,7 +834,7 @@ Behavior:
 ### propChrCanPickupBag
 
 ```c
-int propChrCanPickupBag(BagChr *chr, BagHolder *bag);
+int propChrCanPickupBag(PropCharacter *chr, Prop *bag);
 ```
 
 Tells whether a character can pick up a team bag.
@@ -903,7 +903,7 @@ Parameters:
 ### bagSecuredMessage
 
 ```c
-void bagSecuredMessage(BagChr *character);
+void bagSecuredMessage(PropCharacter *character);
 ```
 
 Announces that a bag was secured.
@@ -1576,6 +1576,6 @@ Note: Quirk: pins registers with inline asm to match the original code.
 
 ## Related
 
-- Uses: [include/game](../../include/game.md), [prop_layout](../../include/prop_layout.md)
+- Uses: [challenge_layout](../../include/challenge_layout.md), [chr_layout](../../include/chr_layout.md), [include/game](../../include/game.md), [ob_layout](../../include/ob_layout.md), [player_layout](../../include/player_layout.md), [prop_layout](../../include/prop_layout.md)
 - Used By: none
 - Related Blobs: none

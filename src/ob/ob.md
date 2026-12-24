@@ -93,7 +93,7 @@ Parameters:
 ### bglightGet
 
 ```c
-void bglightGet(LitInst *inst, float *pos, LightTest **first, LightTest **second);
+void bglightGet(ObInst *inst, float *pos, LightTest **first, LightTest **second);
 ```
 
 Pointer hazard: The results point at shared static test records that the next call overwrites.
@@ -102,11 +102,11 @@ Find the two nearest background lights for an instance.
 
 Behavior:
 
-- MUST reuse the cached pair on seven of every eight frames per instance and MUST search again when a cached light is 20 units away or more. MUST ignore directional lights that face away.
+- MUST reuse the cached pair on seven of every eight frames per instance and MUST search again when a cached light is 20 units away or more. MUST ignore directional lights that face away. The two cached light indices are kept in the owner prop's partIndex and textureIndex.
 
 Parameters:
 
-- `inst`: Lit instance inside `obinstances` that stores the two cached light indices.
+- `inst`: Lit instance inside `obinstances` whose owner prop stores the two cached indices.
 - `pos`: World position of the point to light, 3 floats.
 - `first`: Receives the test of the nearest light. Its `light` is null when none is in range.
 - `second`: Receives the test of the second nearest light. Its `light` is null when none is in range.
@@ -138,7 +138,7 @@ Note: Quirk: versions differ. US 1.1 searches explosions on every call. US 2.0 a
 ### obInstLightUpdate
 
 ```c
-void obInstLightUpdate(LightInstance *obj);
+void obInstLightUpdate(ObInst *obj);
 ```
 
 Build the light direction and colour matrices of a lit instance.
@@ -151,7 +151,8 @@ Parameters:
 
 - `obj`: Lit instance to update. Its `directions` and `colours` buffers are written.
 
-Note: On level 102 a preset of -1 leaves the instance unchanged. The colour and position of a light that stays in its slot move 5 percent toward the new value per call.
+Note: On level 102 the preset is the owner prop's poolIndex, and -1 leaves the instance unchanged. Values 201 to 204 in the owner's room word select the four players.
+Note: The colour and position of a light that stays in its slot move 5 percent toward the new value per call.
 
 ### obRestart
 
@@ -223,7 +224,7 @@ Parameters:
 ### obCalcChunkBounds
 
 ```c
-void obCalcChunkBounds(ObGeometry *geometry, ObChunkRange *chunk, struct ObBounds *bounds);
+void obCalcChunkBounds(ObGeometry *geometry, ObVifChunk *chunk, struct ObBounds *bounds);
 ```
 
 Compute the bounding box of the vertices of one chunk.
@@ -471,7 +472,7 @@ Parameters:
 ### obPrecalcDbufGfxData
 
 ```c
-void obPrecalcDbufGfxData(ObDoubleBuffer *input);
+void obPrecalcDbufGfxData(ObInst *input);
 ```
 
 Pointer hazard: The model tables are swapped for a moment and restored, so the call MUST NOT run while the model is drawn.
@@ -637,7 +638,7 @@ Parameters:
 ### obBindSkeleton
 
 ```c
-void obBindSkeleton(ObSkeletonInstance *inst, ObSkeletalModel *model, int secondary);
+void obBindSkeleton(ObInst *inst, ObSkeletalModel *model, int secondary);
 ```
 
 Pointer hazard: A skeleton of -1 gives a null pointer that is then read.
@@ -657,7 +658,7 @@ Parameters:
 ### obInstDelete
 
 ```c
-void obInstDelete(ObInstDel *inst);
+void obInstDelete(ObInst *inst);
 ```
 
 Release an object instance.
@@ -725,7 +726,7 @@ Parameters:
 ### relocateParts
 
 ```c
-void relocateParts(ObSkeletonInstance *inst, void *model, int first);
+void relocateParts(ObInst *inst, void *model, int first);
 ```
 
 Pose a skeleton in its rest frame and align the model matrices to it.
@@ -745,7 +746,7 @@ Note: A file name that ends in fskel.raw scales by the last character scale divi
 ### matrixAlign
 
 ```c
-void matrixAlign(ObMatrixAlignment *inst, const ObMatrix *matrices, int part, int *index);
+void matrixAlign(ObInst *inst, const ObMatrix *matrices, int part, int *index);
 ```
 
 Copy the bone matrices to the matrix slots of the parts in tree order.
@@ -801,7 +802,7 @@ Parameters:
 ### transformHead
 
 ```c
-void transformHead(void *ob, ThPart *part, float *mtx);
+void transformHead(void *ob, ObPart *part, float *mtx);
 ```
 
 Move the first geometry set of a part into the space of a matrix.
@@ -890,7 +891,7 @@ Returns: The hit instance, or null when there is none.
 ### obInstLineTest
 
 ```c
-int obInstLineTest(ObLineInst *inst, float *start, float *dir, int ray, float *hit, float *normal);
+int obInstLineTest(ObInst *inst, float *start, float *dir, int ray, float *hit, float *normal);
 ```
 
 Test a line against the collision polygons of an instance.
@@ -972,6 +973,6 @@ Parameters:
 
 ## Related
 
-- Uses: [include/chr](../../include/chr.md), [include/game](../../include/game.md), [ob_layout](../../include/ob_layout.md), [ps2regs](../../include/ps2regs.md)
+- Uses: [anim_layout](../../include/anim_layout.md), [include/chr](../../include/chr.md), [include/game](../../include/game.md), [ob_layout](../../include/ob_layout.md), [ps2regs](../../include/ps2regs.md)
 - Used By: none
 - Related Blobs: none

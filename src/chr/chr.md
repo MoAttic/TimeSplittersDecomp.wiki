@@ -14,7 +14,11 @@ Source: `src/chr/chr.c`
 struct BbGeom
 ```
 
-No docblock yet.
+One vertex run of the geometry of a character part.
+
+Behavior:
+
+- The bounds code reads runs in order until end is negative, taking count vertices from index start.
 
 ### struct BbModel
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct BbModel
 ```
 
-No docblock yet.
+Header of a character model as the bone bounds code reads it.
+
+Behavior:
+
+- The part records sit directly below this header in memory, numparts of them at 80 bytes each.
 
 ### struct BbOb
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct BbOb
 ```
 
-No docblock yet.
+A posed character: its model and the matrix of each bone.
+
+Behavior:
+
+- Read only by findBestBonePos.
 
 ### struct FpGeom
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct FpGeom
 ```
 
-No docblock yet.
+One vertex run of the geometry of a character part.
+
+Behavior:
+
+- The bounds code reads runs in order until end is negative, taking count vertices from index start.
 
 ### struct RespawnObject
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct RespawnObject
 ```
 
-No docblock yet.
+The object record of a prop, seen as words.
+
+Behavior:
+
+- chrRespawn zeroes chosen words of it when a character comes back.
 
 ### struct CpSounds
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct CpSounds
 ```
 
-No docblock yet.
+The sound ids a character definition lists.
+
+Behavior:
+
+- chrPreload queues each list up to its first zero entry.
 
 ## Functions
 
@@ -369,11 +393,11 @@ Assigns the team and colour of a character according to the level and game mode.
 
 Behavior:
 
-- Level 25 and modes 6 and 7 force team 5. Modes 1 to 5 use the configured team when teams are on, else team idx + 1 with a player colour. Other modes change nothing. Writes chr->team and chr->col.
+- Level 25 and modes 6 and 7 force team 5. Modes 1 to 5 use the configured team when teams are on, else team idx + 1 with a player colour. Other modes change nothing. Writes chr->team and chr->colour.
 
 Parameters:
 
-- `chr`: Character record. Its idx selects the configured team.
+- `chr`: Character record. Its chrnum selects the configured team.
 
 ### chrPreload
 
@@ -561,6 +585,6 @@ Returns: The scale factor.
 
 ## Related
 
-- Uses: [include/chr](../../include/chr.md), [chr_layout](../../include/chr_layout.md)
+- Uses: [bullet_layout](../../include/bullet_layout.md), [include/chr](../../include/chr.md), [chr_layout](../../include/chr_layout.md)
 - Used By: none
 - Related Blobs: none
