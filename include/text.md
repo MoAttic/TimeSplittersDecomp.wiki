@@ -14,7 +14,11 @@ Source: `include/text.h`
 struct CapsInfo
 ```
 
-No docblock yet.
+Accent glyph drawn over an accented letter.
+
+Behavior:
+
+- The capsinfo table is static data indexed by the asciicaps value of a character minus one; the text routines only read it.
 
 ## Functions
 
@@ -25,5 +29,5 @@ None.
 ## Related
 
 - Uses: [text_layout](text_layout.md)
-- Used By: [gui](../src/front/gui.md), [loading](../src/front/loading.md), [mcseq](../src/front/mcseq.md), [menus](../src/front/menus.md), [menu](../src/menu/menu.md), [src/text/text](../src/text/text.md)
+- Used By: [include/frontred](frontred.md), [gui](../src/front/gui.md), [loading](../src/front/loading.md), [mcseq](../src/front/mcseq.md), [menus](../src/front/menus.md), [menu](../src/menu/menu.md), [src/text/text](../src/text/text.md)
 - Related Blobs: none

@@ -14,7 +14,24 @@ Source: `src/game/signon.c`
 struct GameVar
 ```
 
-No docblock yet.
+A numeric option that a menu shows and edits.
+
+Behavior:
+
+- gv_autosave is the instance of this unit: a yes or no option in the range 0 through 1. The front end and menu code clamp, format and draw it.
+
+Invariants:
+
+- `value` is the current setting. It SHOULD stay within min and max.
+- `min` is the lowest allowed value.
+- `max` is the highest allowed value.
+- `flags` bit 0x1 makes gvSetValue clamp at the range ends instead of wrapping around. Bit 0x2 marks a 16.16 fixed point value.
+- `disp` is a table of value and label pairs ended by a zero label, or null to show the number.
+- `onchange` is called by gvSetValue with the variable and its old value. It MAY be null.
+- `fmtArg` is the suffix printed after the number, or 0 for none.
+- `unk1c` is the screen X at which the menu item draws the value right aligned, or 0 to use the default column.
+- `label` is, despite its name, the X offset of the left arrow from that column, or 0 to place it from the text width.
+- `unit` is, despite its name, the X offset of the right arrow from that column, or 0 for the default of 16.
 
 ### struct StatsScoreCond
 
@@ -22,7 +39,18 @@ No docblock yet.
 struct StatsScoreCond
 ```
 
-No docblock yet.
+A view of the score condition of a challenge, used to merge the best scores of several profiles.
+
+Behavior:
+
+- statsCombine reads only type, from the record challengeGetScoreCondition returns, to keep the better of two challenge scores.
+
+Invariants:
+
+- `version` is the first word of the record. statsCombine does not read it.
+- `threshold` is the second word. statsCombine does not read it.
+- `limit` is the third word. statsCombine does not read it.
+- `type` is the comparison rule of the score: 0 and 1 keep the lower score, 3 and 4 keep the higher, and 2 keeps the one already held.
 
 ## Functions
 
@@ -32,7 +60,11 @@ No docblock yet.
 void playerprefsNew(PlayerPrefs *prefs);
 ```
 
-Fills a player preferences record with default values.
+Fills a preferences record with the default settings.
+
+Behavior:
+
+- Writes the version, brightness 253 and the preference values.
 
 Parameters:
 
@@ -44,11 +76,17 @@ Parameters:
 void statsCombine(int numplayers);
 ```
 
-Merges the stats of the local players into the current game status.
+Points the current game status at the stats of whoever is playing.
+
+Behavior:
+
+- One player with a profile uses that profile. Two or more get the sum of their profiles in a shared block, keeping the best times and scores. Calls cheatsUpdate.
 
 Parameters:
 
-- `numplayers`: Number of players.
+- `numplayers`: Number of local players, each of whom MUST have a profile when there are two or more.
+
+Note: A demo uses a freshly cleared shared block and skips cheatsUpdate.
 
 ### statsGet
 
@@ -58,7 +96,11 @@ int statsGet(void);
 
 Gets the current game status block.
 
-Returns: Address of the status block.
+Behavior:
+
+- Reads curgamestatus. No side effects.
+
+Returns: Address of the block chosen by statsCombine.
 
 ### statsGetPlayer
 
@@ -66,13 +108,17 @@ Returns: Address of the status block.
 int *statsGetPlayer(int idx);
 ```
 
-Gets the stats of a player's save profile.
+Gets the stats block of a player's profile.
+
+Behavior:
+
+- Uses the shared multiplayer block in a demo or with no profile. No side effects.
 
 Parameters:
 
-- `idx`: Player slot.
+- `idx`: Player slot, 0 through 3.
 
-Returns: Stats block of the profile, or the shared multiplayer block when none applies.
+Returns: The stats block.
 
 ### statsDebug
 
@@ -80,7 +126,11 @@ Returns: Stats block of the profile, or the shared multiplayer block when none a
 void statsDebug(void);
 ```
 
-Debug hook that walks the stats, with no output.
+Holds the remains of a stats debug dump.
+
+Behavior:
+
+- Runs empty loops and changes nothing.
 
 ### statsNew
 
@@ -88,7 +138,11 @@ Debug hook that walks the stats, with no output.
 void statsNew(int *stats);
 ```
 
-Zeroes a stats block.
+Empties a stats block.
+
+Behavior:
+
+- Zeroes all 2804 bytes and resets its three lifetime records.
 
 Parameters:
 
@@ -100,7 +154,13 @@ Parameters:
 int *settingsGet(void);
 ```
 
-Gets the settings of the first player's profile.
+Pointer hazard: Player 0 MUST have a profile, since an index of -1 is not checked.
+
+Gets the settings word of player 0's profile.
+
+Behavior:
+
+- Indexes signonarray with the profile of player 0. No side effects.
 
 Returns: Pointer to the settings.
 
@@ -110,11 +170,15 @@ Returns: Pointer to the settings.
 void settingsNew(int *s);
 ```
 
-Resets a settings block.
+Resets a settings word.
+
+Behavior:
+
+- Writes 0.
 
 Parameters:
 
-- `s`: Settings block to clear.
+- `s`: Settings word to clear.
 
 ### signonFileGetFree
 
@@ -122,13 +186,17 @@ Parameters:
 int signonFileGetFree(Signon *s);
 ```
 
-Finds a free profile slot in a save file list.
+Finds a free entry in the profile list of a save file.
+
+Behavior:
+
+- Looks for an empty name among 16 entries.
 
 Parameters:
 
-- `s`: Start of the list of 16 profiles.
+- `s`: First entry of the list.
 
-Returns: Index of the free slot, or -1 when full.
+Returns: Index of the first free entry, or -1 when full.
 
 ### signonGetFree
 
@@ -136,9 +204,13 @@ Returns: Index of the free slot, or -1 when full.
 int signonGetFree(void);
 ```
 
-Finds a free profile slot in the main list of 144 profiles.
+Finds a free entry in the profile list held in memory.
 
-Returns: Index of the free slot, or -1 when full.
+Behavior:
+
+- Looks for an empty name among 144 entries.
+
+Returns: Index of the first free entry, or -1 when full.
 
 ### signonMakeFileId
 
@@ -146,9 +218,13 @@ Returns: Index of the free slot, or -1 when full.
 int signonMakeFileId(void);
 ```
 
-Builds a file id from the clock and the frame counter.
+Makes an id for a new save file.
 
-Returns: Id value.
+Behavior:
+
+- Puts tickframenum modulo 60 in the top 6 bits over the low 26 bits of the clock time.
+
+Returns: The id.
 
 ### signonNew
 
@@ -156,11 +232,15 @@ Returns: Id value.
 int signonNew(const char *name);
 ```
 
-Creates a new profile with default preferences.
+Creates a profile with default preferences and empty records.
+
+Behavior:
+
+- Fills a free entry and marks it as tied to no file and no card slot.
 
 Parameters:
 
-- `name`: Name of the profile.
+- `name`: Profile name. It MUST fit the name field, since the copy is not bounded.
 
 Returns: Index of the new profile, or -1 when the list is full.
 
@@ -170,14 +250,18 @@ Returns: Index of the new profile, or -1 when the list is full.
 int signonFileGetName(Signon *s, const char *name);
 ```
 
-Finds a profile by name in a save file list.
+Finds a profile by name in the list of a save file.
+
+Behavior:
+
+- Compares all 16 entries. No side effects.
 
 Parameters:
 
-- `s`: Start of the list of 16 profiles.
-- `name`: Name to search for.
+- `s`: First entry of the list.
+- `name`: Name to find.
 
-Returns: Index of the profile, or -1 when missing.
+Returns: Its index, or -1 when missing.
 
 ### signonGetName
 
@@ -185,13 +269,17 @@ Returns: Index of the profile, or -1 when missing.
 int signonGetName(const char *name);
 ```
 
-Finds a profile by name in the main list.
+Finds a profile by name in memory.
+
+Behavior:
+
+- Compares each used entry. No side effects.
 
 Parameters:
 
-- `name`: Name to search for.
+- `name`: Name to find.
 
-Returns: Index of the profile, or -1 when missing.
+Returns: Its index, or -1 when missing.
 
 ### signonCheckSlot
 
@@ -199,12 +287,16 @@ Returns: Index of the profile, or -1 when missing.
 void signonCheckSlot(int *file, int slot);
 ```
 
-Makes the profile and slot choices of the four players consistent.
+Drops profiles left over from another file in the same card slot.
+
+Behavior:
+
+- Deletes every profile in memory that is tied to the slot but carries a different file id.
 
 Parameters:
 
-- `file`: File being checked.
-- `slot`: Slot number.
+- `file`: Header of the save file now in the slot, with its id in file[1].
+- `slot`: Memory card number.
 
 ### signonAddFile
 
@@ -212,12 +304,16 @@ Parameters:
 void signonAddFile(int *header, int source);
 ```
 
-Adds the profiles of a save file to the main list.
+Merges the profiles of a loaded save file into memory.
+
+Behavior:
+
+- Calls signonCheckSlot, then ties a profile with the same name and file id to the slot, or copies it into a free entry. Profiles that find no free entry are dropped.
 
 Parameters:
 
-- `header`: Save file header.
-- `source`: Source slot of the file.
+- `header`: Save file image: the file id in word 1 and up to 16 profiles from word 4.
+- `source`: Memory card number the file came from.
 
 ### signonFileCount
 
@@ -225,11 +321,15 @@ Parameters:
 int signonFileCount(Signon *s);
 ```
 
-Counts the profiles of a save file list.
+Counts the profiles in the list of a save file.
+
+Behavior:
+
+- Counts entries up to the first empty name, at most 16.
 
 Parameters:
 
-- `s`: Start of the list of 16 profiles.
+- `s`: First entry of the list.
 
 Returns: Number of profiles.
 
@@ -239,12 +339,18 @@ Returns: Number of profiles.
 void signonFileDelete(Signon *s, int idx);
 ```
 
-Removes a profile from a save file list and shifts the rest down.
+Removes a profile from the list of a save file.
+
+Behavior:
+
+- Shifts the later entries down and empties the last.
 
 Parameters:
 
-- `s`: Start of the list of 16 profiles.
-- `idx`: Index to remove.
+- `s`: First entry of the 16 entry list.
+- `idx`: Entry to remove, 0 through 15.
+
+Note: The shift copies between overlapping entries with memcpy.
 
 ### signonFileSize
 
@@ -252,9 +358,13 @@ Parameters:
 int signonFileSize(void);
 ```
 
-Gets the size of a profile file on the memory card.
+Gets the memory card size of a profile file.
 
-Returns: Size in bytes.
+Behavior:
+
+- Calls memcardFileSize for 0xb790 bytes of data.
+
+Returns: The size memcardFileSize reports.
 
 ### signonDelete
 
@@ -262,11 +372,15 @@ Returns: Size in bytes.
 void signonDelete(int idx);
 ```
 
-Removes a profile from the main list and fixes the player assignments.
+Removes a profile from memory and renumbers the player assignments.
+
+Behavior:
+
+- Unassigns players using it, moves later assignments down by one, and shifts the profile and file info lists over the gap.
 
 Parameters:
 
-- `idx`: Index to remove.
+- `idx`: Profile index, 0 through 143.
 
 ### signonCount
 
@@ -274,9 +388,13 @@ Parameters:
 int signonCount(void);
 ```
 
-Counts the profiles in the main list.
+Counts the profiles in memory.
 
-Returns: Number of profiles.
+Behavior:
+
+- Counts entries up to the first empty name. No side effects.
+
+Returns: Number of profiles, at most 144.
 
 ### signonMemCount
 
@@ -284,9 +402,13 @@ Returns: Number of profiles.
 int signonMemCount(void);
 ```
 
-Counts the profiles that came from the memory card.
+Counts the profiles kept only in memory.
 
-Returns: Number of profiles.
+Behavior:
+
+- Counts the profiles whose card slot is 8, the mark for no card. No side effects.
+
+Returns: Number of such profiles.
 
 ### signonSet
 
@@ -296,9 +418,13 @@ void signonSet(int idx, int val);
 
 Assigns a profile to a player.
 
+Behavior:
+
+- Stores it in playersignon.
+
 Parameters:
 
-- `idx`: Player index.
+- `idx`: Player slot, 0 through 3.
 - `val`: Profile index, or -1 for none.
 
 ### signonMake
@@ -307,7 +433,11 @@ Parameters:
 void signonMake(void);
 ```
 
-Allocates and clears the main profile list at boot.
+Sets up the profile list at boot.
+
+Behavior:
+
+- Allocates and clears room for 144 profiles, resets their file info, unassigns all players and clears the current game status.
 
 ### debugsignon
 
@@ -315,7 +445,11 @@ Allocates and clears the main profile list at boot.
 void debugsignon(void);
 ```
 
-Debug hook that lists the profiles once a second.
+Holds the remains of a profile list debug dump.
+
+Behavior:
+
+- Once a second loops over the profiles and changes nothing.
 
 ---
 
