@@ -320,6 +320,6 @@ Note: The scan delay is 20 (EU), 30 (US 1.1) or 24 timer units and the turn step
 
 ## Related
 
-- Uses: [include/pad](../../include/pad.md), [player_layout](../../include/player_layout.md)
+- Uses: [include/pad](../../include/pad.md), [player_layout](../../include/player_layout.md), [specialfx_layout](../../include/specialfx_layout.md)
 - Used By: none
 - Related Blobs: none
