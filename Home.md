@@ -134,7 +134,7 @@
 - cam
   - [cam](src/cam/cam.md): 0 types, 6 functions
 - chr
-  - [chr](src/chr/chr.md): 6 types, 27 functions
+  - [chr](src/chr/chr.md): 5 types, 27 functions
 - em
   - [dl](src/em/dl.md): 0 types, 21 functions
   - [em](src/em/em.md): 0 types, 13 functions
@@ -176,7 +176,7 @@
   - [stats](src/game/stats.md): 0 types, 25 functions
   - [unlock](src/game/unlock.md): 0 types, 9 functions
 - gun
-  - [bullet](src/gun/bullet.md): 0 types, 23 functions
+  - [bullet](src/gun/bullet.md): 0 types, 25 functions
   - [cartridge](src/gun/cartridge.md): 0 types, 5 functions
   - [gun](src/gun/gun.md): 0 types, 51 functions
 - hittest
