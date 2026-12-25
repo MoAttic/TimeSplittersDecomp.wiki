@@ -66,7 +66,7 @@ One entry of a model's texture list.
 
 Behavior:
 
-- Lives in the model file, or in a heap copy made by obLoadTextures for embedded textures. The loader rewrites offset, and a value of -1 ends the list.
+- Lives in the model file, or in a heap copy made by obLoadTextures for embedded textures. The loader rewrites offset, and a value of -1 ends the list. emLoadTexture takes the four words as its option array.
 
 ### struct ObLightOwner
 
@@ -74,7 +74,7 @@ Behavior:
 struct ObLightOwner
 ```
 
-Prop fields that bullet and explosion lighting reads and caches: id and last explosion light.
+Prop fields that bullet and explosion lighting reads and caches: room and last explosion light.
 
 Behavior:
 
@@ -295,5 +295,5 @@ None.
 ## Related
 
 - Uses: [dmatag](dmatag.md), [em_layout](em_layout.md), [preload_layout](preload_layout.md), [prop_layout](prop_layout.md)
-- Used By: [anim_layout](anim_layout.md), [bg_layout](bg_layout.md), [decal_layout](decal_layout.md), [gun_layout](gun_layout.md), [roomlight_layout](roomlight_layout.md), [ob](../src/ob/ob.md), [car](../src/prop/car.md), [src/prop/prop](../src/prop/prop.md), [special](../src/prop/special.md)
+- Used By: [anim_layout](anim_layout.md), [bg_layout](bg_layout.md), [decal_layout](decal_layout.md), [front_mpg_layout](front_mpg_layout.md), [gun_layout](gun_layout.md), [roomlight_layout](roomlight_layout.md), [ob](../src/ob/ob.md), [car](../src/prop/car.md), [src/prop/prop](../src/prop/prop.md), [special](../src/prop/special.md)
 - Related Blobs: none

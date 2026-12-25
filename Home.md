@@ -19,8 +19,8 @@
 - [car_layout](include/car_layout.md): 4 types, 0 functions
 - [cartridge_layout](include/cartridge_layout.md): 4 types, 0 functions
 - [challenge_layout](include/challenge_layout.md): 8 types, 0 functions
-- [chr](include/chr.md): 2 types, 0 functions
-- [chr_layout](include/chr_layout.md): 11 types, 0 functions
+- [chr](include/chr.md): 3 types, 0 functions
+- [chr_layout](include/chr_layout.md): 9 types, 0 functions
 - [credits_layout](include/credits_layout.md): 6 types, 0 functions
 - [decal_layout](include/decal_layout.md): 8 types, 0 functions
 - [dl_layout](include/dl_layout.md): 3 types, 0 functions
@@ -28,13 +28,13 @@
 - [dp_bit_layout](include/dp_bit_layout.md): 1 type, 0 functions
 - [dtoa_layout](include/dtoa_layout.md): 2 types, 0 functions
 - [em_layout](include/em_layout.md): 4 types, 0 functions
-- [enemy_layout](include/enemy_layout.md): 21 types, 0 functions
+- [enemy](include/enemy.md): 0 types, 1 function
+- [enemy_layout](include/enemy_layout.md): 17 types, 0 functions
 - [fflush_layout](include/fflush_layout.md): 2 types, 0 functions
 - [findfp_layout](include/findfp_layout.md): 3 types, 0 functions
 - [fp_bit](include/fp_bit.md): 1 type, 0 functions
 - [front_layout](include/front_layout.md): 6 types, 0 functions
-- [front_mpg](include/front_mpg.md): 1 type, 0 functions
-- [front_mpg_layout](include/front_mpg_layout.md): 36 types, 0 functions
+- [front_mpg_layout](include/front_mpg_layout.md): 34 types, 0 functions
 - [frontfx_layout](include/frontfx_layout.md): 3 types, 0 functions
 - [frontred](include/frontred.md): 2 types, 0 functions
 - [fvwrite_layout](include/fvwrite_layout.md): 1 type, 0 functions
@@ -45,7 +45,7 @@
 - [glue_layout](include/glue_layout.md): 1 type, 0 functions
 - [graphdev](include/graphdev.md): 1 type, 0 functions
 - [gui_layout](include/gui_layout.md): 3 types, 0 functions
-- [gun_layout](include/gun_layout.md): 9 types, 0 functions
+- [gun_layout](include/gun_layout.md): 5 types, 0 functions
 - [hud](include/hud.md): 1 type, 0 functions
 - [hud_layout](include/hud_layout.md): 6 types, 0 functions
 - [image_layout](include/image_layout.md): 2 types, 0 functions
@@ -63,10 +63,10 @@
 - [makebuf_layout](include/makebuf_layout.md): 2 types, 0 functions
 - [mcard](include/mcard.md): 2 types, 0 functions
 - [mcseq_layout](include/mcseq_layout.md): 4 types, 0 functions
-- [menu_layout](include/menu_layout.md): 3 types, 0 functions
+- [menu_layout](include/menu_layout.md): 2 types, 0 functions
 - [menus_layout](include/menus_layout.md): 10 types, 0 functions
 - [misc_layout](include/misc_layout.md): 1 type, 0 functions
-- [mm_dialogs_layout](include/mm_dialogs_layout.md): 25 types, 0 functions
+- [mm_dialogs_layout](include/mm_dialogs_layout.md): 21 types, 0 functions
 - [mm_draw_layout](include/mm_draw_layout.md): 6 types, 0 functions
 - [mm_files](include/mm_files.md): 3 types, 0 functions
 - [mm_main_layout](include/mm_main_layout.md): 10 types, 0 functions
@@ -97,7 +97,7 @@
 - [sdr_main](include/sdr_main.md): 1 type, 0 functions
 - [signon](include/signon.md): 1 type, 0 functions
 - [signon_layout](include/signon_layout.md): 9 types, 0 functions
-- [sound_layout](include/sound_layout.md): 3 types, 0 functions
+- [sound_layout](include/sound_layout.md): 2 types, 0 functions
 - [soundtool](include/soundtool.md): 1 type, 0 functions
 - [soundtool_layout](include/soundtool_layout.md): 8 types, 0 functions
 - [special_layout](include/special_layout.md): 4 types, 0 functions
@@ -134,7 +134,7 @@
 - cam
   - [cam](src/cam/cam.md): 0 types, 6 functions
 - chr
-  - [chr](src/chr/chr.md): 5 types, 27 functions
+  - [chr](src/chr/chr.md): 4 types, 27 functions
 - em
   - [dl](src/em/dl.md): 0 types, 21 functions
   - [em](src/em/em.md): 0 types, 13 functions

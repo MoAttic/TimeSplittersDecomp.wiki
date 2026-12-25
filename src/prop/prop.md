@@ -149,8 +149,6 @@ Behavior:
 
 - Sets max_props (20 on level 102, else 300), allocates every pool, clears the model pointer and second relocation word of each proptable entry, the original walls and floors and the head relocation marks, then restarts.
 
-Note: Quirk: pins registers and uses inline asm to keep the original relocation and store order.
-
 ### propEnd
 
 ```c
@@ -489,7 +487,7 @@ Parameters:
 ### propNew
 
 ```c
-Prop *propNew(int propId, float xArg, float yArg, float zArg, float yaw);
+Prop *propNew(int id, float x, float y, float z, float yaw);
 ```
 
 Pointer hazard: num_props is not checked against max_props, and door, car and turret pools are not bounds checked.
@@ -503,15 +501,13 @@ Behavior:
 
 Parameters:
 
-- `propId`: Prop id, an index into proptable.
-- `xArg`: X position.
-- `yArg`: Y position.
-- `zArg`: Z position.
+- `id`: Prop id, an index into proptable.
+- `x`: X position.
+- `y`: Y position.
+- `z`: Z position.
 - `yaw`: Heading in degrees.
 
 Returns: The new prop.
-
-Note: Quirk: pins registers with inline asm to match the original code.
 
 ### initDamagedProps
 
@@ -729,13 +725,14 @@ Parameters:
 Prop *doorNew(int id, float x, float y, float z, int index);
 ```
 
-Pointer hazard: The slot index has no upper bound check.
+Pointer hazard: The index is not checked against the size of doors.
+Pointer hazard: Ids without a case leave travel unset.
 
-Creates a door prop and records how it opens.
+Creates a door prop, closed and unlocked, with the movement and travel of its prop id.
 
 Behavior:
 
-- Creates the prop, marks it usable, installs doorActivate, stores the closed position and picks the movement kind and travel distance from the prop id. A non negative index registers the door in doors.
+- Creates the prop, poses its model, installs doorActivate and records the slot in doors when the index is not negative. Ids without a case get movement 0.
 
 Parameters:
 
@@ -743,7 +740,7 @@ Parameters:
 - `x`: X position.
 - `y`: Y position.
 - `z`: Z position.
-- `index`: Door slot used by doorLock and the other calls, or negative for none.
+- `index`: Door slot, or negative for none.
 
 Returns: The door prop.
 

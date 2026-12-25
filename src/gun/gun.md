@@ -87,7 +87,7 @@ Parameters:
 
 Returns: the accepted combo index, or `chr->combo` when the walk returns to its start.
 
-Note: With `curgameparms[20]` bit 0x20, `curgameparms[17]` 0 and reserve ammo of type 3, inventory slot 0 is skipped.
+Note: With `curgameparms[20]` bit 0x20, `curgameparms[17]` 0 and reserve ammo of type 3, combo slot 0 is skipped.
 
 ### getmostpowerfulcombo
 
@@ -127,7 +127,7 @@ Parameters:
 
 Returns: the accepted combo index, or `chr->combo` when the walk returns to its start.
 
-Note: With `curgameparms[20]` bit 0x20, `curgameparms[17]` 0 and reserve ammo of type 3, inventory slot 0 is skipped.
+Note: With `curgameparms[20]` bit 0x20, `curgameparms[17]` 0 and reserve ammo of type 3, combo slot 0 is skipped.
 
 ### changeToComboWithAmmo
 
@@ -806,7 +806,7 @@ Tells whether the character can use its left hand.
 
 Behavior:
 
-- Reads `g->flags`.
+- Reads `g->bagprop`.
 
 Parameters:
 
@@ -824,7 +824,7 @@ Tells whether the character can use its right hand.
 
 Behavior:
 
-- Reads `g->flags` and the game option bits.
+- Reads `g->bagprop` and the game option bits.
 
 Parameters:
 
@@ -926,6 +926,6 @@ Returns: 0 for combos 6 and 17, otherwise 1.
 
 ## Related
 
-- Uses: [bullet_layout](../../include/bullet_layout.md), [cartridge_layout](../../include/cartridge_layout.md), [include/game](../../include/game.md), [gun_layout](../../include/gun_layout.md)
+- Uses: [bullet_layout](../../include/bullet_layout.md), [cartridge_layout](../../include/cartridge_layout.md), [include/enemy](../../include/enemy.md), [include/game](../../include/game.md), [gun_layout](../../include/gun_layout.md)
 - Used By: none
 - Related Blobs: none

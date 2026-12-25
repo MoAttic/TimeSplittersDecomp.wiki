@@ -343,8 +343,6 @@ Parameters:
 
 - `b`: box giving the wheel area
 
-Note: Register pins fix the float register use.
-
 ### drawColourslide
 
 ```c
@@ -425,7 +423,7 @@ Parameters:
 
 - `b`: box whose id is 200 plus the tile index
 
-Note: Register pins keep the original allocation.
+Note: A tile side of one or two cells is drawn as three cells. The right edge of the grid is still pinned to its register, which plain C does not reproduce.
 
 ### drawColourbox
 

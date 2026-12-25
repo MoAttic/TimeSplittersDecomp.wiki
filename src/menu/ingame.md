@@ -35,7 +35,7 @@ A menu draw box built on the stack for one row of the custom controls page.
 
 Behavior:
 
-- setupcontrols_pageGfx fills it with makebox, sets the item and passes it to drawMenuitem.
+- setupControlsPageGfx fills it with makebox, sets the item and passes it to drawMenuitem.
 
 Invariants:
 
@@ -138,11 +138,13 @@ Draws a scoreboard of characters or teams, best first.
 
 Behavior:
 
-- Tab 1 counts each character's kills of this player, tab 2 this player's kills of each, both skipping zeros, and tab 3 ranks scores. Shows at most 8 rows, 10 in eu, fewer with several players, keeping this player's tab 3 row in view.
+- Tab 1 counts each character's kills of this player, tab 2 this player's kills of each, both skipping zeros, and tab 3 ranks scores. Shows at most 8 rows, 10 in eu, fewer with several players, keeping this player's tab 3 row in view. Tab 3 has one row for each team that chrinfo names. Versions other than us-1.1 give equal scores the same rank number. Selects a font by player count and restores the previous one.
 
 Parameters:
 
 - `cur`: Tab being shown, 1 through 3.
+
+Note: Quirk: register pins and inline statements remain in the two fill loops. Plain C changes the order of the pointer add and score store of the tab 3 loop, and merges the two kill lookups of the other loop into one load.
 
 ### controlOnChange
 
@@ -176,6 +178,6 @@ Behavior:
 
 ## Related
 
-- Uses: [include/ingame](../../include/ingame.md), [ingame_layout](../../include/ingame_layout.md)
+- Uses: [include/enemy](../../include/enemy.md), [include/ingame](../../include/ingame.md), [ingame_layout](../../include/ingame_layout.md)
 - Used By: none
 - Related Blobs: none

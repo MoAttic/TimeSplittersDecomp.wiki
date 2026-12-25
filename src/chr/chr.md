@@ -56,18 +56,6 @@ Behavior:
 
 - The bounds code reads runs in order until end is negative, taking count vertices from index start.
 
-### struct CpSounds
-
-```c
-struct CpSounds
-```
-
-The sound ids a character definition lists.
-
-Behavior:
-
-- chrPreload queues each list up to its first zero entry.
-
 ## Functions
 
 ### chrRestart
@@ -573,6 +561,6 @@ Returns: The scale factor.
 
 ## Related
 
-- Uses: [bullet_layout](../../include/bullet_layout.md), [include/chr](../../include/chr.md), [chr_layout](../../include/chr_layout.md)
+- Uses: [bullet_layout](../../include/bullet_layout.md), [car_layout](../../include/car_layout.md), [include/chr](../../include/chr.md), [chr_layout](../../include/chr_layout.md), [include/enemy](../../include/enemy.md)
 - Used By: none
 - Related Blobs: none

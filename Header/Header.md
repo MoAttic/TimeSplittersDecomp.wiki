@@ -57,7 +57,7 @@ Page: [blastring_layout](../include/blastring_layout.md)
 
 Page: [boss_layout](../include/boss_layout.md)
 
-- [boss_layout struct DmaChan](../include/boss_layout.md#struct-dmachan): View of an EE DMA channel register block that exposes the register at offset 0x80.
+- [boss_layout struct DmaChan](../include/boss_layout.md#struct-dmachan): Register block of one Emotion Engine DMA channel up to the scratchpad address register, each register on its own 16-byte boundary.
 - [boss_layout struct BossProp](../include/boss_layout.md#struct-bossprop): The leading words of a player's prop, up to its state bits, for per-viewport visibility.
 - [boss_layout struct BossPlayer](../include/boss_layout.md#struct-bossplayer): View of a player record with the viewport, body prop and matrix the frame loop needs.
 - [boss_layout struct BossDbInfo](../include/boss_layout.md#struct-bossdbinfo): Hand-over state of one of the two display list buffers between the CPU and GS threads.
@@ -113,6 +113,7 @@ Page: [include/chr](../include/chr.md)
 
 - [include/chr struct CnTeam](../include/chr.md#struct-cnteam): One entry of the teamNames table, read by the character code for the team colour.
 - [include/chr struct ChrTeamCol](../include/chr.md#struct-chrteamcol): One entry of the teamdata table, pairing a team name word with its display colour.
+- [include/chr struct ChrSounds](../include/chr.md#struct-chrsounds): Sound ids a character type speaks, reached through ChrDef.sounds.
 
 ## include/chr_layout.h
 
@@ -120,13 +121,11 @@ Page: [chr_layout](../include/chr_layout.md)
 
 - [chr_layout struct LevelPad](../include/chr_layout.md#struct-levelpad): Level pad: a spawn or navigation position with its facing and hall.
 - [chr_layout struct FpModel](../include/chr_layout.md#struct-fpmodel): Model header view giving the part count used to locate the part table.
-- [chr_layout struct ChrInstance](../include/chr_layout.md#struct-chrinstance): A character's object instance: model, part matrices, skeleton, positions and velocity.
+- [chr_layout struct ChrInstance](../include/chr_layout.md#struct-chrinstance): A character's object instance: model, part matrices, lighting state, skeleton, animation slots and draw data.
 - [chr_layout struct ChrHitShape](../include/chr_layout.md#struct-chrhitshape): Hit volume of one model part, a sphere or a cylinder stored in the space of one bone.
-- [chr_layout struct ChrHand](../include/chr_layout.md#struct-chrhand): Data of one gun hand of a character.
+- [chr_layout struct GunHandState](../include/chr_layout.md#struct-gunhandstate): One hand of an armed character: gun, loaded rounds, model prop, shot timer, muzzle and casing points. Hazard: prop is null or stale when the hand holds no model, so it MUST be checked or known valid before the muzzle flash is touched.
 - [chr_layout struct CnChr](../include/chr_layout.md#struct-cnchr): The 4624-byte character record shared by players and computer characters.
 - [chr_layout struct ChrDef](../include/chr_layout.md#struct-chrdef): One entry of the chrs table describing a character type: name, sounds, models, body sizes and scale.
-- [chr_layout struct ChrFlag](../include/chr_layout.md#struct-chrflag): View of a flag prop's data giving the team the flag belongs to.
-- [chr_layout struct FloorMotion](../include/chr_layout.md#struct-floormotion): Current and previous line segment of a moving floor, used to carry characters along it.
 - [chr_layout struct ModelVerts](../include/chr_layout.md#struct-modelverts): Vertex data of one geometry set of a model part, as used by the bone fitting, bounds and hit test code.
 - [chr_layout struct ModelPart](../include/chr_layout.md#struct-modelpart): 80-byte model part record with its geometry, as read by the bounds code and the character hit tests.
 
@@ -191,13 +190,17 @@ Page: [em_layout](../include/em_layout.md)
 - [em_layout struct TexCache](../include/em_layout.md#struct-texcache): One texture cache: a range of GS pages with the records and draw packets of the textures loaded into it. Hazard: Slot allocation does not check that nextid stays at 0 or above.
 - [em_layout struct EmImage](../include/em_layout.md#struct-emimage): Record of one loaded texture: its size, where it sits in GS memory and the packet that selects it.
 
+## include/enemy.h
+
+Page: [include/enemy](../include/enemy.md)
+
+- [include/enemy enemyGetBase](../include/enemy.md#enemygetbase): Return the prop of a base.
+
 ## include/enemy_layout.h
 
 Page: [enemy_layout](../include/enemy_layout.md)
 
 - [enemy_layout struct SpawnPoint](../include/enemy_layout.md#struct-spawnpoint): Script-driven spawner entry of a level setup, with its limits and run-time counters. Bug: enemyCreateNPC returns -1 when no character slot is free, but the handler tests only for non-zero, so it then writes chrinfo[-1].group and counts a character that does not exist.
-- [enemy_layout struct EnemyChr](../include/enemy_layout.md#struct-enemychr): Per-character AI and combat record, 4624 bytes, for both players and computer characters. Hazard: target is an int that holds a prop address. Only the first 30 bytes of stateName are a string; later words of its 52 bytes are separate fields used by raw offset.
-- [enemy_layout struct EnemyPlayer](../include/enemy_layout.md#struct-enemyplayer): Player record as used by the AI: position, prop, camping state and visible rooms. Bug: camptimer is only ever set to 0 (playerCampingDetection and player respawn) and nothing adds time to it, so every test for a timer above 4 fails and camping is never detected.
 - [enemy_layout struct EnemyPad](../include/enemy_layout.md#struct-enemypad): Navigation pad record of the loaded level as the AI reads it.
 - [enemy_layout struct PatrolInfo](../include/enemy_layout.md#struct-patrolinfo): Level setup record of one scripted patrol-mode character.
 - [enemy_layout struct PatrolPath](../include/enemy_layout.md#struct-patrolpath): One patrol route: a list of pads walked in order.
@@ -206,8 +209,6 @@ Page: [enemy_layout](../include/enemy_layout.md)
 - [enemy_layout struct EnemySpawn](../include/enemy_layout.md#struct-enemyspawn): A registered level pickup or drop point: its pad and its prop. Bug: The add functions store before checking the limit, so one entry beyond capacity is written past the end of the array.
 - [enemy_layout struct EpGameParms](../include/enemy_layout.md#struct-epgameparms): View of the game parameters exposing the bot count, character choices and game type.
 - [enemy_layout struct EnemyVec](../include/enemy_layout.md#struct-enemyvec): Three-component float vector used for directions and movement steps.
-- [enemy_layout struct LinePlayer](../include/enemy_layout.md#struct-lineplayer): View of the current player that exposes its view matrix for debug line drawing.
-- [enemy_layout struct DieGun](../include/enemy_layout.md#struct-diegun): View of one 400-byte gun definition with the fields the AI and HUD need.
 - [enemy_layout struct NavRoute](../include/enemy_layout.md#struct-navroute): Route request and result for pad-to-pad navigation, as a pair of link stacks.
 - [enemy_layout struct NLink](../include/enemy_layout.md#struct-nlink): A 20-byte link between two navigation pads.
 - [enemy_layout struct AttackRange](../include/enemy_layout.md#struct-attackrange): Engagement distances and burst length of one gun type.
@@ -249,23 +250,15 @@ Page: [front_layout](../include/front_layout.md)
 - [front_layout struct Page](../include/front_layout.md#struct-page): An open page in a player's page stack. Hazard: Boxes of all pages share the player's pool of 128 and nothing checks the total.
 - [front_layout struct FrontDef](../include/front_layout.md#struct-frontdef): The complete front end state of one player: page stack, box pool, input flags and pointer.
 
-## include/front_mpg.h
-
-Page: [include/front_mpg](../include/front_mpg.md)
-
-- [include/front_mpg struct FrontMpgPageDef](../include/front_mpg.md#struct-frontmpgpagedef): Static definition of a multiplayer front end page, the 16 bytes the front end reads as a PageDef.
-
 ## include/front_mpg_layout.h
 
 Page: [front_mpg_layout](../include/front_mpg_layout.md)
 
-- [front_mpg_layout struct PageDef40](../include/front_mpg_layout.md#struct-pagedef40): 40-byte record used by the multiplayer front end both as a page definition and as the state of a message zoom box.
+- [front_mpg_layout struct FrontMpgPageDef](../include/front_mpg_layout.md#struct-frontmpgpagedef): Static definition of a multiplayer front end page, the 16 bytes the front end reads as a PageDef.
 - [front_mpg_layout struct PageInfo](../include/front_mpg_layout.md#struct-pageinfo): One entry of a player's open page stack, the multiplayer view of a front end Page.
 - [front_mpg_layout struct FrontState](../include/front_mpg_layout.md#struct-frontstate): Per-player front end state, the multiplayer view of FrontDef.
 - [front_mpg_layout struct MsgBox](../include/front_mpg_layout.md#struct-msgbox): Message box of one player: its text, wait function and result.
 - [front_mpg_layout struct MpgState](../include/front_mpg_layout.md#struct-mpgstate): Global state of the multiplayer front end: mode selection, progress of memory card work and match choices.
-- [front_mpg_layout struct FrontAnimState](../include/front_mpg_layout.md#struct-frontanimstate): View of the record at offset 0x58 of an object instance, of which the front end reads one mode word.
-- [front_mpg_layout struct FrontAnimOb](../include/front_mpg_layout.md#struct-frontanimob): Front end view of the object instance of a preview character, weapon or stage prop.
 - [front_mpg_layout struct ChallengeSetup](../include/front_mpg_layout.md#struct-challengesetup): Front end view of one challenge definition.
 - [front_mpg_layout struct FrontMpgChrDef](../include/front_mpg_layout.md#struct-frontmpgchrdef): Front end view of one 48-byte character definition.
 - [front_mpg_layout struct GameVarUnits](../include/front_mpg_layout.md#struct-gamevarunits): Editable menu option with an optional unit label, a view of the front end MenuVariable.
@@ -374,10 +367,6 @@ Page: [gun_layout](../include/gun_layout.md)
 
 - [gun_layout struct GunMode](../include/gun_layout.md#struct-gunmode): The parameters of one of a gun's two fire modes, 136 bytes.
 - [gun_layout struct GunInfo](../include/gun_layout.md#struct-guninfo): One 400 byte entry of the gun table: models, ammo, zoom values, two fire modes, model indices and shot timing.
-- [gun_layout struct GunHandState](../include/gun_layout.md#struct-gunhandstate): One hand of an armed character: gun, loaded rounds, model prop, shot timer, muzzle and casing points. Hazard: prop is null or stale when the hand holds no model, so it MUST be checked or known valid before the muzzle flash is touched.
-- [gun_layout struct GunViewState](../include/gun_layout.md#struct-gunviewstate): First person view record of one hand: state machine, model prop, animation offsets and reload and fire bookkeeping.
-- [gun_layout struct GunPlayer](../include/gun_layout.md#struct-gunplayer): One 1820 byte player record as the gun, casing, bullet and turret code use it.
-- [gun_layout struct GunChr](../include/gun_layout.md#struct-gunchr): One 4624 byte character record, player or computer, as the gun code and bullet code use it.
 - [gun_layout struct ComboPair](../include/gun_layout.md#struct-combopair): One selectable weapon setup: its strength rank and the guns held in each hand.
 - [gun_layout struct AmmoInfo](../include/gun_layout.md#struct-ammoinfo): Per ammo type limit on carried rounds.
 - [gun_layout struct ShotVector](../include/gun_layout.md#struct-shotvector): A three float vector wrapped in a struct so it can be initialised and copied as one value.
@@ -524,7 +513,6 @@ Page: [menu_layout](../include/menu_layout.md)
 
 - [menu_layout struct MenuMenuItem](../include/menu_layout.md#struct-menumenuitem): One row of an in-game or debug menu: its label, screen placement and action. Hazard: xref or yref MUST be set when the alignment mode uses the end of the reference range, since the reference size is otherwise uninitialised.
 - [menu_layout struct Menu](../include/menu_layout.md#struct-menu): Header of a menu page; its items follow it directly in memory. Hazard: menuStart does not check the stack depth, so at most ten menus MAY be open at once.
-- [menu_layout struct MenuPlayer](../include/menu_layout.md#struct-menuplayer): View of the current player with the controller number and aiming crosshair.
 
 ## include/menus_layout.h
 
@@ -551,9 +539,6 @@ Page: [misc_layout](../include/misc_layout.md)
 
 Page: [mm_dialogs_layout](../include/mm_dialogs_layout.md)
 
-- [mm_dialogs_layout struct DialogFrontState](../include/mm_dialogs_layout.md#struct-dialogfrontstate): The current front end record as the map maker dialogs use it: page stack, input mode flags and pointer position.
-- [mm_dialogs_layout struct MmPadIcon](../include/mm_dialogs_layout.md#struct-mmpadicon): View of a pad marker prop that reaches its model instance so that the marker model can be swapped.
-- [mm_dialogs_layout struct ZoomProp](../include/mm_dialogs_layout.md#struct-zoomprop): Prop fields that the tile preview writes to place, spin and show the tile model, pad markers and aim circle.
 - [mm_dialogs_layout struct ZoomPlayer](../include/mm_dialogs_layout.md#struct-zoomplayer): Player record seen for its two camera matrices, used to project pad markers to the screen.
 - [mm_dialogs_layout enum CursorType](../include/mm_dialogs_layout.md#enum-cursortype): Cursor image number of the map maker pointer.
 - [mm_dialogs_layout struct CursorPos](../include/mm_dialogs_layout.md#struct-cursorpos): A saved pointer position and cursor image. Hazard: A push can leave the stack position at 10, and a pop from there writes entry 10, one past the array.
@@ -565,7 +550,6 @@ Page: [mm_dialogs_layout](../include/mm_dialogs_layout.md)
 - [mm_dialogs_layout struct NtWindow](../include/mm_dialogs_layout.md#struct-ntwindow): The global screen window as the map maker dialogs read it: bounds, centre and size in pixels.
 - [mm_dialogs_layout struct CursorBox](../include/mm_dialogs_layout.md#struct-cursorbox): The focused front end box as the map maker cursor sees it, used to frame it.
 - [mm_dialogs_layout struct PadInfo](../include/mm_dialogs_layout.md#struct-padinfo): An item pad of the tile shown in the zoomed preview, with its marker prop and last preview position.
-- [mm_dialogs_layout struct ZtPropDef](../include/mm_dialogs_layout.md#struct-ztpropdef): View of a prop table entry that reaches the loaded model and model file of the marker props.
 - [mm_dialogs_layout struct ZtPreload](../include/mm_dialogs_layout.md#struct-ztpreload): Preload entry of a tile pad file, seen for the loaded data pointer. Hazard: The lookup result is not checked for null; the file MUST have been queued by zoomtilePreload.
 - [mm_dialogs_layout struct SpiItem](../include/mm_dialogs_layout.md#struct-spiitem): Placed map item as the preview reads it: the pad it sits on and its type.
 - [mm_dialogs_layout struct GuiVtx](../include/mm_dialogs_layout.md#struct-guivtx): Untextured vertex of a shaded triangle strip: colour and screen position.
@@ -662,7 +646,7 @@ Page: [mm_types](../include/mm_types.md)
 
 - [mm_types struct TileDoor](../include/mm_types.md#struct-tiledoor): A doorway of a map maker tile: its side, cell position, level and width.
 - [mm_types struct TilePad](../include/mm_types.md#struct-tilepad): Position of one item type on a map maker tile.
-- [mm_types struct PadBlock](../include/mm_types.md#struct-padblock): The item positions of one tile shape. Hazard: The lookup loops read pads[i].type before testing i against count, and use pads[count] when no type matches.
+- [mm_types struct PadBlock](../include/mm_types.md#struct-padblock): The item positions of one tile shape. Hazard: The lookup loops read records[i].type before testing i against count, and use records[count] when no type matches.
 - [mm_types struct LightType](../include/mm_types.md#struct-lighttype): One selectable light type of the map maker: its display name and type code.
 
 ## include/mmfile_layout.h
@@ -728,7 +712,7 @@ Page: [ob_layout](../include/ob_layout.md)
 - [ob_layout struct ObGeometry](../include/ob_layout.md#struct-obgeometry): The six vertex arrays of one geometry set of a model part.
 - [ob_layout struct ObPart](../include/ob_layout.md#struct-obpart): One part record of a loaded model: hierarchy links, chunk lists, lights and two geometry sets.
 - [ob_layout struct ObTexInfo](../include/ob_layout.md#struct-obtexinfo): One entry of a model's texture list.
-- [ob_layout struct ObLightOwner](../include/ob_layout.md#struct-oblightowner): Prop fields that bullet and explosion lighting reads and caches: id and last explosion light.
+- [ob_layout struct ObLightOwner](../include/ob_layout.md#struct-oblightowner): Prop fields that bullet and explosion lighting reads and caches: room and last explosion light.
 - [ob_layout struct ObHand](../include/ob_layout.md#struct-obhand): One hand of a player as lighting reads it: flash prop and position.
 - [ob_layout struct ObPlayer](../include/ob_layout.md#struct-obplayer): Player record as object lighting sees it: velocity, both hands and the inverse view matrix.
 - [ob_layout struct ObModel](../include/ob_layout.md#struct-obmodel): Header of a loaded model, located after its array of part records.
@@ -790,8 +774,8 @@ Page: [player_layout](../include/player_layout.md)
 - [player_layout struct PscControls](../include/player_layout.md#struct-psccontrols): A player's complete button mapping as one copyable block.
 - [player_layout struct PscConfig](../include/player_layout.md#struct-pscconfig): Control settings at the start of a player's profile settings block: preset number, option bits and custom mapping.
 - [player_layout struct AaTarget](../include/player_layout.md#struct-aatarget): Auto aim result for one character as seen by one player.
-- [player_layout struct PlayerHand](../include/player_layout.md#struct-playerhand): State of one gun hand of a player.
-- [player_layout struct PlayerAim](../include/player_layout.md#struct-playeraim): What a player is aiming at, as held in the sway words of the player record.
+- [player_layout struct GunViewState](../include/player_layout.md#struct-gunviewstate): First person view record of one hand: state machine, model prop, animation offsets and reload and fire bookkeeping.
+- [player_layout struct PlayerAim](../include/player_layout.md#struct-playeraim): What a player is aiming at.
 - [player_layout struct PlayerRecord](../include/player_layout.md#struct-playerrecord): The 1820-byte record of one local player.
 - [player_layout struct PlayerWin](../include/player_layout.md#struct-playerwin): Start of a player record: player number and screen rectangle.
 - [player_layout struct RestartParms](../include/player_layout.md#struct-restartparms): Byte level view of the match setup used to assign characters and teams at restart.
@@ -926,7 +910,6 @@ Page: [signon_layout](../include/signon_layout.md)
 Page: [sound_layout](../include/sound_layout.md)
 
 - [sound_layout struct SoundEntry](../include/sound_layout.md#struct-soundentry): One entry of the static sound table as playback uses it: file, envelope, pitch, volume, flags and where the sample is in sound memory.
-- [sound_layout struct SoundPlayer](../include/sound_layout.md#struct-soundplayer): View of a player record with the eye position and view matrix used to attenuate and pan sounds.
 - [sound_layout struct SoundSlot](../include/sound_layout.md#struct-soundslot): The sound table entry as the delayed sound streaming code uses it, with the sample address held as a pointer.
 
 ## include/soundtool.h

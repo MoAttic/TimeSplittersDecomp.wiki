@@ -170,7 +170,7 @@ Pick the animation and playback speed of a character.
 
 Behavior:
 
-- MUST choose by species and animation flags and MUST match the playback speed to the ground speed.
+- MUST choose by mode and animation flags and MUST match the playback speed to the ground speed.
 
 Parameters:
 
@@ -186,7 +186,7 @@ Pick the animation of a zombie character.
 
 Behavior:
 
-- MUST handle the fall, get up, turn, idle and walk animations of species 1.
+- MUST handle the fall, get up, turn, idle and walk animations of mode 1.
 
 Parameters:
 
@@ -202,7 +202,7 @@ Pick the animation of a TimeSplitter character.
 
 Behavior:
 
-- MUST handle the turn, idle, walk, crouch and attack animations of species 2 and MUST fire during the attack animation window.
+- MUST handle the turn, idle, walk, crouch and attack animations of mode 2 and MUST fire during the attack animation window.
 
 Parameters:
 
@@ -1000,7 +1000,7 @@ Parameters:
 ### enemyAddToPropList
 
 ```c
-void enemyAddToPropList(Enemy *p);
+void enemyAddToPropList(void *prop);
 ```
 
 Pointer hazard: The table holds 10 entries. A call past a full table writes out of bounds.
@@ -1013,7 +1013,7 @@ Behavior:
 
 Parameters:
 
-- `p`: Prop to inspect.
+- `prop`: Prop to inspect.
 
 Note: The count is read once before the type test and again after closestpad. Matching needs both reads.
 
@@ -1034,7 +1034,7 @@ Returns: The base count.
 ### enemyGetBase
 
 ```c
-int enemyGetBase(int idx);
+Prop *enemyGetBase(int idx);
 ```
 
 Return the prop of a base.
@@ -1749,6 +1749,6 @@ Returns: The target prop to use.
 
 ## Related
 
-- Uses: [enemy_layout](../../include/enemy_layout.md), [game_layout](../../include/game_layout.md), [include/pad](../../include/pad.md)
+- Uses: [chr_layout](../../include/chr_layout.md), [include/enemy](../../include/enemy.md), [enemy_layout](../../include/enemy_layout.md), [game_layout](../../include/game_layout.md), [gun_layout](../../include/gun_layout.md), [include/pad](../../include/pad.md), [player_layout](../../include/player_layout.md)
 - Used By: none
 - Related Blobs: none

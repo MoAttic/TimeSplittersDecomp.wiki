@@ -5,8 +5,8 @@
 <rect width="640" height="100%" fill="#ffffff"/>
 <text x="12" y="28" font-family="sans-serif" font-size="18">Overview us-2.0</text>
 <text x="12" y="63" font-family="sans-serif" font-size="13">(root)</text>
-<rect x="140" y="48" width="8" height="20" fill="#3b6ea5"/>
-<text x="156" y="63" font-family="sans-serif" font-size="12">528 types, 5 functions</text>
+<rect x="140" y="48" width="10" height="20" fill="#3b6ea5"/>
+<text x="158" y="63" font-family="sans-serif" font-size="12">510 types, 6 functions</text>
 <text x="12" y="91" font-family="sans-serif" font-size="13">anim</text>
 <rect x="140" y="76" width="54" height="20" fill="#3b6ea5"/>
 <text x="202" y="91" font-family="sans-serif" font-size="12">4 types, 33 functions</text>
@@ -21,7 +21,7 @@
 <text x="158" y="175" font-family="sans-serif" font-size="12">0 types, 6 functions</text>
 <text x="12" y="203" font-family="sans-serif" font-size="13">chr</text>
 <rect x="140" y="188" width="44" height="20" fill="#3b6ea5"/>
-<text x="192" y="203" font-family="sans-serif" font-size="12">5 types, 27 functions</text>
+<text x="192" y="203" font-family="sans-serif" font-size="12">4 types, 27 functions</text>
 <text x="12" y="231" font-family="sans-serif" font-size="13">em</text>
 <rect x="140" y="216" width="71" height="20" fill="#3b6ea5"/>
 <text x="219" y="231" font-family="sans-serif" font-size="12">0 types, 44 functions</text>

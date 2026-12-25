@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](em_layout.md) | [Up](../Home.md) | [Next](fflush_layout.md)
+[Prev](enemy.md) | [Up](../Home.md) | [Next](fflush_layout.md)
 
 # enemy_layout
 
@@ -21,34 +21,6 @@ Script-driven spawner entry of a level setup, with its limits and run-time count
 Behavior:
 
 - Part of the level setup data. enemyRestart clears the run-time counters and the started bit, and the default spawn handler creates characters from it.
-
-### struct EnemyChr
-
-```c
-struct EnemyChr
-```
-
-Pointer hazard: target is an int that holds a prop address. Only the first 30 bytes of stateName are a string; later words of its 52 bytes are separate fields used by raw offset.
-
-Per-character AI and combat record, 4624 bytes, for both players and computer characters.
-
-Behavior:
-
-- chrinfo is an array of these indexed by character number, players first. Character creation and respawn fill it, and enemyTick drives the state machine from behavior. The enemy code reads many words inside the padding arrays by raw offset. Prop pointers in it are owned by the prop system.
-
-### struct EnemyPlayer
-
-```c
-struct EnemyPlayer
-```
-
-Original bug: camptimer is only ever set to 0 (playerCampingDetection and player respawn) and nothing adds time to it, so every test for a timer above 4 fails and camping is never detected.
-
-Player record as used by the AI: position, prop, camping state and visible rooms.
-
-Behavior:
-
-- players points at the game's player array. The AI reads it every frame and updates only the camping position and timer.
 
 ### struct EnemyPad
 
@@ -149,30 +121,6 @@ Three-component float vector used for directions and movement steps.
 Behavior:
 
 - Used for animation movement deltas and as the rotated forward and side vectors of facing tests. Value type.
-
-### struct LinePlayer
-
-```c
-struct LinePlayer
-```
-
-View of the current player that exposes its view matrix for debug line drawing.
-
-Behavior:
-
-- Reached through currentplayer by drawLine; nothing is drawn when the pointer is null. Raw offset 132 of the same record supplies the movement radius.
-
-### struct DieGun
-
-```c
-struct DieGun
-```
-
-View of one 400-byte gun definition with the fields the AI and HUD need.
-
-Behavior:
-
-- guns is indexed by gun type. The gun module owns the table; the AI and HUD only read it.
 
 ### struct NavRoute
 
@@ -281,5 +229,5 @@ None.
 ## Related
 
 - Uses: [dmatag](dmatag.md), [prop_layout](prop_layout.md)
-- Used By: [anim_layout](anim_layout.md), [hud_layout](hud_layout.md), [lvsetup_layout](lvsetup_layout.md), [enemy](../src/enemy/enemy.md), [lv](../src/lv/lv.md)
+- Used By: [anim_layout](anim_layout.md), [include/enemy](enemy.md), [hud_layout](hud_layout.md), [lvsetup_layout](lvsetup_layout.md), [src/enemy/enemy](../src/enemy/enemy.md), [lv](../src/lv/lv.md)
 - Related Blobs: none

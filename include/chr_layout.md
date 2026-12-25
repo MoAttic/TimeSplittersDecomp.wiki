@@ -38,11 +38,11 @@ Behavior:
 struct ChrInstance
 ```
 
-A character's object instance: model, part matrices, skeleton, positions and velocity.
+A character's object instance: model, part matrices, lighting state, skeleton, animation slots and draw data.
 
 Behavior:
 
-- Owned by the character's prop (Prop.ob). The bounds and hit test code reads the model and matrices, chrNew sets flag bits, and respawn resets the positions and velocity.
+- Owned by the character's prop (Prop.ob) and laid out as ObInst, declaring the matrices as a plain array. The bounds and hit test code reads the model and matrices, chrNew sets mask bits, and respawn resets the positions and root movement of slot a.
 
 ### struct ChrHitShape
 
@@ -58,17 +58,19 @@ Behavior:
 
 Note: bone, radiusSq and the points are filled only for parts that have geometry.
 
-### struct ChrHand
+### struct GunHandState
 
 ```c
-struct ChrHand
+struct GunHandState
 ```
 
-Data of one gun hand of a character.
+Pointer hazard: prop is null or stale when the hand holds no model, so it MUST be checked or known valid before the muzzle flash is touched.
+
+One hand of an armed character: gun, loaded rounds, model prop, shot timer, muzzle and casing points.
 
 Behavior:
 
-- Embedded twice in CnChr, left hand first. chrClearGuns drops the held prop and playerClearGuns empties the loaded ammunition.
+- Embedded twice in CnChr, left hand first. Kept up by gunChrUpdate, gunCreatePlayerGun and the reload code and read when the hand fires. chrClearGuns drops the held prop and playerClearGuns empties the loaded ammunition. npcThrowGrenade builds a partial one on the stack.
 
 ### struct CnChr
 
@@ -93,30 +95,6 @@ One entry of the chrs table describing a character type: name, sounds, models, b
 Behavior:
 
 - Static data indexed by character type. chrNew, chrPreload and chrGetScale read it, and playerRestart copies the body sizes to the player. The front end views the same entries as FrontMpgChrDef.
-
-### struct ChrFlag
-
-```c
-struct ChrFlag
-```
-
-View of a flag prop's data giving the team the flag belongs to.
-
-Behavior:
-
-- Reached through the flag prop's type data and only read by updateTeamFlags.
-
-### struct FloorMotion
-
-```c
-struct FloorMotion
-```
-
-Current and previous line segment of a moving floor, used to carry characters along it.
-
-Behavior:
-
-- Reached through the floor prop's type data; chrAddFloorMoveToPos reads it for floor prop id 310.
 
 ### struct ModelVerts
 
@@ -151,5 +129,5 @@ None.
 ## Related
 
 - Uses: [anim_layout](anim_layout.md), [prop_layout](prop_layout.md)
-- Used By: [include/chr](chr.md), [front_mpg_layout](front_mpg_layout.md), [game_layout](game_layout.md), [ingame_layout](ingame_layout.md), [player_layout](player_layout.md), [propsetup_layout](propsetup_layout.md), [specialfx_layout](specialfx_layout.md), [stats_layout](stats_layout.md), [src/chr/chr](../src/chr/chr.md), [car](../src/prop/car.md), [src/prop/prop](../src/prop/prop.md), [special](../src/prop/special.md)
+- Used By: [include/chr](chr.md), [front_mpg_layout](front_mpg_layout.md), [game_layout](game_layout.md), [ingame_layout](ingame_layout.md), [player_layout](player_layout.md), [propsetup_layout](propsetup_layout.md), [specialfx_layout](specialfx_layout.md), [stats_layout](stats_layout.md), [anim](../src/anim/anim.md), [src/chr/chr](../src/chr/chr.md), [src/enemy/enemy](../src/enemy/enemy.md), [src/hud/hud](../src/hud/hud.md), [lv](../src/lv/lv.md), [car](../src/prop/car.md), [src/prop/prop](../src/prop/prop.md), [special](../src/prop/special.md)
 - Related Blobs: none
