@@ -364,6 +364,8 @@ Parameters:
 
 - `p`: Prop.
 
+Note: Quirk: the floor list is filled through a char pointer; a PropFloor pointer store changes the original order.
+
 ### propNeedsWallsFloorsCalculating
 
 ```c
@@ -674,7 +676,7 @@ Parameters:
 - `yawMax`: Highest sweep yaw.
 - `angle`: Starting yaw relative to the base.
 - `velocity`: Sweep yaw speed per frame.
-- `ownerArg`: Value stored in the link, later given to gunSetPlayerZoom.
+- `ownerArg`: Gun index of the turret, stored in the link and later given to gunSetPlayerZoom.
 - `teamArg`: Team it spares, or 0 to target everyone.
 
 Returns: The new prop.
@@ -829,7 +831,7 @@ Behavior:
 ### propChrCanPickupBag
 
 ```c
-int propChrCanPickupBag(PropCharacter *chr, Prop *bag);
+int propChrCanPickupBag(CnChr *chr, Prop *bag);
 ```
 
 Tells whether a character can pick up a team bag.
@@ -898,7 +900,7 @@ Parameters:
 ### bagSecuredMessage
 
 ```c
-void bagSecuredMessage(PropCharacter *character);
+void bagSecuredMessage(CnChr *character);
 ```
 
 Announces that a bag was secured.
@@ -1174,7 +1176,7 @@ Parameters:
 ### propDrop
 
 ```c
-void propDrop(Prop *p, PdChr *chrArg, int *thrown);
+void propDrop(Prop *p, CnChr *chrArg, int *thrown);
 ```
 
 Releases a held prop and sends it to a free pad nearby.
@@ -1565,12 +1567,12 @@ Parameters:
 - `extra`: 0, or the address of a record read at offset 156.
 - `flags`: Bit 2 damages even without the damageable flag and ignores the flashing protection.
 
-Note: Quirk: pins registers with inline asm to match the original code.
+Note: Quirk: one inline asm barrier after the health ratio keeps the original branch placement. The death sound count loops with goto, which the compiler does not strength reduce.
 
 ---
 
 ## Related
 
-- Uses: [challenge_layout](../../include/challenge_layout.md), [chr_layout](../../include/chr_layout.md), [include/game](../../include/game.md), [ob_layout](../../include/ob_layout.md), [player_layout](../../include/player_layout.md), [include/prop](../../include/prop.md), [prop_layout](../../include/prop_layout.md)
+- Uses: [challenge_layout](../../include/challenge_layout.md), [chr_layout](../../include/chr_layout.md), [include/game](../../include/game.md), [ob_layout](../../include/ob_layout.md), [player_layout](../../include/player_layout.md), [include/prop](../../include/prop.md), [prop_layout](../../include/prop_layout.md), [specialfx_layout](../../include/specialfx_layout.md)
 - Used By: none
 - Related Blobs: none

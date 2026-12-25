@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](prop.md) | [Up](../Home.md) | [Next](propsetup_layout.md)
+[Prev](prop.md) | [Up](../Home.md) | [Next](ps2regs.md)
 
 # prop_layout
 
@@ -62,30 +62,6 @@ Behavior:
 
 Note: propSetMtxRoll writes 1 into mtxCount, which affects every instance sharing the model.
 
-### struct PropPlayer
-
-```c
-struct PropPlayer
-```
-
-A 1820 byte player record with the members prop aiming, use, turret and lighting code reads.
-
-Behavior:
-
-- The entries of players and the currentplayer record; the player code owns them.
-
-### struct PropCharacter
-
-```c
-struct PropCharacter
-```
-
-A 4624 byte character record with the members prop code reads and writes.
-
-Behavior:
-
-- The entries of chrinfo, and the type data of a character prop. The character code owns them.
-
 ### struct CorpseMtx
 
 ```c
@@ -97,18 +73,6 @@ A 4 by 4 float matrix wrapped so it can be copied by assignment.
 Behavior:
 
 - A corpse copies two of these from the object instance of the dead character.
-
-### struct PropSkeleton
-
-```c
-struct PropSkeleton
-```
-
-A skeleton block of a character model: the matrices used for attachments and effects, and the body part types.
-
-Behavior:
-
-- Model owned data reached from a character's object instance.
 
 ### struct PropAnimState
 
@@ -172,11 +136,11 @@ Behavior:
 struct RTLink
 ```
 
-Companion record of a remote turret identifying who fires through it.
+The firing hand of a remote turret, the leading words of a GunHandState.
 
 Behavior:
 
-- One 108 byte record of levelchrremotes per turret; remotePropNew sets it up and the gun code uses it to fire.
+- One record of levelchrremotes, 108 bytes apart, per turret. remotePropNew sets it up and gunRemoteFire, which takes it as a GunHandState, fires through it.
 
 ### struct DoorVolume
 
@@ -189,18 +153,6 @@ Level volume record giving the placement of a door.
 Behavior:
 
 - Returned by bgGetVolume and read by doorNewInVolume; owned by the background data.
-
-### struct PropGun
-
-```c
-struct PropGun
-```
-
-View of a 400 byte weapon definition: its ammunition type and flags.
-
-Behavior:
-
-- Entries of the guns table, indexed by weapon number. Prop code only reads them.
 
 ### struct PickupCombo
 
@@ -225,54 +177,6 @@ Escort objective entry naming the prop being escorted.
 Behavior:
 
 - Read by pickupPropTick so the escorted character collects nothing in that mode.
-
-### struct RTFront
-
-```c
-struct RTFront
-```
-
-View of the front end state that exposes the pause flag.
-
-Behavior:
-
-- Read through the front global so turret input is ignored while paused.
-
-### struct ChrTickTeam
-
-```c
-struct ChrTickTeam
-```
-
-View of the record a character points to for its glow team.
-
-Behavior:
-
-- chrPropTick reads it from character record offset 4516 to colour the pulse; when the pointer is null the instance's own colour is used.
-
-### struct PdChallengeMod
-
-```c
-struct PdChallengeMod
-```
-
-Per character damage modifiers of a challenge.
-
-Behavior:
-
-- An entry of the challenge setup table, indexed by character number and read by propDamage.
-
-### struct PdHud
-
-```c
-struct PdHud
-```
-
-View of a 352 byte HUD record that receives the damage flash.
-
-Behavior:
-
-- Entries of hudparms, indexed by player number.
 
 ### struct PropOverride
 
@@ -408,18 +312,6 @@ Behavior:
 
 - Returned by enemyGetPadProp; read when a dropped bag lands.
 
-### struct PropWindow
-
-```c
-struct PropWindow
-```
-
-Screen rectangle layout declared for prop code.
-
-Behavior:
-
-- Not used in src; prop.c clips through the global window type from another header.
-
 ### struct PdTeam
 
 ```c
@@ -467,68 +359,6 @@ Type data of a corpse prop: its pool slot and the aim pose at death.
 Behavior:
 
 - propNewCorpse takes one of 30 slots of corpseData and propDeleteCorpse returns it; no corpse is made when all are used.
-
-### struct PropGeometryRecord
-
-```c
-struct PropGeometryRecord
-```
-
-One record of a model part's vertex run list, as used to size override buffers.
-
-Behavior:
-
-- Model data; lists end at the first record with a negative marker. The last valid record's count plus start gives the part's vertex total.
-
-Note: CentreRecord views the same words with start and count in the opposite order; only their sum is used through this type.
-
-### struct PropPart
-
-```c
-struct PropPart
-```
-
-One 80 byte part record of a prop model: its vertex lists, part flags and pivot data.
-
-Behavior:
-
-- An array of numparts records sits immediately before the model header (PropObModel). Model data; prop code only alters partFlags.
-
-### struct PropObAnim
-
-```c
-struct PropObAnim
-```
-
-View of a character's object instance with its animation members.
-
-Behavior:
-
-- Overlays ObInstance; the animation system owns the data.
-
-### struct PickupData
-
-```c
-struct PickupData
-```
-
-Tick code's view of a pickup's data: what it gives, where it belongs and how it behaves.
-
-Behavior:
-
-- Overlays NewPickupData, whose member names differ; pickupPropTick reads and updates it.
-
-### struct AttachProp
-
-```c
-struct AttachProp
-```
-
-View of a prop that exposes the saved position of a held item.
-
-Behavior:
-
-- propAttachUpdate stores the held bone's translation (or the world position when the holder is hidden) here each tick, and propDrop adds it to the holder's position. The offset differs by build.
 
 ## Functions
 

@@ -42,7 +42,7 @@ Behavior:
 
 Parameters:
 
-- `team`: Team number, an index of teamNames.
+- `team`: Team number from 1, one above its index in teamdata.
 
 Returns: Name text. A formatted name is valid until the next vafmt call.
 
@@ -482,6 +482,6 @@ Behavior:
 
 ## Related
 
-- Uses: [challenge_layout](../../include/challenge_layout.md), [include/enemy](../../include/enemy.md), [include/game](../../include/game.md), [game_layout](../../include/game_layout.md), [lvsetup_layout](../../include/lvsetup_layout.md)
+- Uses: [challenge_layout](../../include/challenge_layout.md), [include/enemy](../../include/enemy.md), [front_mpg_layout](../../include/front_mpg_layout.md), [include/game](../../include/game.md), [game_layout](../../include/game_layout.md), [lvsetup_layout](../../include/lvsetup_layout.md)
 - Used By: none
 - Related Blobs: none

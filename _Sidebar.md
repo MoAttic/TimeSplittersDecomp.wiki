@@ -82,7 +82,6 @@
   - [printf_layout](include/printf_layout.md)
   - [prop](include/prop.md)
   - [prop_layout](include/prop_layout.md)
-  - [propsetup_layout](include/propsetup_layout.md)
   - [ps2regs](include/ps2regs.md)
   - [refill_layout](include/refill_layout.md)
   - [roomlight_layout](include/roomlight_layout.md)
@@ -217,6 +216,11 @@
     - [soundtool](src/sound/soundtool.md)
     - [streamrpc](src/sound/streamrpc.md)
   - text
+    - [fonts](src/text/fonts.md)
+    - [grids](src/text/grids.md)
+    - [itckabelfont](src/text/itckabelfont.md)
+    - [newsfont](src/text/newsfont.md)
+    - [squarefont](src/text/squarefont.md)
     - [text](src/text/text.md)
   - timer
     - [timers](src/timer/timers.md)

@@ -10,16 +10,16 @@
 
 ### include
 
-- [anim_layout](include/anim_layout.md): 4 types, 0 functions
-- [bg_layout](include/bg_layout.md): 27 types, 0 functions
+- [anim_layout](include/anim_layout.md): 3 types, 0 functions
+- [bg_layout](include/bg_layout.md): 26 types, 0 functions
 - [blastring_layout](include/blastring_layout.md): 1 type, 0 functions
 - [boss_layout](include/boss_layout.md): 5 types, 0 functions
 - [bullet_layout](include/bullet_layout.md): 1 type, 0 functions
 - [cam_layout](include/cam_layout.md): 2 types, 0 functions
 - [car_layout](include/car_layout.md): 4 types, 0 functions
 - [cartridge_layout](include/cartridge_layout.md): 4 types, 0 functions
-- [challenge_layout](include/challenge_layout.md): 8 types, 0 functions
-- [chr](include/chr.md): 3 types, 0 functions
+- [challenge_layout](include/challenge_layout.md): 9 types, 0 functions
+- [chr](include/chr.md): 1 type, 0 functions
 - [chr_layout](include/chr_layout.md): 9 types, 0 functions
 - [credits_layout](include/credits_layout.md): 6 types, 0 functions
 - [decal_layout](include/decal_layout.md): 8 types, 0 functions
@@ -58,20 +58,20 @@
 - [libpad](include/libpad.md): 1 type, 0 functions
 - [libscf](include/libscf.md): 1 type, 0 functions
 - [loading_layout](include/loading_layout.md): 1 type, 0 functions
-- [lv_layout](include/lv_layout.md): 2 types, 0 functions
-- [lvsetup_layout](include/lvsetup_layout.md): 15 types, 0 functions
+- [lv_layout](include/lv_layout.md): 1 type, 0 functions
+- [lvsetup_layout](include/lvsetup_layout.md): 12 types, 0 functions
 - [makebuf_layout](include/makebuf_layout.md): 2 types, 0 functions
 - [mcard](include/mcard.md): 2 types, 0 functions
 - [mcseq_layout](include/mcseq_layout.md): 4 types, 0 functions
 - [menu_layout](include/menu_layout.md): 2 types, 0 functions
 - [menus_layout](include/menus_layout.md): 10 types, 0 functions
 - [misc_layout](include/misc_layout.md): 1 type, 0 functions
-- [mm_dialogs_layout](include/mm_dialogs_layout.md): 21 types, 0 functions
+- [mm_dialogs_layout](include/mm_dialogs_layout.md): 16 types, 0 functions
 - [mm_draw_layout](include/mm_draw_layout.md): 6 types, 0 functions
 - [mm_files](include/mm_files.md): 3 types, 0 functions
 - [mm_main_layout](include/mm_main_layout.md): 10 types, 0 functions
 - [mm_menus](include/mm_menus.md): 1 type, 0 functions
-- [mm_menus_layout](include/mm_menus_layout.md): 19 types, 0 functions
+- [mm_menus_layout](include/mm_menus_layout.md): 17 types, 0 functions
 - [mm_objs_layout](include/mm_objs_layout.md): 3 types, 0 functions
 - [mm_tiles_layout](include/mm_tiles_layout.md): 2 types, 0 functions
 - [mm_types](include/mm_types.md): 4 types, 0 functions
@@ -81,16 +81,15 @@
 - [mprec_layout](include/mprec_layout.md): 2 types, 0 functions
 - [music_layout](include/music_layout.md): 1 type, 0 functions
 - [newlib_reent](include/newlib_reent.md): 8 types, 0 functions
-- [ob_layout](include/ob_layout.md): 23 types, 0 functions
+- [ob_layout](include/ob_layout.md): 20 types, 0 functions
 - [pad](include/pad.md): 1 type, 0 functions
-- [pad_layout](include/pad_layout.md): 2 types, 0 functions
+- [pad_layout](include/pad_layout.md): 1 type, 0 functions
 - [particle_layout](include/particle_layout.md): 18 types, 0 functions
 - [player_layout](include/player_layout.md): 8 types, 0 functions
 - [preload_layout](include/preload_layout.md): 1 type, 0 functions
 - [printf_layout](include/printf_layout.md): 1 type, 0 functions
 - [prop](include/prop.md): 0 types, 5 functions
-- [prop_layout](include/prop_layout.md): 41 types, 0 functions
-- [propsetup_layout](include/propsetup_layout.md): 2 types, 0 functions
+- [prop_layout](include/prop_layout.md): 27 types, 0 functions
 - [ps2regs](include/ps2regs.md): 1 type, 0 functions
 - [refill_layout](include/refill_layout.md): 2 types, 0 functions
 - [roomlight_layout](include/roomlight_layout.md): 6 types, 0 functions
@@ -150,7 +149,7 @@
   - [front_mpg](src/front/front_mpg.md): 3 types, 149 functions
   - [frontfx](src/front/frontfx.md): 1 type, 16 functions
   - [frontred](src/front/frontred.md): 0 types, 4 functions
-  - [gui](src/front/gui.md): 1 type, 15 functions
+  - [gui](src/front/gui.md): 2 types, 15 functions
   - [loading](src/front/loading.md): 0 types, 4 functions
   - [mcseq](src/front/mcseq.md): 0 types, 5 functions
   - [menus](src/front/menus.md): 0 types, 14 functions
@@ -159,7 +158,7 @@
 - fx
   - [blastring](src/fx/blastring.md): 0 types, 4 functions
   - [credits](src/fx/credits.md): 0 types, 18 functions
-  - [decal](src/fx/decal.md): 0 types, 22 functions
+  - [decal](src/fx/decal.md): 0 types, 23 functions
   - [imageproc](src/fx/imageproc.md): 0 types, 7 functions
   - [particle](src/fx/particle.md): 2 types, 54 functions
   - [roomlight](src/fx/roomlight.md): 0 types, 8 functions
@@ -224,9 +223,14 @@
 - sound
   - [music](src/sound/music.md): 0 types, 15 functions
   - [sound](src/sound/sound.md): 5 types, 28 functions
-  - [soundtool](src/sound/soundtool.md): 1 type, 17 functions
+  - [soundtool](src/sound/soundtool.md): 2 types, 17 functions
   - [streamrpc](src/sound/streamrpc.md): 1 type, 2 functions
 - text
+  - [fonts](src/text/fonts.md): 1 type, 0 functions
+  - [grids](src/text/grids.md): 1 type, 0 functions
+  - [itckabelfont](src/text/itckabelfont.md): 1 type, 0 functions
+  - [newsfont](src/text/newsfont.md): 1 type, 0 functions
+  - [squarefont](src/text/squarefont.md): 1 type, 0 functions
   - [text](src/text/text.md): 2 types, 11 functions
 - timer
   - [timers](src/timer/timers.md): 1 type, 6 functions

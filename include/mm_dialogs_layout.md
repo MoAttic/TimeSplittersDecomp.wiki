@@ -8,18 +8,6 @@ Source: `include/mm_dialogs_layout.h`
 
 ## Data
 
-### struct ZoomPlayer
-
-```c
-struct ZoomPlayer
-```
-
-Player record seen for its two camera matrices, used to project pad markers to the screen.
-
-Behavior:
-
-- The type of currentplayer in mm_dialogs.c; findHighlightPad reads it. The player system owns the record and matrices.
-
 ### enum CursorType
 
 ```c
@@ -94,18 +82,6 @@ Behavior:
 
 - makebox initialises each one in the page's box array, which the front end owns; makedialog and makecolourdialog rebuild them every tick. The same record is MenusBox, so text and info occupy its item and text words.
 
-### struct NtFont
-
-```c
-struct NtFont
-```
-
-Font record seen only for its line height.
-
-Behavior:
-
-- The type of curfont in mm_dialogs.c, owned by the text system; drawNeattext uses it to centre text vertically.
-
 ### struct NtWindow
 
 ```c
@@ -141,20 +117,6 @@ An item pad of the tile shown in the zoomed preview, with its marker prop and la
 Behavior:
 
 - padinfo holds 64 entries, cleared by zoomtilePreload. mmMakepadinfo fills numpadinfo of them from the tile's pad file, creating a marker prop once per slot; aimpadinfo points at the one under the pointer. padrec points into the loaded file; the prop system owns prop.
-
-### struct ZtPreload
-
-```c
-struct ZtPreload
-```
-
-Pointer hazard: The lookup result is not checked for null; the file MUST have been queued by zoomtilePreload.
-
-Preload entry of a tile pad file, seen for the loaded data pointer.
-
-Behavior:
-
-- zoomtileReset casts the result of preloadGetFile to this and caches data in tilepaddata. The preload system owns both.
 
 ### struct SpiItem
 
@@ -204,20 +166,6 @@ Behavior:
 
 - Passed to drawSelectbrick and drawColourbox by the front end, which owns it.
 
-### struct Brick
-
-```c
-struct Brick
-```
-
-Stand-in map object used to draw a tile choice with the map's tile drawing code; only the level is set.
-
-Behavior:
-
-- drawSelectbrick builds one on the stack and passes it to mmDrawTile, and saves and nulls mapobjects through pointers of this type while doing so.
-
-Note: All words other than level are left uninitialised.
-
 ### struct ZtItemDef
 
 ```c
@@ -254,18 +202,6 @@ Behavior:
 
 - A view of the front end's 16-byte page record, passed to zoomtilePageTick and forwarded to padactPageTick.
 
-### struct ZtObj
-
-```c
-struct ZtObj
-```
-
-A placed map tile object as the zoomed view needs it: rotation and tile shape.
-
-Behavior:
-
-- mmStartZoomTileView receives the highlighted map object, keeps it in zoomtileobj and derives the preview tile and starting angle. The map maker owns the object.
-
 ## Functions
 
 None.
@@ -274,6 +210,6 @@ None.
 
 ## Related
 
-- Uses: [mm_types](mm_types.md)
+- Uses: [mm_types](mm_types.md), [preload_layout](preload_layout.md), [text_layout](text_layout.md)
 - Used By: [include/mm_menus](mm_menus.md), [mm_dialogs](../src/mapmaker/mm_dialogs.md)
 - Related Blobs: none
